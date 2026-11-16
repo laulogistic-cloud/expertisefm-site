@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#01182F">
+<!-- Mode Consentement v2 : défauts posés AVANT tout envoi (ordre critique), choix mémorisé localement -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var fmChoix = 'denied';
+  try {
+    var fmDeja = localStorage.getItem('fm_consent_v2');
+    if (fmDeja === 'granted' || fmDeja === 'denied') { fmChoix = fmDeja; }
+  } catch (e) {}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': fmChoix,
+    'wait_for_update': 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1VK90JVF1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z1VK90JVF1');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Préventif ou curatif : la grille qui tranche — ExpertiseFM</title>
+<meta name="description" content="Savoir, ligne par ligne, ce qui est planifié et ce qui n'est que réparé après la panne.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://expertisefm.online/grille-preventif-curatif.html">
+<meta property="og:site_name" content="ExpertiseFM">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://expertisefm.online/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ExpertiseFM — Pilote d'environnements opérationnels complexes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://expertisefm.online/og-image.png">
+<link rel="canonical" href="https://expertisefm.online/grille-preventif-curatif.html">
+<meta property="og:title" content="Préventif ou curatif : la grille qui tranche">
+<meta property="og:description" content="Savoir, ligne par ligne, ce qui est planifié et ce qui n'est que réparé après la panne.">
+<meta name="robots" content="index, follow">
+<link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-400-n.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="motion/vendor/lenis.css">
+<script src="motion/vendor/gsap.min.js" defer></script>
+<script src="motion/vendor/ScrollTrigger.min.js" defer></script>
+<script src="motion/vendor/SplitText.min.js" defer></script>
+<script src="motion/vendor/lenis.min.js" defer></script>
+<script src="motion/site-motion.js" defer></script>
+<style>
+:root{--navy:#01182F;--card:#01203E;--gold:#FDBF01;--goldw:#FFD24A;--text:rgba(255,255,255,.84);--dim:rgba(255,255,255,.55);--line:rgba(253,191,1,.22)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--text);line-height:1.6;padding:28px 20px 60px}
+.wrap{max-width:820px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.top b{color:#fff;font-weight:500}
+.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.4vw,44px);font-weight:700;color:#fff;line-height:1.12;margin:10px 0 14px}
+.promesse{font-size:17px;font-weight:300;color:var(--dim);max-width:62ch}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 8px;padding:16px;background:var(--card);border-left:3px solid var(--gold)}
+.meta div span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.meta div p{font-size:14px;color:var(--text)}
+h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#fff;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+ul{list-style:none}
+li{position:relative;padding:5px 0 5px 26px;font-size:15px}
+li::before{content:'';position:absolute;left:0;top:11px;width:12px;height:12px;border:1.5px solid var(--gold);border-radius:2px}
+.a-retenir{margin:26px 0 0;padding:16px;background:var(--card);border-left:3px solid var(--gold);font-size:14px}
+.a-retenir span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.cta{margin-top:30px;padding:22px;background:var(--card);border:1px solid var(--line)}
+.cta h3{font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;margin-bottom:10px}
+.cta p{font-size:14px;color:var(--text)}
+.cta a{color:var(--goldw)}
+.cta .btn{display:inline-block;margin-top:14px;padding:11px 20px;background:var(--gold);color:var(--navy);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--goldw);text-decoration:none}
+@media print{
+  body{background:#fff;color:#111;padding:0}
+  .top{color:#666}.top b{color:#111}
+  h1,h2,.cta h3{color:#01182F}
+  .promesse,.foot{color:#444}
+  .eyebrow,li::before,.meta div span,.a-retenir span{color:#FDBF01}
+  li::before{border-color:#FDBF01}
+  .meta,.a-retenir{background:#012A53;border-left:3px solid #FDBF01}
+  .cta{background:#fff;border:1px solid #ddd}
+  .noprint{display:none}
+  a{color:#01182F}
+}
+.pn{display:flex;gap:12px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
+.pn a{flex:1;padding:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--text);font-size:12px}
+.pn a span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.pn a b{color:#fff;font-weight:500}
+@media (hover: hover) and (pointer: fine) { .pn a:hover { border-color:var(--gold) } }
+.pn .n{text-align:right}
+@media print{.pn{display:none}}
+@media print{
+  @page{margin:11mm}
+  body{padding:0;font-size:10.5px;line-height:1.34}
+  .wrap{max-width:100%}
+  .top{padding-bottom:6px;margin-bottom:10px;font-size:9px}
+  h1{font-size:24px;margin:5px 0 7px;line-height:1.08}
+  .promesse{font-size:11.5px;max-width:100%}
+  .meta{grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 4px;padding:9px 11px}
+  .meta div span{font-size:8.5px;margin-bottom:2px}
+  .meta div p{font-size:10.5px;line-height:1.3;color:#333}
+  .eyebrow,.meta div span,.a-retenir span{color:#FDBF01}
+  li::before{border-color:#FDBF01}
+  h2{font-size:15px;margin:12px 0 5px;padding-bottom:3px}
+  li{font-size:10.5px;padding:1.5px 0 1.5px 19px;line-height:1.34}
+  li::before{top:7px;width:9px;height:9px;border-width:1.2px}
+  .a-retenir{margin-top:11px;padding:9px 11px;font-size:10.5px;color:#333}
+  .a-retenir span{font-size:8.5px;margin-bottom:3px}
+  .cta{margin-top:12px;padding:11px 13px}
+  .cta h3{font-size:14px;margin-bottom:5px}
+  .cta p{font-size:10.5px;color:#333}
+  .cta a,.cta a b{color:#01182F}
+  .cta .btn{margin-top:8px;padding:6px 12px;font-size:9px;border:1px solid #01182F}
+  .foot{margin-top:12px;padding-top:7px;font-size:9px}
+  .foot a{color:#01182F}
+}
+
+/* ─── PERF-LAYER v1 (emil-skills) ─── */
+:root{
+  /* Courbes fortes (review-animations/STANDARDS) — les easings natifs sont trop faibles */
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Échelle de durées : UI < 300ms, feedback de pression 100-160ms */
+  --dur-press: 160ms;
+  --dur-fast:  180ms;
+  --dur-base:  220ms;
+  --dur-slow:  250ms;
+}
+
+/* ── mobile-native : baseline tactile ── */
+html{
+  -webkit-tap-highlight-color: transparent;  /* plus de flash gris au tap ; le :active prend le relais */
+  -webkit-text-size-adjust: 100%;            /* pas d'inflation de police en paysage */
+  text-size-adjust: 100%;
+}
+button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-cta, .ch{
+  touch-action: manipulation;   /* supprime le délai de 300ms du double-tap zoom */
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;  /* pas de menu copier/partager au long-press */
+}
+/* En dessous de 16px, iOS zoome la page au focus et ne dézoome pas (mobile-native §4) */
+@media (pointer: coarse){
+  .field input, .field select, .field textarea, input, select, textarea{ font-size: 16px; }
+}
+/* Encochure / Dynamic Island : la barre de navigation ne passe plus sous le bord (mobile-native §7).
+   Le bandeau de consentement, fixé en bas, est traité sur place dans son propre bloc de style. */
+.nav{ padding-left: max(var(--pad, 1.2rem), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad, 1.2rem), env(safe-area-inset-right, 0px)); }
+
+/* ── feedback de pression : réponse au doigt, pas au relâchement ── */
+.btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-cta, .ch, .pn a, button, [role="button"]{
+  transition: transform var(--dur-press) var(--ease-out),
+              background-color var(--dur-fast) ease,
+              border-color var(--dur-fast) ease,
+              color var(--dur-fast) ease;
+}
+.btn:active, .btn-primary:active, .btn-ghost:active, .btn-submit:active, .nb:active,
+.nb-cta:active, button:active, [role="button"]:active, .ch:active, .pn a:active{
+  transform: scale(0.97);
+}
+
+/* ── Aucune promotion GPU déclarée dans ces pages (pas de `will-change`) : aucun décalage
+   de 1px n'a été observé, et une couche promue coûte de la mémoire GPU alors que le navigateur
+   promeut déjà transform/opacity. À ajouter sur l'élément animé seulement si un décalage apparaît. ── */
+
+/* ── mouvement réduit : on garde la couleur (compréhension), on retire le déplacement ── */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html{ scroll-behavior: auto; }
+  .tome, .train-card, .search-card, .ev-card, .pack, .prob-card, .step, .btn, .btn-primary,
+  .btn-ghost, .btn-submit, .nb, .nb-cta, button, [role="button"], .ch, .pn a{
+    transition-duration: 120ms;
+  }
+  .tome:hover, .train-card:hover, .search-card:hover, .ev-card:hover, .pack:hover,
+  .prob-card:hover, .step:hover, .btn:hover, .btn-primary:hover, .btn-ghost:hover,
+  .btn-submit:hover, .nb:hover, .nb-cta:hover, button:hover, .pn a:hover,
+  .tome:active, .train-card:active, .btn:active, .btn-primary:active, .btn-ghost:active,
+  .btn-submit:active, .nb:active, button:active, .ch:active{
+    transform: none;
+  }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://expertisefm.online/grille-preventif-curatif.html#fiche",
+  "headline": "Préventif ou curatif : la grille qui tranche",
+  "description": "Savoir, ligne par ligne, ce qui est planifié et ce qui n'est que réparé après la panne.",
+  "url": "https://expertisefm.online/grille-preventif-curatif.html",
+  "inLanguage": "fr-FR",
+  "datePublished": "2026-09-24",
+  "dateModified": "2026-09-24",
+  "author": {
+    "@id": "https://expertisefm.online/#laurent-moise"
+  },
+  "publisher": {
+    "@id": "https://expertisefm.online/#organisation"
+  },
+  "isPartOf": {
+    "@id": "https://expertisefm.online/fiches-outils.html#collection"
+  },
+  "about": "Préventif ou curatif : la grille qui tranche"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ExpertiseFM",
+      "item": "https://expertisefm.online/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Fiches outils",
+      "item": "https://expertisefm.online/fiches-outils.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Préventif ou curatif : la grille qui tranche",
+      "item": "https://expertisefm.online/grille-preventif-curatif.html"
+    }
+  ]
+}
+</script>
+</head><body><div class="wrap">
+<div class="top"><span><b>ExpertiseFM</b> — Pilote d'environnements opérationnels</span>
+<span>Document de méthode · mot-clé <b>ENTRETIEN</b></span></div>
+<span class="eyebrow">Fiche outil · 1 page</span>
+<h1 data-motion="reveal">Préventif ou curatif : la grille qui tranche</h1>
+<p class="promesse" data-motion="reveal">Savoir, ligne par ligne, ce qui est planifié et ce qui n'est que réparé après la panne.</p>
+<div class="meta">
+<div><span>Pour qui</span><p>Responsable d'exploitation, gestionnaire technique, direction immobilière</p></div>
+<div><span>Preuve à produire</span><p>Deux relevés GMAO successifs comparables (même période, même périmètre).</p></div>
+</div>
+<h2 data-motion="reveal">Le partage réel des interventions</h2>
+<ul>
+<li>Combien de demandes sont closes la veille du passage préventif ?</li>
+<li>Quelle part des interventions est déclenchée par un appel, non par un plan ?</li>
+<li>Existe-t-il un état daté des équipements non visités depuis 12 mois ?</li>
+</ul>
+<h2 data-motion="reveal">Ce que dit le contrat</h2>
+<ul>
+<li>Le nombre de visites préventives est-il écrit, ou « selon besoin » ?</li>
+<li>La périodicité par famille d'équipement est-elle listée ?</li>
+<li>Le compte rendu de visite est-il transmis sans relance ?</li>
+</ul>
+<h2 data-motion="reveal">Ce que la décision engage</h2>
+<ul>
+<li>Un plan préventif se juge sur ce qu'il évite et coûte, pas sur le nombre de visites.</li>
+<li>Une ligne en réactif est un risque accepté : il doit être écrit, chiffré et assumé.</li>
+<li>Renégocier, renforcer ou internaliser : l'arbitrage se prend sur pièces, avec le budget.</li>
+</ul>
+<div class="a-retenir" data-motion="reveal"><span>À retenir</span>Une fiche dit où regarder. Elle ne connaît ni votre patrimoine, ni votre budget, ni ce que vous pouvez engager cette année : le chiffrage et l'arbitrage se font sur pièces, avec quelqu'un qui en répond.</div>
+<div class="cta" data-motion="reveal"><h3>Combien cela vous coûte-t-il, sur votre site ?</h3>
+<p>Le diagnostic flash confronte ces lignes à vos pièces et à votre terrain : ce qui est ouvert, ce que cela coûte par an, et ce qui peut attendre. Un premier échange, sans engagement, et vous repartez avec des écarts chiffrés — pas une liste de bonnes intentions.</p>
+<a class="btn" href="https://expertisefm.online/#contact">Faire chiffrer mes écarts</a></div>
+<div class="cta noprint"><h3>Le recevoir en PDF</h3><p>Utilisez « Imprimer » puis « Enregistrer au format PDF » : la mise en page est prévue pour une impression A4 propre. Pour les prochains outils, écrivez à <a href="mailto:contact@expertisefm.online">contact@expertisefm.online</a> ou envoyez le mot-clé <b>ENTRETIEN</b> en message privé LinkedIn.</p><p><a href="./fiches-outils.html">Voir les 11 fiches outils</a> · <a href="https://expertisefm.online">Retour au site</a></p></div>
+<div class="pn noprint">
+<a href="./checklist-passation-site.html"><span>← Fiche précédente</span><b>PASSATION</b></a>
+<a class="n" href="./grille-audit-consultation.html"><span>Fiche suivante →</span><b>GRILLE</b></a>
+</div>
+<div class="foot">
+<span>ExpertiseFM — Laurent Moïse · <a href="https://expertisefm.online">expertisefm.online</a> · <a href="mailto:contact@expertisefm.online">contact@expertisefm.online</a></span>
+<span>Aucune donnée client · aucune échéance inventée · <a href="./lexique.html">Lexique</a></span>
+</div></div>
+<!-- Bannière de consentement — mesure d'audience GA4 -->
+<style>
+#fm-consent{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#01203E;color:#FFFFFF;border-top:1px solid rgba(253,191,1,.45);box-shadow:0 -10px 30px rgba(255,255,255,.14);font-family:'DM Sans',sans-serif}
+#fm-consent .fm-consent-inner{max-width:1020px;margin:0 auto;padding:16px 24px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+#fm-consent p{margin:0;font-size:14px;line-height:1.55;flex:1 1 420px;color:rgba(255,255,255,.86)}
+#fm-consent a{color:#FDBF01;text-decoration:underline}
+#fm-consent .fm-consent-actions{display:flex;gap:10px;flex-shrink:0}
+#fm-consent button{font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:11px 22px;cursor:pointer;border-radius:2px}
+#fm-consent-accepter{background:#FDBF01;color:#01203E;border:1px solid #FDBF01;font-weight:500}
+@media (hover: hover) and (pointer: fine) { #fm-consent-accepter:hover { background:#FFD24A;border-color:#FFD24A } }
+#fm-consent-refuser{background:transparent;color:#FFFFFF;border:1px solid rgba(253,191,1,.6)}
+@media (hover: hover) and (pointer: fine) { #fm-consent-refuser:hover { border-color:#FDBF01 } }
+@media (max-width:560px){#fm-consent .fm-consent-actions{width:100%}#fm-consent button{flex:1}}
+@media print{#fm-consent{display:none!important}}
+</style>
+<div id="fm-consent" role="region" aria-label="Consentement pour la mesure d'audience" hidden>
+  <div class="fm-consent-inner">
+    <p>Ce site mesure son audience avec Google Analytics&nbsp;4, uniquement après votre accord. Aucun cookie ni identifiant ni clé de stockage conservé avant votre choix, aucune publicité, aucune revente de données. <a href="confidentialite.html">Politique de confidentialité</a></p>
+    <div class="fm-consent-actions">
+      <button type="button" id="fm-consent-accepter">J'accepte</button>
+      <button type="button" id="fm-consent-refuser">Je refuse</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var CLE = 'fm_consent_v2';
+  var boite = document.getElementById('fm-consent');
+  function enregistrer(valeur) {
+    try { localStorage.setItem(CLE, valeur); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': valeur,
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+    boite.hidden = true;
+  }
+  window.fmConsentOuvrir = function () { boite.hidden = false; };
+  document.getElementById('fm-consent-accepter').addEventListener('click', function () { enregistrer('granted'); });
+  document.getElementById('fm-consent-refuser').addEventListener('click', function () { enregistrer('denied'); });
+  var deja = null;
+  try { deja = localStorage.getItem(CLE); } catch (e) {}
+  if (!deja) { boite.hidden = false; }
+})();
+</script>
+</body></html>

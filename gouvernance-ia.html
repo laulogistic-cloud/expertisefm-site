@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#01182F">
+<!-- Mode Consentement v2 -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var fmChoix = 'denied';
+  try {
+    var fmDeja = localStorage.getItem('fm_consent_v2');
+    if (fmDeja === 'granted' || fmDeja === 'denied') { fmChoix = fmDeja; }
+  } catch (e) {}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': fmChoix,
+    'wait_for_update': 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1VK90JVF1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z1VK90JVF1');
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gouvernance IA — 6 couches pour un cadre solide | ExpertiseFM</title>
+<meta name="description" content="Six couches pour bâtir une gouvernance IA solide : inventaire, données, sécurité et accès, assurance des modèles, supervision humaine, audit.">
+<meta name="robots" content="index, follow">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ExpertiseFM — consultant FM &amp; Property Management">
+<meta property="og:site_name" content="ExpertiseFM">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Gouvernance IA — 6 couches pour un cadre solide">
+<meta property="og:description" content="Construire d'abord les 90 % avant de se concentrer sur la politique.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://expertisefm.online/gouvernance-ia.html">
+<meta property="og:image" content="https://expertisefm.online/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://expertisefm.online/og-image.png">
+<link rel="canonical" href="https://expertisefm.online/gouvernance-ia.html">
+<link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-400-n.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="motion/vendor/lenis.css">
+<script src="motion/vendor/gsap.min.js" defer></script>
+<script src="motion/vendor/ScrollTrigger.min.js" defer></script>
+<script src="motion/vendor/SplitText.min.js" defer></script>
+<script src="motion/vendor/lenis.min.js" defer></script>
+<script src="motion/site-motion.js" defer></script>
+<style>
+:root{--nav:rgba(253,191,1,.08);--navy:#01182F;--card:#01203E;--card2:#013264;--gold:#FDBF01;--goldw:#FFD24A;--text:rgba(255,255,255,.84);--dim:rgba(255,255,255,.55);--line:rgba(253,191,1,.22);/* Impeccable design tokens */--tone-primary:var(--goldw);--tone-secondary:var(--gold);--tone-accent:#FDBF01;--type-scale:'Cormorant Garamond',serif;--spacing-unit:1rem;--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--dur-press:.16s;--dur-fast:.18s;--dur-base:.22s;--dur-slow:.32s}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:radial-gradient(1200px 800px at 50% -10%, rgba(253,191,1,.06), transparent 60%), var(--navy);color:var(--text);line-height:1.8;padding:40px 20px 90px}
+.wrap{max-width:900px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.top a{color:var(--goldw);text-decoration:none}
+.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.8vw,52px);font-weight:700;color:#fff;line-height:1.08;margin:10px 0 16px}
+.lede{font-size:18px;font-weight:300;color:var(--dim);max-width:72ch;margin-bottom:32px}
+.couches{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.couche{background:var(--card);border:1px solid var(--line);padding:28px 32px;border-radius:2px;display:grid;grid-template-columns:80px 1fr;gap:24px;align-items:start}
+.couche-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;color:var(--gold);line-height:1}
+.couche-content h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#fff;margin-bottom:12px}
+.couche-content p{font-size:15px;color:var(--text);margin-bottom:12px}
+.couche-content ul{list-style:none;margin:16px 0}
+.couche-content li{position:relative;padding:6px 0 6px 22px;font-size:14px;color:var(--text)}
+.couche-content li::before{content:'↳';position:absolute;left:0;color:var(--gold)}
+.couche-content .note{background:var(--gold-pale);border-left:3px solid var(--gold);padding:16px 18px;margin-top:16px;font-size:14px;color:var(--text)}
+.highlight{margin:40px 0;padding:24px 28px;background:linear-gradient(90deg, rgba(253,191,1,0.08) 0%, transparent 100%);border-left:4px solid var(--gold)}
+.highlight p{font-size:16px;color:#fff;line-height:1.7;margin-bottom:10px}
+.highlight p:last-child{margin-bottom:0}
+.action{margin:40px 0;padding:28px;background:var(--card);border:1px solid var(--line);text-align:center}
+.action h3{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;margin-bottom:12px}
+.action p{font-size:15px;color:var(--dim);margin-bottom:20px;max-width:60ch;margin-left:auto;margin-right:auto}
+.action a{display:inline-block;background:var(--gold);color:var(--navy);padding:14px 28px;text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+footer a{color:var(--goldw);text-decoration:none}
+@media (max-width:700px){.couche{grid-template-columns:1fr;gap:16px}.couche-num{font-size:32px}}
+/* ── Baseline tactile et mouvement — même socle que les autres pages ── */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"] { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (pointer: coarse){.top a,.cta a,button{min-height:44px;display:inline-flex;align-items:center}}
+@media (max-width: 600px){.couche{grid-template-columns:1fr;gap:12px}}
+@media (prefers-reduced-motion: reduce){*{transition-duration:1ms!important;animation:none!important;transform: none !important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="index.html" aria-label="ExpertiseFM — accueil" style="display:block"><img src="assets/logo-expertisefm-compact-inverse.png" alt="ExpertiseFM" style="height:28px;width:auto;display:block"></a>
+  <span>Gouvernance IA</span>
+</div>
+
+<p class="eyebrow">Cadre méthodique</p>
+<h1 data-motion="reveal">Six couches pour bâtir une gouvernance IA solide</h1>
+<p class="lede" data-motion="reveal">Une politique posée sur cinq couches manquantes reste une simple checklist. Construisez d'abord les 90 %.</p>
+
+<div class="couches" data-motion="stagger">
+  <div class="couche">
+    <div class="couche-num">01</div>
+    <div class="couche-content">
+      <h2>Inventaire IA</h2>
+      <p>On ne contrôle pas ce qu'on ne voit pas.</p>
+      <ul>
+        <li>Listez chaque modèle et chaque copilote utilisé au sein de l'organisation</li>
+        <li>Listez chaque scoring automatisé</li>
+        <li>Identifiez les outils utilisés en shadow IT</li>
+      </ul>
+      <div class="note"><strong>Point de départ :</strong> Listez chaque outil d'IA que votre équipe utilise vraiment. Chaque chatbot, chaque scoring.</div>
+    </div>
+  </div>
+
+  <div class="couche">
+    <div class="couche-num">02</div>
+    <div class="couche-content">
+      <h2>Fondation des données</h2>
+      <p>La qualité des données conditionne directement la fiabilité des réponses.</p>
+      <ul>
+        <li>Assurez la traçabilité des données utilisées</li>
+        <li>Garantie de qualité et de fraîcheur</li>
+        <li>Contrôle des biais</li>
+      </ul>
+      <p>Une donnée défaillante ne s'annonce jamais. Elle produit en silence de mauvaises réponses.</p>
+    </div>
+  </div>
+
+  <div class="couche">
+    <div class="couche-num">03</div>
+    <div class="couche-content">
+      <h2>Sécurité et accès aux données</h2>
+      <p>Le principe du moindre privilège doit s'appliquer rigoureusement.</p>
+      <ul>
+        <li>Chiffrement des données</li>
+        <li>Anonymisation lorsque pertinent</li>
+        <li>Moindre privilège</li>
+      </ul>
+      <p>Tout le monde n'a pas besoin d'une clé.</p>
+    </div>
+  </div>
+
+  <div class="couche">
+    <div class="couche-num">04</div>
+    <div class="couche-content">
+      <h2>Assurance des modèles</h2>
+      <p>Un modèle validé hier n'est plus nécessairement adapté aujourd'hui.</p>
+      <ul>
+        <li>Model cards et benchmarks à jour</li>
+        <li>Tests d'équité et red-teaming</li>
+        <li>Suivi du drift</li>
+      </ul>
+      <p>Le modèle validé le trimestre dernier n'est plus celui qui tourne aujourd'hui.</p>
+    </div>
+  </div>
+
+  <div class="couche">
+    <div class="couche-num">05</div>
+    <div class="couche-content">
+      <h2>Supervision humaine</h2>
+      <p>L'humain doit conserver le dernier mot sur les décisions critiques.</p>
+      <ul>
+        <li>Circuits de relecture clairs</li>
+        <li>Droit de veto effectif</li>
+        <li>Responsabilités clairement assignées</li>
+      </ul>
+      <p>Quelqu'un doit pouvoir l'arrêter.</p>
+    </div>
+  </div>
+
+  <div class="couche">
+    <div class="couche-num">06</div>
+    <div class="couche-content">
+      <h2>Conformité et audit</h2>
+      <p>La traçabilité est la garantie de la responsabilité.</p>
+      <ul>
+        <li>Associez chaque système aux règles qui s'appliquent</li>
+        <li>Loggez tout</li>
+        <li>Conservez une trace exploitable</li>
+      </ul>
+      <p>Sans trace de ce que votre IA a fait, c'est comme si elle ne l'avait jamais fait.</p>
+    </div>
+  </div>
+</div>
+
+<div class="highlight" data-motion="reveal">
+  <p><strong>Cette dernière couche, c'est les 10 %.</strong></p>
+  <p>La plupart des entreprises commencent par là.</p>
+  <p>Une politique posée sur cinq couches manquantes reste une simple checklist.</p>
+</div>
+
+<footer>
+  <p>ExpertiseFM — Laurent Moïse · <a href="mailto:contact@expertisefm.online">contact@expertisefm.online</a></p>
+  <p><a href="index.html">Accueil</a> · <a href="offre-ExpertiseFM.html">L'offre</a> · <a href="fiches-outils.html">Fiches outils</a></p>
+</footer>
+
+</div>
+</body>
+</html>

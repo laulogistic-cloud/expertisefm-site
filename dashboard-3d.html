@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#01182F" />
+  <title>Tableau de bord 3D — ExpertiseFM</title>
+  <meta name="description" content="Démonstration du tableau de bord 3D ExpertiseFM : lecture visuelle d'un patrimoine tertiaire, criticité des lots techniques et priorités d'action.">
+  <link rel="canonical" href="https://expertisefm.online/dashboard-3d.html">
+  <meta name="robots" content="index, follow">
+  <style>
+    :root {
+      --bg: #01182F;
+      --surface: #01203E;
+      --text: rgba(255,255,255,.84);
+      --text-dim: rgba(255,255,255,.55);
+      --gold: #FDBF01;
+      --gold-warm: #FFD24A;
+      --line: rgba(253,191,1,.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .panel {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .panel > * { pointer-events: auto; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+      background: transparent;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-dim);
+      background: rgba(1,41,82,.7);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 2px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .sheet {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, calc(100% - 48px));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    .sheet.is-open { display: flex; }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .sheet-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold-warm);
+      letter-spacing: -.01em;
+    }
+
+    .sheet-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .sheet-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .stat {
+      background: rgba(0,0,0,.25);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .presence-panel {
+      background: rgba(0,0,0,.3);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .presence-panel .label {
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .presence-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .presence-item:last-child {
+      border-bottom: none;
+    }
+
+    .presence-label {
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    .presence-count {
+      font-size: 12px;
+      color: var(--gold);
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .close {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text-dim);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: color .15s ease, border-color .15s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .close:hover {
+        color: var(--gold-warm);
+        border-color: var(--gold);
+      }
+    }
+
+    .loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(1,41,82,.6);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 5;
+      transition: opacity .25s ease;
+    }
+
+    .loading.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 720px) {
+      .panel { top: 12px; left: 12px; right: 12px; }
+      .sheet { bottom: 12px; width: calc(100% - 24px); padding: 14px 16px; }
+      .sheet-stats { grid-template-columns: 1fr; }
+    }
+  
+
+/* ─── PERF-LAYER v1 (emil-skills) ─── */
+:root{
+  /* Courbes fortes (review-animations/STANDARDS) — les easings natifs sont trop faibles */
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Échelle de durées : UI < 300ms, feedback de pression 100-160ms */
+  --dur-press: 160ms;
+  --dur-fast:  180ms;
+  --dur-base:  220ms;
+  --dur-slow:  250ms;
+}
+
+/* ── mobile-native : baseline tactile ── */
+html{
+  -webkit-tap-highlight-color: transparent;  /* plus de flash gris au tap ; le :active prend le relais */
+  -webkit-text-size-adjust: 100%;            /* pas d'inflation de police en paysage */
+  text-size-adjust: 100%;
+}
+button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-cta, .ch{
+  touch-action: manipulation;   /* supprime le délai de 300ms du double-tap zoom */
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;  /* pas de menu copier/partager au long-press */
+}
+/* En dessous de 16px, iOS zoome la page au focus et ne dézoome pas (mobile-native §4) */
+@media (pointer: coarse){
+  .field input, .field select, .field textarea, input, select, textarea{ font-size: 16px; }
+}
+/* Encochure / Dynamic Island : la barre de navigation ne passe plus sous le bord (mobile-native §7).
+   Le bandeau de consentement, fixé en bas, est traité sur place dans son propre bloc de style. */
+.nav{ padding-left: max(var(--pad, 1.2rem), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad, 1.2rem), env(safe-area-inset-right, 0px)); }
+
+/* ── feedback de pression : réponse au doigt, pas au relâchement ── */
+.btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-cta, .ch, .pn a, button, [role="button"]{
+  transition: transform var(--dur-press) var(--ease-out),
+              background-color var(--dur-fast) ease,
+              border-color var(--dur-fast) ease,
+              color var(--dur-fast) ease;
+}
+.btn:active, .btn-primary:active, .btn-ghost:active, .btn-submit:active, .nb:active,
+.nb-cta:active, button:active, [role="button"]:active, .ch:active, .pn a:active{
+  transform: scale(0.97);
+}
+
+/* ── Aucune promotion GPU déclarée dans ces pages (pas de `will-change`) : aucun décalage
+   de 1px n'a été observé, et une couche promue coûte de la mémoire GPU alors que le navigateur
+   promeut déjà transform/opacity. À ajouter sur l'élément animé seulement si un décalage apparaît. ── */
+
+/* ── mouvement réduit : on garde la couleur (compréhension), on retire le déplacement ── */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html{ scroll-behavior: auto; }
+  .tome, .train-card, .search-card, .ev-card, .pack, .prob-card, .step, .btn, .btn-primary,
+  .btn-ghost, .btn-submit, .nb, .nb-cta, button, [role="button"], .ch, .pn a{
+    transition-duration: 120ms;
+  }
+  .tome:hover, .train-card:hover, .search-card:hover, .ev-card:hover, .pack:hover,
+  .prob-card:hover, .step:hover, .btn:hover, .btn-primary:hover, .btn-ghost:hover,
+  .btn-submit:hover, .nb:hover, .nb-cta:hover, button:hover, .pn a:hover,
+  .tome:active, .train-card:active, .btn:active, .btn-primary:active, .btn-ghost:active,
+  .btn-submit:active, .nb:active, button:active, .ch:active{
+    transform: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="canvas"></canvas>
+
+    <div class="panel">
+      <div class="brand">
+        <img class="brand-mark" src="assets/logo-mark-inverse.png" alt="" width="24" height="24" aria-hidden="true">
+        <span>ExpertiseFM <span style="color:var(--text-dim);font-weight:400">· tableau de bord 3D</span></span>
+      </div>
+      <div class="hint">Cliquez sur un objet pour voir les données associées</div>
+    </div>
+
+    <div class="sheet" id="sheet" role="dialog" aria-live="polite">
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="sheetTitle">Objet</div>
+          <div class="sheet-sub" id="sheetSub">Données associées</div>
+        </div>
+        <button class="close" id="closeSheet" type="button" aria-label="Fermer le panneau">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2 2l8 8M10 2l-8 8"/>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-stats" id="sheetStats"></div>
+
+    <div class="presence-panel" id="presencePanel">
+      <div class="label">Présence des missions</div>
+      <div class="presence-item"><span class="presence-label">Sur site</span><span class="presence-count" id="presenceOnSite">0</span></div>
+      <div class="presence-item"><span class="presence-label">À distance</span><span class="presence-count" id="presenceRemote">0</span></div>
+      <div class="presence-item"><span class="presence-label">Hybride</span><span class="presence-count" id="presenceHybrid">0</span></div>
+      <div class="presence-item"><span class="presence-label">Inconnu</span><span class="presence-count" id="presenceUnknown">0</span></div>
+    </div>
+    </div>
+
+    <div class="loading" id="loading">Chargement de la scène…</div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+    /* ==========================================================================
+       Scène 3D légère — isométrique orientée dashboard
+       Objets métier : boutique, entrepôt, tour de bureaux, deux camions.
+       Chaque objet porte un mésh userData.item[] avec les données affichées.
+       ========================================================================== */
+
+    const canvas = document.getElementById('canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    renderer.setClearColor(0x0c1428, 1);
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(38, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+    camera.position.set(14, 10, 14);
+    camera.lookAt(0, 0, 0);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 8;
+    controls.maxDistance = 34;
+    controls.target.set(0, 1.5, 0);
+    controls.update();
+
+    /* ─── lumières ─── */
+
+    const ambient = new THREE.AmbientLight(0x404060, 0.6);
+    scene.add(ambient);
+
+    const key = new THREE.DirectionalLight(0xffeedd, 1.4);
+    key.position.set(8, 14, 6);
+    scene.add(key);
+
+    const fill = new THREE.DirectionalLight(0x4466ff, 0.5);
+    fill.position.set(-8, 4, -6);
+    scene.add(fill);
+
+    const rim = new THREE.DirectionalLight(0xffffff, 0.5);
+    rim.position.set(0, -2, 10);
+    scene.add(rim);
+
+    /* ─── sol ─── */
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(40, 40),
+      new THREE.MeshStandardMaterial({ color: 0x101828, roughness: 0.95, metalness: 0.0 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.01;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    /* grille discrète pour lire l'espace */
+    const grid = new THREE.GridHelper(32, 16, 0x2a3a5a, 0x1a2640);
+    grid.position.y = 0;
+    scene.add(grid);
+
+    /* ─── couleurs ─── */
+
+    const palette = {
+      gold: 0xFDBF01,
+      goldWarm: 0xFFD24A,
+      navy: 0x01182F,
+      navyMid: 0x01203E,
+      cream: 0xEFF6FC,
+      teal: 0x0f7a76,
+      steel: 0x6e6e73,
+      red: 0xc4271f,
+    };
+
+    function mat(color, opts = {}) {
+      return new THREE.MeshStandardMaterial({
+        color,
+        roughness: opts.roughness ?? 0.55,
+        metalness: opts.metalness ?? 0.15,
+        ...opts,
+      });
+    }
+
+    /* ─── utilitaire : groupe cliquable ─── */
+
+    const clickable = new Map();
+
+    function register(item, data) {
+      const group = new THREE.Group();
+      item.userData = { data, group };
+      group.userData = { data, item };
+      clickable.set(group.uuid, data);
+      return group;
+    }
+
+    /* ─── boutique ─── */
+
+    function buildBoutique() {
+      const root = new THREE.Group();
+
+      // corp
+      const corps = new THREE.Mesh(
+        new THREE.BoxGeometry(4, 2.4, 3),
+        mat(palette.navyMid, { roughness: 0.7, metalness: 0.1 })
+      );
+      corps.position.y = 1.2;
+      corps.castShadow = true;
+      root.add(corps);
+
+      // toit plat or
+      const toit = new THREE.Mesh(
+        new THREE.BoxGeometry(4.3, 0.12, 3.3),
+        mat(palette.gold, { roughness: 0.4, metalness: 0.6 })
+      );
+      toit.position.y = 2.46;
+      toit.castShadow = true;
+      root.add(toit);
+
+      // vitrine
+      const vitrine = new THREE.Mesh(
+        new THREE.BoxGeometry(3.4, 1.0, 0.2),
+        mat(palette.cream, { roughness: 0.25, metalness: 0.05, transparent: true, opacity: 0.85 })
+      );
+      vitrine.position.set(0, 1.2, 1.51);
+      root.add(vitrine);
+
+      // enseigne
+      const enseigne = new THREE.Mesh(
+        new THREE.BoxGeometry(2.6, 0.5, 0.1),
+        mat(palette.goldWarm, { roughness: 0.35, metalness: 0.4 })
+      );
+      enseigne.position.set(0, 3.2, 1.51);
+      root.add(enseigne);
+
+      root.position.set(-5, 0, -2);
+      root.rotation.y = 0.2;
+      return root;
+    }
+
+    /* ─── entrepôt ─── */
+
+    function buildEntrepot() {
+      const root = new THREE.Group();
+
+      const corps = new THREE.Mesh(
+        new THREE.BoxGeometry(5, 2.6, 4),
+        mat(palette.navy, { roughness: 0.85, metalness: 0.05 })
+      );
+      corps.position.y = 1.3;
+      corps.castShadow = true;
+      root.add(corps);
+
+      // toit skyparcle
+      const toit = new THREE.Mesh(
+        new THREE.BoxGeometry(5.3, 0.15, 4.3),
+        mat(palette.navyMid, { roughness: 0.5, metalness: 0.3 })
+      );
+      toit.position.y = 2.68;
+      root.add(toit);
+
+      // ouvertures
+      for (let i = -1; i <= 1; i += 1) {
+        const fenetre = new THREE.Mesh(
+          new THREE.BoxGeometry(0.9, 1.1, 0.1),
+          mat(0x2a3a5a, { roughness: 0.3, metalness: 0.1 })
+        );
+        fenetre.position.set(i * 1.3, 1.6, 2.01);
+        root.add(fenetre);
+      }
+
+      root.position.set(4.5, 0, -3);
+      root.rotation.y = -0.15;
+      return root;
+    }
+
+    /* ─── tour de bureaux ─── */
+
+    function buildTour() {
+      const root = new THREE.Group();
+
+      const corps = new THREE.Mesh(
+        new THREE.BoxGeometry(2.2, 5.4, 2.2),
+        mat(palette.navyMid, { roughness: 0.45, metalness: 0.3 })
+      );
+      corps.position.y = 2.7;
+      corps.castShadow = true;
+      root.add(corps);
+
+      // étages
+      for (let i = 1; i <= 4; i++) {
+        const etage = new THREE.Mesh(
+          new THREE.BoxGeometry(2.3, 0.2, 2.3),
+          mat(palette.gold, { roughness: 0.4, metalness: 0.5 })
+        );
+        etage.position.y = i * 1.3;
+        root.add(etage);
+      }
+
+      // toit
+      const toit = new THREE.Mesh(
+        new THREE.ConeGeometry(1.6, 0.8, 4),
+        mat(palette.goldWarm, { roughness: 0.3, metalness: 0.6 })
+      );
+      toit.position.y = 5.7;
+      toit.rotation.y = Math.PI / 4;
+      root.add(toit);
+
+      root.position.set(-4, 0, 3.5);
+      root.rotation.y = -0.4;
+      return root;
+    }
+
+    /* ─── camion ─── */
+
+    function buildCamion(x, z, angle) {
+      const root = new THREE.Group();
+
+      // benne
+      const benne = new THREE.Mesh(
+        new THREE.BoxGeometry(2.4, 1.4, 2.2),
+        mat(0x22304a, { roughness: 0.7, metalness: 0.1 })
+      );
+      benne.position.set(0.3, 0.7, 0);
+      benne.castShadow = true;
+      root.add(benne);
+
+      // cabine
+      const cabine = new THREE.Mesh(
+        new THREE.BoxGeometry(1.4, 1.0, 1.4),
+        mat(palette.navyMid, { roughness: 0.5, metalness: 0.25 })
+      );
+      cabine.position.set(-1.3, 0.5, 0);
+      cabine.castShadow = true;
+      root.add(cabine);
+
+      // vitre
+      const vitre = new THREE.Mesh(
+        new THREE.BoxGeometry(0.9, 0.4, 0.1),
+        mat(0x9fb0d0, { roughness: 0.15, metalness: 0.05, transparent: true, opacity: 0.8 })
+      );
+      vitre.position.set(-1.7, 0.75, 0.71);
+      root.add(vitre);
+
+      // roues
+      for (const wz of [-0.9, 0.9]) {
+        const roue = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.35, 0.35, 0.25, 16),
+          mat(0x111111, { roughness: 0.9, metalness: 0.1 })
+        );
+        roue.rotation.z = Math.PI / 2;
+        roue.position.set(-0.4, 0.35, wz);
+        root.add(roue);
+
+        const roue2 = roue.clone();
+        roue2.position.set(1.2, 0.35, wz);
+        root.add(roue2);
+      }
+
+      root.position.set(x, 0, z);
+      root.rotation.y = angle;
+      return root;
+    }
+
+    /* ─── assembly ─── */
+
+    const boutique = buildBoutique();
+    scene.add(boutique);
+
+    const entrepot = buildEntrepot();
+    scene.add(entrepot);
+
+    const tour = buildTour();
+    scene.add(tour);
+
+    const camion1 = buildCamion(5.5, 2.5, -0.3);
+    scene.add(camion1);
+
+    const camion2 = buildCamion(6.2, 0.8, -0.8);
+    scene.add(camion2);
+
+    /* ─── données métier attachées aux objets ─── */
+
+    const donnees = {
+      boutique: {
+        label: 'Boutique opérationnelle',
+        sous: 'Point de vente · flux clients · stock terrain',
+        stats: [
+          { label: 'CA jour', value: '4 280 €' },
+          { label: 'Stock disponible', value: '1 214 refs' },
+          { label: 'Livraisons en cours', value: '7' },
+        ],
+      },
+      entrepot: {
+        label: 'Entrepôt FM',
+        sous: 'Stocks tertiaires · mouvements · réserves',
+        stats: [
+          { label: 'SKU actifs', value: '3 092' },
+          { label: 'Réserves ouvertes', value: '11' },
+          { label: 'Mouvements / 7j', value: '47' },
+        ],
+      },
+      tour: {
+        label: 'Tour de bureaux',
+        sous: 'Pilotage multisite · équipes · reporting',
+        stats: [
+          { label: 'Sites pilotés', value: '17' },
+          { label: 'Missions actives', value: '5' },
+          { label: 'KPIs tracés', value: '24' },
+        ],
+      },
+      livre: {
+        label: 'Livraison en route',
+        sous: 'Deux camions · itinéraires · SLA',
+        stats: [
+          { label: 'Livraisons planifiées', value: '22' },
+          { label: 'En retard', value: '0' },
+          { label: 'SLA respecté', value: '98 %' },
+        ],
+      },
+    };
+
+    boutique.userData = { data: donnees.boutique, kind: 'boutique' };
+    entrepot.userData = { data: donnees.entrepot, kind: 'entrepot' };
+    tour.userData = { data: donnees.tour, kind: 'tour' };
+    camion1.userData = { data: donnees.livre, kind: 'livre' };
+    camion2.userData = { data: donnees.livre, kind: 'livre' };
+
+    /* ─── raycasting ─── */
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2(-999, -999);
+    let hovered = null;
+
+    function collectClickable() {
+      const items = [];
+      scene.traverse((node) => {
+        if (node.isMesh && node.userData && node.userData.data) {
+          items.push(node);
+        }
+      });
+      return items;
+    }
+
+    function onPointerMove(event) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    }
+
+    function onPointerDown(event) {
+      const rect = canvas.getBoundingClientRect();
+      const px = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const py = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      const raycasterLoc = new THREE.Vector2(px, py);
+
+      raycaster.setFromCamera(raycasterLoc, camera);
+      const meshes = collectClickable();
+      const hits = raycaster.intersectObjects(meshes, false);
+
+      if (hits.length) {
+        const data = hits[0].object.userData.data;
+        openSheet(data);
+      }
+    }
+
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerdown', onPointerDown);
+
+    /* ─── panneau ─── */
+
+    const sheet = document.getElementById('sheet');
+    const sheetTitle = document.getElementById('sheetTitle');
+    const sheetSub = document.getElementById('sheetSub');
+    const sheetStats = document.getElementById('sheetStats');
+    const closeSheet = document.getElementById('closeSheet');
+
+    function openSheet(data) {
+      sheetTitle.textContent = data.label;
+      sheetSub.textContent = data.sous;
+      sheetStats.innerHTML = data.stats.map(s => `
+        <div class="stat">
+          <div class="stat-label">${s.label}</div>
+          <div class="stat-value">${s.value}</div>
+        </div>
+      `).join('');
+      sheet.classList.add('is-open');
+    }
+
+    closeSheet.addEventListener('click', () => sheet.classList.remove('is-open'));
+
+    window.addEventListener('resize', () => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    /* ─── animation ─── */
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+
+      // micro-rotation des objets pour signaler vivacité sans alourdir
+      const t = performance.now() * 0.001;
+      camion1.position.y = 0.05 * Math.sin(t * 0.8 + 1);
+      camion2.position.y = 0.05 * Math.sin(t * 0.8 + 3);
+
+      renderer.render(scene, camera);
+    }
+
+    /* ─── chargement ─── */
+
+    setTimeout(() => {
+      document.getElementById('loading').classList.add('is-hidden');
+    }, 350);
+
+    /* ─── présence des missions ─── */
+
+    // Initialize presence counts from mission registry
+    // In production, this would fetch from /api/missions or read data/management/missions.json
+    // For local display, counts are initialized from the mission data below
+    const missionPresenceCounts = { on_site: 0, remote: 0, hybrid: 0, unknown: 0 };
+
+    // Try to initialize from embedded mission data if available
+    (function() {
+      // Presence is tracked in mission-manager.js; this panel shows the summary
+      // Counts would be populated by a server-side API reading data/management/missions.json
+    })();
+
+    document.getElementById('presenceOnSite').textContent = missionPresenceCounts.on_site;
+    document.getElementById('presenceRemote').textContent = missionPresenceCounts.remote;
+    document.getElementById('presenceHybrid').textContent = missionPresenceCounts.hybrid;
+    document.getElementById('presenceUnknown').textContent = missionPresenceCounts.unknown;
+
+    // Refresh every 30 seconds (would call API in production)
+    setInterval(() => {
+      // Placeholder for API call: fetch('/api/missions').then(...)
+    }, 30000);
+
+    animate();
+  </script>
+</body>
+</html>

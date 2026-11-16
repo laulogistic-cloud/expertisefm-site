@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<!-- Mode Consentement v2 : défauts posés AVANT tout envoi (ordre critique), choix mémorisé localement -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var fmChoix = 'denied';
+  try {
+    var fmDeja = localStorage.getItem('fm_consent_v2');
+    if (fmDeja === 'granted' || fmDeja === 'denied') { fmChoix = fmDeja; }
+  } catch (e) {}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': fmChoix,
+    'wait_for_update': 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1VK90JVF1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z1VK90JVF1');
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Contact — ExpertiseFM, réponse sous 24 h ouvrées</title>
+<meta name="description" content="Décrivez votre situation : réponse écrite sous 24 h ouvrées. Consultant FM et Property Management, reprise d'exploitation, audit, pilotage multisite.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ExpertiseFM — consultant FM &amp; Property Management">
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="ExpertiseFM — Contact">
+<meta property="og:description" content="Décrivez votre situation : réponse sous 24h ouvrées.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://expertisefm.online/contact.html">
+<meta property="og:image" content="https://expertisefm.online/og-image.png">
+<meta property="og:site_name" content="ExpertiseFM">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://expertisefm.online/og-image.png">
+<meta name="theme-color" content="#01182F">
+<link rel="canonical" href="https://expertisefm.online/contact.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2301182F'/%3E%3Crect%20x='24'%20y='24'%20width='16'%20height='16'%20fill='%23FDBF01'%20transform='rotate(45%2032%2032)'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-400-n.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="motion/vendor/lenis.css">
+<script src="motion/vendor/gsap.min.js" defer></script>
+<script src="motion/vendor/ScrollTrigger.min.js" defer></script>
+<script src="motion/vendor/SplitText.min.js" defer></script>
+<script src="motion/vendor/lenis.min.js" defer></script>
+<script src="motion/site-motion.js" defer></script>
+<style>
+:root{--navy:#01182F;--navy-mid:#01203E;--card:#01203E;--card2:#013264;--gold:#FDBF01;--goldw:#FFD24A;--gold-pale:rgba(253,191,1,.10);--white:#fff;--text:rgba(255,255,255,.84);--dim:rgba(255,255,255,.55);--line:rgba(253,191,1,.22)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:radial-gradient(1200px 800px at 50% -10%, rgba(253,191,1,.06), transparent 60%), var(--navy);color:var(--text);line-height:1.7;padding:40px 20px 90px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.top a{color:var(--goldw);text-decoration:none}
+.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.4vw,44px);font-weight:700;color:#fff;line-height:1.1;margin:10px 0 12px}
+.lede{font-size:16px;max-width:70ch;margin-bottom:24px}
+.form-card{background:var(--card);border:1px solid var(--line);padding:30px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;color:var(--gold);text-transform:uppercase;margin-bottom:7px;letter-spacing:.1em}
+.field input,.field select,.field textarea{width:100%;padding:12px;background:var(--navy-mid);border:1px solid var(--line);color:var(--white);font-family:inherit;border-radius:2px;font-size:14px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rgpd{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--dim);margin:6px 0 18px}
+.rgpd input{width:auto;margin-top:3px}
+.rgpd a{color:var(--goldw)}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg, var(--gold) 0%, var(--goldw) 100%);color:var(--navy);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:16px 38px;border:none;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:0 40px 80px -60px rgba(253,191,1,.9);transition:transform var(--dur-base) var(--ease-out)}
+.btn-primary::after{content:'→';font-size:12px;transition:transform var(--dur-base) var(--ease-out)}
+@media (hover: hover) and (pointer: fine) { .btn-primary:hover { transform:translateY(-4px); box-shadow:0 50px 90px -60px rgba(255,210,74,.8)} .btn-primary:hover::after{transform:translateX(4px)} }
+.btn-primary:disabled{opacity:.55;cursor:wait;transform:none}
+.err-panel{display:none;margin-top:14px;padding:14px 16px;font-size:13px;background:rgba(200,60,60,.12);border:1px solid rgba(200,60,60,.4);color:#E8B4B4;border-radius:2px}
+#confirmation{display:none;margin-top:22px;background:var(--card2);border:1px solid var(--gold);padding:26px}
+#confirmation h2{font-family:'Cormorant Garamond',serif;font-size:24px;color:#fff;margin-bottom:8px}
+.details{margin-top:34px;background:var(--card);border:1px solid var(--line);padding:26px}
+.details h2{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--gold);letter-spacing:.04em;margin-bottom:10px;font-weight:600}
+.details p{font-size:14px;margin-bottom:10px}
+.details a{color:var(--goldw);text-decoration:none}
+@media (hover: hover) and (pointer: fine) { .details a:hover { text-decoration:underline } }
+table.mini{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 6px}
+table.mini th{text-align:left;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.mini td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text)}
+table.mini td:first-child{white-space:nowrap}
+table.mini tr:last-child td{border-bottom:none}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;text-align:center;color:var(--dim)}
+footer a{color:var(--goldw);text-decoration:none}
+footer p{margin-bottom:6px}
+@media(max-width:640px){.deux{grid-template-columns:1fr}table.mini td:first-child{white-space:normal}}
+
+/* ─── PERF-LAYER v1 (emil-skills) ─── */
+:root{
+  /* Courbes fortes (review-animations/STANDARDS) — les easings natifs sont trop faibles */
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Échelle de durées : UI < 300ms, feedback de pression 100-160ms */
+  --dur-press: 160ms;
+  --dur-fast:  180ms;
+  --dur-base:  220ms;
+  --dur-slow:  250ms;
+}
+
+/* ── mobile-native : baseline tactile ── */
+html{
+  -webkit-tap-highlight-color: transparent;  /* plus de flash gris au tap ; le :active prend le relais */
+  -webkit-text-size-adjust: 100%;            /* pas d'inflation de police en paysage */
+  text-size-adjust: 100%;
+}
+button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-cta, .ch{
+  touch-action: manipulation;   /* supprime le délai de 300ms du double-tap zoom */
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;  /* pas de menu copier/partager au long-press */
+}
+/* En dessous de 16px, iOS zoome la page au focus et ne dézoome pas (mobile-native §4) */
+@media (pointer: coarse){
+  .field input, .field select, .field textarea, input, select, textarea{ font-size: 16px; }
+}
+/* Encochure / Dynamic Island : la barre de navigation ne passe plus sous le bord (mobile-native §7).
+   Le bandeau de consentement, fixé en bas, est traité sur place dans son propre bloc de style. */
+.nav{ padding-left: max(var(--pad, 1.2rem), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad, 1.2rem), env(safe-area-inset-right, 0px)); }
+
+/* ── feedback de pression : réponse au doigt, pas au relâchement ── */
+.btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-cta, .ch, .pn a, button, [role="button"]{
+  transition: transform var(--dur-press) var(--ease-out),
+              background-color var(--dur-fast) ease,
+              border-color var(--dur-fast) ease,
+              color var(--dur-fast) ease;
+}
+.btn:active, .btn-primary:active, .btn-ghost:active, .btn-submit:active, .nb:active,
+.nb-cta:active, button:active, [role="button"]:active, .ch:active, .pn a:active{
+  transform: scale(0.97);
+}
+
+/* ── Aucune promotion GPU déclarée dans ces pages (pas de `will-change`) : aucun décalage
+   de 1px n'a été observé, et une couche promue coûte de la mémoire GPU alors que le navigateur
+   promeut déjà transform/opacity. À ajouter sur l'élément animé seulement si un décalage apparaît. ── */
+
+/* ── mouvement réduit : on garde la couleur (compréhension), on retire le déplacement ── */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html{ scroll-behavior: auto; }
+  .tome, .train-card, .search-card, .ev-card, .pack, .prob-card, .step, .btn, .btn-primary,
+  .btn-ghost, .btn-submit, .nb, .nb-cta, button, [role="button"], .ch, .pn a{
+    transition-duration: 120ms;
+  }
+  .tome:hover, .train-card:hover, .search-card:hover, .ev-card:hover, .pack:hover,
+  .prob-card:hover, .step:hover, .btn:hover, .btn-primary:hover, .btn-ghost:hover,
+  .btn-submit:hover, .nb:hover, .nb-cta:hover, button:hover, .pn a:hover,
+  .tome:active, .train-card:active, .btn:active, .btn-primary:active, .btn-ghost:active,
+  .btn-submit:active, .nb:active, button:active, .ch:active{
+    transform: none;
+  }
+}
+</style></head>
+<body><div class="wrap">
+
+<div class="top">
+  <a href="index.html" aria-label="ExpertiseFM — accueil" style="display:block"><img src="assets/logo-expertisefm-compact-inverse.png" alt="ExpertiseFM" style="height:34px;width:auto;display:block"></a>
+  <span><a href="index.html">Accueil</a> · <a href="offre-expertisefm.html">L'offre</a></span>
+</div>
+
+<p class="eyebrow">Contact</p>
+<h1>Décrivez votre situation.</h1>
+<p class="lede">Quelques lignes suffisent : périmètre, enjeu, degré d'urgence. Vous recevez une
+réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence critique :</strong> indiquez-la dans le premier champ du formulaire, elle est traitée en priorité.</p>
+
+<div class="form-card" data-motion="reveal">
+
+  <div class="field">
+    <label for="q-nom">Nom &amp; prénom *</label>
+    <input type="text" id="q-nom" autocomplete="name" autocapitalize="words">
+  </div>
+  <div class="deux">
+    <div class="field">
+      <label for="q-email">Email professionnel *</label>
+      <input type="email" id="q-email" autocomplete="email" placeholder="nom@organisation.com" autocapitalize="none" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="q-org">Organisation / site *</label>
+      <input type="text" id="q-org" placeholder="Société, ASL, établissement…" autocapitalize="words">
+    </div>
+  </div>
+  <div class="field">
+    <label for="q-urgence">Degré d'urgence</label>
+    <select id="q-urgence">
+      <option value="normale">NORMALE — Diagnostic + restructuration progressive</option>
+      <option value="haute">HAUTE — Problème significatif, besoin sous 2-3 semaines</option>
+      <option value="critique">CRITIQUE — Situation incontrôlée, besoin immédiat (cette semaine)</option>
+    </select>
+  </div>
+  <div class="deux">
+    <div class="field">
+      <label for="q-surface">Surface approximative (m²)</label>
+      <input type="text" id="q-surface" placeholder="ex: 5000m², multisite…" autocapitalize="words">
+    </div>
+    <div class="field">
+      <label for="q-biens">Nombre de biens / bâtiments</label>
+      <input type="text" id="q-biens" placeholder="ex: 1 bâtiment, 5 actifs…" autocapitalize="words">
+    </div>
+  </div>
+  <div class="deux">
+    <div class="field">
+      <label for="q-type">Type d'actif</label>
+      <select id="q-type">
+        <option value="bureaux">Bureaux / Tertiaire</option>
+        <option value="logistique">Logistique / Industriel</option>
+        <option value="institutionnel">Institutionnel / Diplomatique</option>
+        <option value="mixte">Mixte</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="q-enjeu">Enjeu prioritaire</label>
+      <select id="q-enjeu">
+        <option value="">Sélectionner un enjeu</option>
+        <option value="historique">Absence d'historique technique / Perte de donnée</option>
+        <option value="personnel">Manque de personnel qualifié / Turn-over</option>
+        <option value="conformite">Réserves HSE / SSI critiques à lever</option>
+        <option value="prestataires">Doute sur l'exécution réelle des contrats</option>
+        <option value="reprise">Reprise d'actif / Passation complexe</option>
+        <option value="formation">Besoin de montée en compétences d'équipe</option>
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="q-msg">Précisions</label>
+    <textarea id="q-msg" rows="4" placeholder="Décrivez brièvement le point de blocage…"></textarea>
+  </div>
+  <div class="rgpd">
+    <input type="checkbox" id="q-rgpd">
+    <label for="q-rgpd">J'accepte qu'ExpertiseFM utilise ces données pour préparer ma réponse.
+    <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></label>
+  </div>
+  <button class="btn-primary" id="q-btn" type="button" onclick="envoyerDemande()">Envoyer ma situation</button>
+  <div class="err-panel" id="q-err" aria-live="polite"></div>
+
+</div>
+
+<div id="confirmation" aria-live="polite">
+  <p class="eyebrow">Demande enregistrée</p>
+  <h2 style="margin-top:8px">Votre demande est prise en charge.</h2>
+  <p style="font-size:14px">Vous recevez une réponse sous 24h ouvrées.</p>
+  <p style="font-size:13px;color:var(--dim);margin-top:6px">Si un échange direct est utile, il vous est communiqué dans cette réponse.</p>
+</div>
+
+<section id="details-offres" class="details" data-motion="section">
+  <h2>Détails des offres</h2>
+  <p style="color:var(--dim)">Chaque mission entre par l'un de ces six points, selon ce qui est déjà posé chez vous — le cadre est le même partout : l'AMOA. ExpertiseFM éclaire, structure et contrôle ; la décision reste au maître d'ouvrage.</p>
+  <table class="mini">
+    <thead><tr><th>Offre</th><th>Ce que c'est</th><th>Pour</th></tr></thead>
+    <tbody>
+      <tr><td><a href="audit-conformite-fm-hse.html">Audit &amp; Conformité FM/HSE</a></td><td>Registre de sécurité, contrôles périodiques, contrats, DUERP — livrables sous 5 jours</td><td>Savoir où vous en êtes</td></tr>
+      <tr><td><a href="index.html">Renfort technique 24/48 h</a></td><td>Un référent terrain en place sous 24/48 h après GO — tickets, prestataires, reprise de contrôle</td><td>Absorber l'urgence sans recruter</td></tr>
+      <tr><td><a href="offre-expertisefm.html#amoa">AMOA Flash</a></td><td>Analyse de devis, CCTP, consultations — tableau comparatif, écarts, questions à poser</td><td>Décider en connaissance de cause</td></tr>
+      <tr><td><a href="offre-expertisefm.html">Passation &amp; reprise d'actifs</a></td><td>Documenter l'existant, lever les réserves, sécuriser la continuité</td><td>Reprendre un bâtiment proprement</td></tr>
+      <tr><td><a href="offre-expertisefm.html">Plans pluriannuels &amp; énergie</a></td><td>Trajectoire N+1 → N+5 et économies d'énergie, un seul document de décision</td><td>Arbitrer l'investissement</td></tr>
+      <tr><td><a href="offre-expertisefm.html">Forfait préventif mensuel</a></td><td>Visite préventive, contrôles, arbitrage prestataires, tableau de bord — sites &lt; 2 000 m²</td><td>Tenir l'exploitation sans FM interne</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px">L'offre complète, palier par palier : <a href="offre-expertisefm.html">offre-expertisefm.html</a></p>
+</section>
+
+<section id="lexique" class="details" data-motion="section">
+  <h2>Le lexique du métier</h2>
+  <p>72 sigles définis en une phrase — GTB, GMAO, SSI, DOE, AMOA, TJM — avec, pour chacun, ce qu'il
+  ne veut pas dire. Gratuit, sans inscription : <a href="lexique.html">lexique.html</a></p>
+</section>
+
+<footer>
+  <p>ExpertiseFM — Laurent Moïse · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+  <p>Réseau : <a href="https://www.linkedin.com/in/expertisefm-laurent-moise-consultant-fm" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://bespoke-consulting.fr/" target="_blank" rel="noopener">Bespoke Consulting</a> · <a href="https://www.depanneo.com/" target="_blank" rel="noopener">Depanneo</a></p>
+</footer>
+
+</div>
+<script>
+/* ═══ Configuration ═══ */
+var FORM_ENDPOINT = "https://formspree.io/f/xpqklqnw";
+var EMAIL = "contact@expertisefm.online";
+
+/* ═══ Le questionnaire ═══ */
+const URGENCY_LABELS = {
+  critique: 'CRITIQUE — Situation incontrôlée, besoin immédiat (cette semaine)',
+  haute: 'HAUTE — Problème significatif, besoin sous 2-3 semaines',
+  normale: 'NORMALE — Diagnostic + restructuration progressive'
+};
+const PAIN_LABELS = {
+  historique: "Absence d'historique technique / Perte de donnée",
+  personnel: "Manque de personnel qualifié / Turn-over",
+  conformite: "Réserves HSE / SSI critiques à lever",
+  prestataires: "Doute sur l'exécution réelle des contrats",
+  reprise: "Reprise d'actif / Passation complexe",
+  formation: "Besoin de montée en compétences d'équipe"
+};
+const TYPE_LABELS = {
+  bureaux: 'Bureaux / Tertiaire',
+  logistique: 'Logistique / Industriel',
+  institutionnel: 'Institutionnel / Diplomatique',
+  mixte: 'Mixte'
+};
+
+function envoyerDemande() {
+  var err = document.getElementById("q-err");
+  err.style.display = "none";
+  if (!document.getElementById("q-rgpd").checked) {
+    err.textContent = "Merci d'accepter l'utilisation de vos données pour préparer la réponse.";
+    err.style.display = "block"; return;
+  }
+  var v = function(id){ return document.getElementById(id).value.trim(); };
+  var nom = v("q-nom"), email = v("q-email"), org = v("q-org");
+  if (!nom || !email || !org) {
+    err.textContent = "Nom, email professionnel et organisation sont requis.";
+    err.style.display = "block"; return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    err.textContent = "L'adresse email ne semble pas valide.";
+    err.style.display = "block"; return;
+  }
+  var btn = document.getElementById("q-btn");
+  btn.disabled = true; btn.textContent = "Envoi en cours…";
+
+  var routeByPain = {
+    historique: 'passation', personnel: 'stabilisation', conformite: 'audit_flash',
+    prestataires: 'stabilisation', reprise: 'passation', formation: 'formation'
+  };
+  var urgence = document.getElementById("q-urgence").value;
+  var route = routeByPain[v("q-enjeu")] || (urgence === "critique" ? "audit_flash" : "fm_property");
+  var data = {
+    Nom: nom, Email: email, Organisation: org,
+    "Degré d'urgence": URGENCY_LABELS[urgence] || urgence,
+    Surface: v("q-surface") || "Non renseignée",
+    "Nombre de biens": v("q-biens") || "Non renseigné",
+    "Type d'actif": TYPE_LABELS[v("q-type")] || v("q-type"),
+    "Enjeu prioritaire": PAIN_LABELS[v("q-enjeu")] || v("q-enjeu") || "Non renseigné",
+    Circuit: "ExpertiseFM — contact (contact.html)",
+    Route: route,
+    Précisions: v("q-msg") || "—"
+  };
+  var terminer = function() {
+    document.getElementById("confirmation").style.display = "block";
+    document.getElementById("confirmation").scrollIntoView({ behavior: "smooth" });
+    btn.disabled = false; btn.textContent = "Envoyer ma situation";
+  };
+  var mailtoFallback = function() {
+    var body = Object.keys(data).map(function(k){ return k + " : " + data[k]; }).join("\n");
+    window.location.href = "mailto:" + EMAIL
+      + "?subject=" + encodeURIComponent("Demande " + route + " — " + nom)
+      + "&body=" + encodeURIComponent(body);
+    terminer();
+  };
+  fetch(FORM_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ _subject: "Demande " + route + " — " + nom + " (" + org + ")",
+      _language: "fr", email: email, Source: "expertisefm.online — contact", ...data })
+  }).then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); terminer(); })
+    .catch(function(){ mailtoFallback(); });
+}
+
+/* Arrivée directe sur une section (#details-offres) */
+(function initHash() {
+  if (location.hash === "#details-offres")
+    document.getElementById("details-offres").scrollIntoView();
+})();
+</script>
+
+<!-- Bannière de consentement — mesure d'audience GA4 -->
+<style>
+#fm-consent{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#01203E;color:#FFFFFF;border-top:1px solid rgba(253,191,1,.45);box-shadow:0 -10px 30px rgba(255,255,255,.14);font-family:'DM Sans',sans-serif}
+#fm-consent .fm-consent-inner{max-width:1020px;margin:0 auto;padding:16px 24px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+#fm-consent p{margin:0;font-size:14px;line-height:1.55;flex:1 1 420px;color:rgba(255,255,255,.86)}
+#fm-consent a{color:#FDBF01;text-decoration:underline}
+#fm-consent .fm-consent-actions{display:flex;gap:10px;flex-shrink:0}
+#fm-consent button{font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:11px 22px;cursor:pointer;border-radius:2px}
+#fm-consent-accepter{background:#FDBF01;color:#01203E;border:1px solid #FDBF01;font-weight:500}
+@media (hover: hover) and (pointer: fine) { #fm-consent-accepter:hover { background:#FFD24A;border-color:#FFD24A } }
+#fm-consent-refuser{background:transparent;color:#FFFFFF;border:1px solid rgba(253,191,1,.6)}
+@media (hover: hover) and (pointer: fine) { #fm-consent-refuser:hover { border-color:#FDBF01 } }
+@media (max-width:560px){#fm-consent .fm-consent-actions{width:100%}#fm-consent button{flex:1}}
+@media print{#fm-consent{display:none!important}}
+</style>
+<div id="fm-consent" role="region" aria-label="Consentement pour la mesure d'audience" hidden>
+  <div class="fm-consent-inner">
+    <p>Ce site mesure son audience avec Google Analytics&nbsp;4, uniquement après votre accord. Aucun cookie ni identifiant ni clé de stockage conservé avant votre choix, aucune publicité, aucune revente de données. <a href="confidentialite.html">Politique de confidentialité</a></p>
+    <div class="fm-consent-actions">
+      <button type="button" id="fm-consent-accepter">J'accepte</button>
+      <button type="button" id="fm-consent-refuser">Je refuse</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var CLE = 'fm_consent_v2';
+  var boite = document.getElementById('fm-consent');
+  function enregistrer(valeur) {
+    try { localStorage.setItem(CLE, valeur); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': valeur,
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+    boite.hidden = true;
+  }
+  window.fmConsentOuvrir = function () { boite.hidden = false; };
+  document.getElementById('fm-consent-accepter').addEventListener('click', function () { enregistrer('granted'); });
+  document.getElementById('fm-consent-refuser').addEventListener('click', function () { enregistrer('denied'); });
+  var deja = null;
+  try { deja = localStorage.getItem(CLE); } catch (e) {}
+  if (!deja) { boite.hidden = false; }
+})();
+</script>
+</body></html>
