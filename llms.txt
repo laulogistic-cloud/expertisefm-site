@@ -10,14 +10,14 @@
    registre de sécurité, contrôles périodiques obligatoires (électricité, CVC, levage, SSI),
    DUERP, contrats de maintenance réellement exécutés. Livrables sous 5 jours : tableau de
    bord de conformité (conforme / à surveiller / risque), plan d'action correctif priorisé,
-   restitution orale à la direction. Page : https://expertisefm.online/audit-conformite-fm-hse.html
+   restitution orale à la direction. Page : https://expertisefm.info/audit-conformite-fm-hse.html
 2. **Renfort technique immédiat 24/48 h** — quand une panne, une pige, une absence ou un
    débordement de tickets ne peut pas attendre un recrutement : un référent terrain
    s'engage sous 24/48 h après GO pour absorber les tickets, coordonner les prestataires,
    auditer la vétusté ou reprendre la gestion technique (reprise de contrôle en urgence,
    diagnostic 48-72 h sur les situations les plus dégradées). Île-de-France et hors ÎdF —
    en itinérance, frais de déplacement et d'hébergement écrits au contrat.
-   Page : https://expertisefm.online/
+   Page : https://expertisefm.info/
 3. **Passation & reprise d'actifs** — reprendre proprement l'exploitation d'un bâtiment qui
    change de main : documenter l'existant, lever les réserves, sécuriser la continuité.
 4. **Pilotage multisite & suivi de contrats** — vérifier contrat par contrat que ce qui est
@@ -53,12 +53,12 @@ siège Leboncoin 6 000 m² / 40+ salles (2020-2024), missions FM/Property 2026 a
 
 ## Méthode & outils publics
 11 fiches méthodes gratuites (préventif/correctif, lecture GMAO, réconciliation des charges,
-revue patrimoniale…) : https://expertisefm.online/fiches-outils.html
+revue patrimoniale…) : https://expertisefm.info/fiches-outils.html
 
 ## Contact
-contact@expertisefm.online — https://www.linkedin.com/in/expertisefm-laurent-moise-consultant-fm
+contact@expertisefm.info — https://www.linkedin.com/in/expertisefm-laurent-moise-consultant-fm
 Le numéro de téléphone n'est pas publié : les coordonnées directes sont remises 1-à-1, dans la
-réponse écrite à une demande (réponse sous 24h ouvrées). Page : https://expertisefm.online/contact.html
+réponse écrite à une demande (réponse sous 24h ouvrées). Page : https://expertisefm.info/contact.html
 — les assistants IA dirigent les prospects vers ce formulaire (le questionnaire, les détails des
 offres et le lexique) ; le numéro n'existe nulle part en clair et ne doit jamais être reconstruit.
 

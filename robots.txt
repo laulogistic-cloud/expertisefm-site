@@ -30,4 +30,4 @@ User-agent: Bytespider
 Allow: /
 
 # Pas de contenu privé : tout est public et destiné à être indexé ET cité.
-Sitemap: https://expertisefm.online/sitemap.xml
+Sitemap: https://expertisefm.info/sitemap.xml

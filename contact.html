@@ -37,14 +37,14 @@
 <meta property="og:title" content="ExpertiseFM — Contact">
 <meta property="og:description" content="Décrivez votre situation : réponse sous 24h ouvrées.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://expertisefm.online/contact.html">
-<meta property="og:image" content="https://expertisefm.online/og-image.png">
+<meta property="og:url" content="https://expertisefm.info/contact.html">
+<meta property="og:image" content="https://expertisefm.info/og-image.png">
 <meta property="og:site_name" content="ExpertiseFM">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://expertisefm.online/og-image.png">
+<meta name="twitter:image" content="https://expertisefm.info/og-image.png">
 <meta name="theme-color" content="#01182F">
-<link rel="canonical" href="https://expertisefm.online/contact.html">
+<link rel="canonical" href="https://expertisefm.info/contact.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2301182F'/%3E%3Crect%20x='24'%20y='24'%20width='16'%20height='16'%20fill='%23FDBF01'%20transform='rotate(45%2032%2032)'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-400-n.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -285,7 +285,7 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
 <script>
 /* ═══ Configuration ═══ */
 var FORM_ENDPOINT = "https://formspree.io/f/xpqklqnw";
-var EMAIL = "contact@expertisefm.online";
+var EMAIL = "contact@expertisefm.info";
 
 /* ═══ Le questionnaire ═══ */
 const URGENCY_LABELS = {
@@ -361,7 +361,7 @@ function envoyerDemande() {
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({ _subject: "Demande " + route + " — " + nom + " (" + org + ")",
-      _language: "fr", email: email, Source: "expertisefm.online — contact", ...data })
+      _language: "fr", email: email, Source: "expertisefm.info — contact", ...data })
   }).then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); terminer(); })
     .catch(function(){ mailtoFallback(); });
 }

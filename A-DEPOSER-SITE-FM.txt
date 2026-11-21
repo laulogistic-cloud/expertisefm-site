@@ -2,7 +2,7 @@
 
 Ce dossier contient le site ExpertiseFM consacré au FM, au Property Management et aux fiches outils.
 
-Déposer ensemble le contenu de ce dossier sur l'hébergement du site FM — domaine `expertisefm.online`.
+Déposer ensemble le contenu de ce dossier sur l'hébergement du site FM — domaine `expertisefm.info`.
 
 Le dossier `motion/` (GSAP, ScrollTrigger, SplitText, Lenis servis en local) accompagne la page
 d'entrée `index.html` : il fait partie du site. Absent, la page reste entière et lisible,
