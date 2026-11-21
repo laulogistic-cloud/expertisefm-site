@@ -314,42 +314,6 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   margin: 0 auto 56px;
 }
 
-/* ─── STORY SECTION ─── */
-.story-sec {
-  background: radial-gradient(1000px 600px at 50% 0%, rgba(253,191,1,.06), transparent 70%), var(--navy-mid);
-  padding: clamp(100px, 14vw, 150px) var(--pad);
-  position: relative;
-}
-.story-sec::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(80%, 900px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(253,191,1,.4), transparent);
-}
-.story-inner {
-  max-width: 820px;
-  margin: 0 auto;
-  position: relative;
-}
-.story-block { margin-bottom: clamp(42px, 8vw, 64px); }
-.story-block h3 { 
-  font-family: 'Cormorant Garamond', serif; 
-  font-size: clamp(26px, 4vw, 34px);
-  color: var(--white);
-  margin-bottom: 18px;
-  letter-spacing: -0.01em;
-}
-.story-text { 
-  font-size: clamp(16px, 1.6vw, 17px);
-  color: var(--text);
-  line-height: 2;
-  font-weight: 300;
-}
-
 /* ─── PROBLEM GRID ─── */
 .prob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 3vw, 28px); margin-top: clamp(40px, 6vw, 64px); }
 .prob-card {
@@ -1649,12 +1613,6 @@ function closeNav() {
 }
 
 function go(page) {
-  if (page === 'story') {
-    if (!document.getElementById('pg-home').classList.contains('on')) go('home');
-    const story = document.getElementById('story');
-    if (story) { if (window.SITE_MOTION) window.SITE_MOTION.scrollToEl(story); else story.scrollIntoView({ behavior: 'smooth' }); }
-    return;
-  }
   PAGES.forEach(p => {
     const pg = document.getElementById('pg-' + p);
     if (pg) pg.classList.toggle('on', p === page);
