@@ -172,6 +172,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 
 <p class="eyebrow">Contact</p>
 <h1>Décrivez votre situation.</h1>
+  <span id="audit-flash" style="visibility:hidden; position:absolute; left:-100px;"></span>
 <p class="lede">Quelques lignes suffisent : périmètre, enjeu, degré d'urgence. Vous recevez une
 réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence critique :</strong> indiquez-la dans le premier champ du formulaire, elle est traitée en priorité.</p>
 <p class="lede" style="margin-top:-4px;"><strong>En cas de danger immédiat, appelez le 112.</strong> Aucun diagnostic ne remplace l'intervention des secours.</p>
@@ -195,6 +196,7 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
   <div class="field">
     <label for="q-urgence">Degré d'urgence</label>
     <select id="q-urgence">
+  <span id="pilotage" style="visibility:hidden; position:absolute; left:-100px;"></span>
       <option value="normale">NORMALE — Diagnostic + restructuration progressive</option>
       <option value="haute">HAUTE — Problème significatif, besoin sous 2-3 semaines</option>
       <option value="critique">CRITIQUE — Situation incontrôlée, besoin immédiat (cette semaine)</option>
@@ -214,6 +216,7 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
     <div class="field">
       <label for="q-type">Type d'actif</label>
       <select id="q-type">
+  <span id="passation" style="visibility:hidden; position:absolute; left:-100px;"></span>
         <option value="bureaux">Bureaux / Tertiaire</option>
         <option value="logistique">Logistique / Industriel</option>
         <option value="institutionnel">Institutionnel / Diplomatique</option>
@@ -243,6 +246,7 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
     <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></label>
   </div>
   <button class="btn-primary" id="q-btn" type="button" onclick="envoyerDemande()">Envoyer ma situation</button>
+  <span id="autre" style="visibility:hidden; position:absolute; left:-100px;"></span>
   <div class="err-panel" id="q-err" aria-live="polite"></div>
 
 </div>
@@ -256,21 +260,18 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
 
 <section id="details-offres" class="details" data-motion="section">
   <h2>Détails des offres</h2>
-  <p style="color:var(--dim)">Chaque mission entre par l'un de ces six points, selon ce qui est déjà posé chez vous — le cadre est le même partout : l'AMOA. ExpertiseFM éclaire, structure et contrôle ; la décision reste au maître d'ouvrage.</p>
+  <p style="color:var(--dim)">Trois modes d'intervention fixes. Chaque mission entre par l'un de ces trois points, selon ce qui est déjà posé chez vous — le cadre est le même partout : l'AMOA. ExpertiseFM éclaire, structure et contrôle ; la décision reste au maître d'ouvrage.</p>
   <table class="mini">
-    <thead><tr><th>Offre</th><th>Ce que c'est</th><th>Pour</th></tr></thead>
+    <thead><tr><th>Mode</th><th>Ce que c'est</th><th>Pour</th></tr></thead>
     <tbody>
-      <tr><td><a href="audit-conformite-fm-hse.html">Audit &amp; Conformité FM/HSE</a></td><td>Registre de sécurité, contrôles périodiques, contrats, DUERP — livrables sous 5 jours</td><td>Savoir où vous en êtes</td></tr>
-      <tr><td><a href="index.html">Renfort technique 24/48 h</a></td><td>Un référent terrain en place sous 24/48 h après GO — tickets, prestataires, reprise de contrôle</td><td>Absorber l'urgence sans recruter</td></tr>
-      <tr><td><a href="offre-expertisefm.html#amoa">AMOA Flash</a></td><td>Analyse de devis, CCTP, consultations — tableau comparatif, écarts, questions à poser</td><td>Décider en connaissance de cause</td></tr>
-      <tr><td><a href="offre-expertisefm.html">Passation &amp; reprise d'actifs</a></td><td>Documenter l'existant, lever les réserves, sécuriser la continuité</td><td>Reprendre un bâtiment proprement</td></tr>
-      <tr><td><a href="offre-expertisefm.html">Plans pluriannuels &amp; énergie</a></td><td>Trajectoire N+1 → N+5 et économies d'énergie, un seul document de décision</td><td>Arbitrer l'investissement</td></tr>
-      <tr><td><a href="offre-expertisefm.html">Forfait préventif mensuel</a></td><td>Visite préventive, contrôles, arbitrage prestataires, tableau de bord — sites &lt; 2 000 m²</td><td>Tenir l'exploitation sans FM interne</td></tr>
+      <tr><td><a href="#audit-flash">Audit Flash</a></td><td>Diagnostic complet, réserves critiques avec preuve attendue, cinq actions prioritaires classées, constat écrit sous 72 h.</td><td>Savoir où vous en êtes</td></tr>
+      <tr><td><a href="#pilotage">Pilotage</a></td><td>Reprise en main / intérim opérationnel — 7-15 jours, devis écrit sous 24 h. Intègre le support AMOA : analyse de devis, CCTP, consultations.</td><td>Absorber l'urgence sans recruter</td></tr>
+      <tr><td><a href="#passation">Passation d'équipe</a></td><td>Sécurisation de transition — 5-10 jours, devis écrit sous 24 h. Documenter l'existant, lever les réserves, assurer la continuité.</td><td>Reprendre un bâtiment proprement</td></tr>
+      <tr><td><a href="#autre">Demande spécifique / Cadrage sur mesure</a></td><td>Besoin non couvert par les trois modes — réponse sous 24 h ouvrées sans engagement d'offre.</td><td>Éviter que le prospect ne quitte la page</td></tr>
     </tbody>
   </table>
-  <p style="font-size:13px">L'offre complète, mode par mode : <a href="offre-expertisefm.html">offre-expertisefm.html</a></p>
+  <p style="font-size:13px">Trois modes fixes : <a href="offre-expertisefm.html">offre-expertisefm.html</a>. Hors-cadre possible : « Demande spécifique / Cadrage sur mesure ».</p>
 </section>
-
 <section id="lexique" class="details" data-motion="section">
   <h2>Le lexique du métier</h2>
   <p>72 sigles définis en une phrase — GTB, GMAO, SSI, DOE, AMOA, TJM — avec, pour chacun, ce qu'il
