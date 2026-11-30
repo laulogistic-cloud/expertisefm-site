@@ -28,7 +28,7 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Contact — ExpertiseFM, réponse sous 24 h ouvrées</title>
+<title>Contact consultant FM : réponse sous 24 h ouvrées</title>
 <meta name="description" content="Décrivez votre situation : réponse écrite sous 24 h ouvrées. Consultant FM et Property Management, reprise d'exploitation, audit, pilotage multisite.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -73,6 +73,23 @@ h1{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.4vw,44px);font-
 .rgpd{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--dim);margin:6px 0 18px}
 .rgpd input{width:auto;margin-top:3px}
 .rgpd a{color:var(--goldw)}
+.modes{display:grid;gap:10px;margin:0 0 22px;padding:0;border:0;min-width:0}
+.modes-legend{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;padding:0}
+.mode{position:relative;display:flex;gap:12px;align-items:flex-start;background:var(--navy-mid);border:1px solid var(--line);padding:14px 16px;border-radius:2px;cursor:pointer;transition:border-color var(--dur-fast) ease,background-color var(--dur-fast) ease}
+.mode input{width:auto;flex:0 0 auto;margin-top:4px;accent-color:var(--gold)}
+.mode-copy{display:block;cursor:pointer}
+.mode-titre{display:block;font-size:14px;font-weight:600;color:#fff}
+.mode-meta{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:3px 0 4px}
+.mode-desc{display:block;font-size:13px;color:var(--text)}
+.mode:has(input:checked){border-color:var(--gold);background:rgba(253,191,1,.07)}
+@media (hover:hover) and (pointer:fine){ .mode:hover{border-color:rgba(253,191,1,.5)} }
+.creneau{margin:0 0 22px;padding:0;border:0;min-width:0}
+.creneau-note{font-size:12px;color:var(--dim);border-left:2px solid var(--gold);padding-left:12px;margin:0 0 16px;line-height:1.6}
+.label-texte{display:block;font-size:11px;color:var(--gold);text-transform:uppercase;margin-bottom:7px;letter-spacing:.1em}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;background:var(--navy-mid);border:1px solid var(--line);padding:12px 14px;border-radius:2px}
+.choix label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text);text-transform:none;letter-spacing:0;margin:0;cursor:pointer}
+.choix input{width:auto;margin-top:4px;accent-color:var(--gold)}
+@media(max-width:640px){.choix{grid-template-columns:1fr}}
 .btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg, var(--gold) 0%, var(--goldw) 100%);color:var(--navy);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:16px 38px;border:none;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:0 40px 80px -60px rgba(253,191,1,.9);transition:transform var(--dur-base) var(--ease-out)}
 .btn-primary::after{content:'→';font-size:12px;transition:transform var(--dur-base) var(--ease-out)}
 @media (hover: hover) and (pointer: fine) { .btn-primary:hover { transform:translateY(-4px); box-shadow:0 50px 90px -60px rgba(255,210,74,.8)} .btn-primary:hover::after{transform:translateX(4px)} }
@@ -172,12 +189,62 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 
 <p class="eyebrow">Contact</p>
 <h1>Décrivez votre situation.</h1>
-  <span id="audit-flash" style="visibility:hidden; position:absolute; left:-100px;"></span>
-<p class="lede">Quelques lignes suffisent : périmètre, enjeu, degré d'urgence. Vous recevez une
-réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence critique :</strong> indiquez-la dans le premier champ du formulaire, elle est traitée en priorité.</p>
+<p class="lede">Choisissez d'abord le mode qui correspond à votre situation — Audit Flash, Pilotage,
+Passation d'équipe, Intervention de continuité, ou Cadrage spécifique si rien ne s'ajuste. Décrivez ensuite le périmètre, l'enjeu
+et le degré d'urgence : vous recevez une réponse écrite sous 24 h ouvrées.</p>
 <p class="lede" style="margin-top:-4px;"><strong>En cas de danger immédiat, appelez le 112.</strong> Aucun diagnostic ne remplace l'intervention des secours.</p>
 
 <div class="form-card" data-motion="reveal">
+
+  <fieldset class="modes">
+    <legend class="modes-legend">Objet de la demande *</legend>
+
+    <div class="mode" id="audit-flash">
+      <input type="radio" name="q-mode" id="m-audit" value="audit_flash">
+      <label class="mode-copy" for="m-audit">
+        <span class="mode-titre">Audit Flash</span>
+        <span class="mode-meta">1,5 jour · à partir de 675 € HT</span>
+        <span class="mode-desc">Constat écrit sous 72 h, réserves critiques et 5 actions prioritaires.</span>
+      </label>
+    </div>
+
+    <div class="mode" id="pilotage">
+      <span id="amoa" aria-hidden="true" style="position:absolute;left:-9999px;"></span>
+      <input type="radio" name="q-mode" id="m-pilotage" value="pilotage">
+      <label class="mode-copy" for="m-pilotage">
+        <span class="mode-titre">Pilotage</span>
+        <span class="mode-meta">7-15 jours · devis écrit sous 24 h</span>
+        <span class="mode-desc">Reprise en main opérationnelle, continuité d'exploitation et appui AMOA terrain.</span>
+      </label>
+    </div>
+
+    <div class="mode" id="passation">
+      <input type="radio" name="q-mode" id="m-passation" value="passation">
+      <label class="mode-copy" for="m-passation">
+        <span class="mode-titre">Passation d'équipe</span>
+        <span class="mode-meta">5-10 jours · devis écrit sous 24 h</span>
+        <span class="mode-desc">Sécurisation de transition, transfert de consignes et continuité de service.</span>
+      </label>
+    </div>
+
+    <div class="mode" id="intervention">
+      <input type="radio" name="q-mode" id="m-intervention" value="intervention">
+      <label class="mode-copy" for="m-intervention">
+        <span class="mode-titre">Intervention de continuité</span>
+        <span class="mode-meta">1 journée · à partir de 500 € HT · créneau confirmé après validation</span>
+        <span class="mode-desc">Déblocage et remise en état sur site avant une échéance : déménagement, état des lieux, remise en service.</span>
+      </label>
+    </div>
+
+    <div class="mode" id="cadrage">
+      <input type="radio" name="q-mode" id="m-cadrage" value="cadrage">
+      <label class="mode-copy" for="m-cadrage">
+        <span class="mode-titre">Autre demande / Cadrage spécifique</span>
+        <span class="mode-meta">Réponse sous 24 h ouvrées</span>
+        <span class="mode-desc">Urgence site hors cadre : une réponse écrite, sans statut d'offre.</span>
+      </label>
+    </div>
+  </fieldset>
 
   <div class="field">
     <label for="q-nom">Nom &amp; prénom *</label>
@@ -196,7 +263,6 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
   <div class="field">
     <label for="q-urgence">Degré d'urgence</label>
     <select id="q-urgence">
-  <span id="pilotage" style="visibility:hidden; position:absolute; left:-100px;"></span>
       <option value="normale">NORMALE — Diagnostic + restructuration progressive</option>
       <option value="haute">HAUTE — Problème significatif, besoin sous 2-3 semaines</option>
       <option value="critique">CRITIQUE — Situation incontrôlée, besoin immédiat (cette semaine)</option>
@@ -216,7 +282,6 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
     <div class="field">
       <label for="q-type">Type d'actif</label>
       <select id="q-type">
-  <span id="passation" style="visibility:hidden; position:absolute; left:-100px;"></span>
         <option value="bureaux">Bureaux / Tertiaire</option>
         <option value="logistique">Logistique / Industriel</option>
         <option value="institutionnel">Institutionnel / Diplomatique</option>
@@ -236,6 +301,41 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
       </select>
     </div>
   </div>
+  <fieldset class="creneau" id="creneau">
+    <legend class="modes-legend">Créneau d'intervention <span style="text-transform:none;letter-spacing:0;color:var(--dim)">(si votre demande porte sur une journée sur site)</span></legend>
+    <p class="creneau-note">Le créneau n'est pas réservé par l'envoi du formulaire : il est confirmé par une réponse écrite sous 24 h ouvrées, après vérification de la date butoir et des accès. Deux créneaux par semaine au maximum.</p>
+    <div class="deux">
+      <div class="field">
+        <label for="q-date">Date butoir</label>
+        <input type="date" id="q-date">
+      </div>
+      <div class="field">
+        <label for="q-personne">Personne sur place</label>
+        <input type="text" id="q-personne" placeholder="Nom et mobile de la personne qui ouvre les portes">
+      </div>
+    </div>
+    <div class="field">
+      <label for="q-acces">Accès au site</label>
+      <input type="text" id="q-acces" placeholder="Adresse, étage, badge, ascenseur, horaires, tableau accessible">
+    </div>
+    <div class="field">
+      <span class="label-texte" id="lbl-besoin">Besoin</span>
+      <div class="choix" id="q-besoin" role="group" aria-labelledby="lbl-besoin">
+        <label><input type="checkbox" value="Débrancher ou dissocier des postes"> Débrancher ou dissocier des postes</label>
+        <label><input type="checkbox" value="Retirer des pontages"> Retirer des pontages</label>
+        <label><input type="checkbox" value="Câbler ou décâbler une salle"> Câbler ou décâbler une salle</label>
+        <label><input type="checkbox" value="Poser ou décrocher un vidéoprojecteur"> Poser ou décrocher un vidéoprojecteur</label>
+        <label><input type="checkbox" value="Vider et ranger une salle serveur"> Vider et ranger une salle serveur</label>
+        <label><input type="checkbox" value="Remise en état avant état des lieux"> Remise en état avant état des lieux</label>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Cas de figure hérité du formulaire hero -->
+  <div class="field">
+    <label for="q-case-label">Cas de figure</label>
+    <input type="text" id="q-case-label" readonly readonly="readonly" style="background:var(--navy-mid);border:0;padding:8px 12px;color:var(--text-dim);width:100%;font-family:inherit;">
+  </div>
   <div class="field">
     <label for="q-msg">Précisions</label>
     <textarea id="q-msg" rows="4" placeholder="Décrivez brièvement le point de blocage…"></textarea>
@@ -246,7 +346,6 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
     <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></label>
   </div>
   <button class="btn-primary" id="q-btn" type="button" onclick="envoyerDemande()">Envoyer ma situation</button>
-  <span id="autre" style="visibility:hidden; position:absolute; left:-100px;"></span>
   <div class="err-panel" id="q-err" aria-live="polite"></div>
 
 </div>
@@ -256,38 +355,40 @@ réponse sous 24h ouvrées. <strong style="color:var(--gold-warm);">Urgence crit
   <h2 style="margin-top:8px">Votre demande est prise en charge.</h2>
   <p style="font-size:14px">Vous recevez une réponse sous 24h ouvrées.</p>
   <p style="font-size:13px;color:var(--dim);margin-top:6px">Si un échange direct est utile, il vous est communiqué dans cette réponse.</p>
+  <p style="font-size:13px;color:var(--dim);margin-top:6px">Pour une intervention, le créneau n'est réservé qu'après confirmation écrite : la date butoir, les accès et la personne sur place sont vérifiés avant.</p>
 </div>
 
 <section id="details-offres" class="details" data-motion="section">
-  <h2>Détails des offres</h2>
-  <p style="color:var(--dim)">Trois modes d'intervention fixes. Chaque mission entre par l'un de ces trois points, selon ce qui est déjà posé chez vous — le cadre est le même partout : l'AMOA. ExpertiseFM éclaire, structure et contrôle ; la décision reste au maître d'ouvrage.</p>
+  <h2>Les modes d'intervention</h2>
+  <p style="color:var(--dim)">Quatre modes fixes, un seul cadre : l'AMOA. ExpertiseFM éclaire, structure et contrôle ; la décision reste au maître d'ouvrage. Le détail de chaque mode est sur <a href="offre-expertisefm.html">la page Offre</a>.</p>
   <table class="mini">
-    <thead><tr><th>Mode</th><th>Ce que c'est</th><th>Pour</th></tr></thead>
+    <thead><tr><th>Mode</th><th>Durée &amp; prix</th><th>Ce que vous recevez</th></tr></thead>
     <tbody>
-      <tr><td><a href="#audit-flash">Audit Flash</a></td><td>Diagnostic complet, réserves critiques avec preuve attendue, cinq actions prioritaires classées, constat écrit sous 72 h.</td><td>Savoir où vous en êtes</td></tr>
-      <tr><td><a href="#pilotage">Pilotage</a></td><td>Reprise en main / intérim opérationnel — 7-15 jours, devis écrit sous 24 h. Intègre le support AMOA : analyse de devis, CCTP, consultations.</td><td>Absorber l'urgence sans recruter</td></tr>
-      <tr><td><a href="#passation">Passation d'équipe</a></td><td>Sécurisation de transition — 5-10 jours, devis écrit sous 24 h. Documenter l'existant, lever les réserves, assurer la continuité.</td><td>Reprendre un bâtiment proprement</td></tr>
-      <tr><td><a href="#autre">Demande spécifique / Cadrage sur mesure</a></td><td>Besoin non couvert par les trois modes — réponse sous 24 h ouvrées sans engagement d'offre.</td><td>Éviter que le prospect ne quitte la page</td></tr>
+      <tr><td><a href="#audit-flash">Audit Flash</a></td><td>1,5 jour<br>à partir de 675 € HT</td><td>Constat écrit sous 72 h, réserves critiques et 5 actions prioritaires.</td></tr>
+      <tr><td><a href="#pilotage">Pilotage</a></td><td>7-15 jours<br>devis écrit sous 24 h</td><td>Reprise en main opérationnelle, continuité d'exploitation et appui AMOA terrain.</td></tr>
+      <tr><td><a href="#passation">Passation d'équipe</a></td><td>5-10 jours<br>devis écrit sous 24 h</td><td>Sécurisation de transition, transfert de consignes et continuité de service.</td></tr>
+      <tr><td><a href="offre-expertisefm.html#intervention">Intervention de continuité</a></td><td>1 journée<br>à partir de 500 € HT</td><td>Déblocage et remise en état avant échéance, avec fiche d'intervention et photos datées.</td></tr>
+      <tr><td><a href="#cadrage">Autre demande / Cadrage spécifique</a></td><td>—</td><td>Urgence site hors cadre : une réponse sous 24 h ouvrées, sans statut d'offre.</td></tr>
     </tbody>
   </table>
-  <p style="font-size:13px">Trois modes fixes : <a href="offre-expertisefm.html">offre-expertisefm.html</a>. Hors-cadre possible : « Demande spécifique / Cadrage sur mesure ».</p>
+  <p style="font-size:13px">Deux prix publics : l'Audit Flash à partir de 675 € HT, la journée d'intervention à partir de 500 € HT. Les autres modes sont chiffrés sur devis écrit, après cadrage du périmètre ; aucun tarif affiché ne vaut engagement.</p>
+  <p style="font-size:13px">Pour une sortie de locaux, une mise en location ou un changement de prestataire : <a href="audit-etat-des-lieux.html">audit d'état des lieux</a>.</p>
 </section>
 <section id="lexique" class="details" data-motion="section">
   <h2>Le lexique du métier</h2>
-  <p>72 sigles définis en une phrase — GTB, GMAO, SSI, DOE, AMOA, TJM — avec, pour chacun, ce qu'il
-  ne veut pas dire. Gratuit, sans inscription : <a href="lexique.html">lexique.html</a></p>
+  <p>13 définitions offertes sur les 98 du lexique — GTB, GMAO, SSI, DOE, AMOA, TJM — avec, pour
+  chacune, ce qu'elle ne veut pas dire. Gratuit, sans inscription : <a href="lexique.html">lexique.html</a></p>
 </section>
 
 <footer>
   <p>ExpertiseFM — Laurent Moïse · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
-  <p>Réseau : <a href="https://www.linkedin.com/in/expertisefm-laurent-moise-consultant-fm" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://bespoke-consulting.fr/" target="_blank" rel="noopener">Bespoke Consulting</a> · <a href="https://www.depanneo.com/" target="_blank" rel="noopener">Depanneo</a></p>
+  <p>Réseau : <a href="https://www.linkedin.com/in/laulogistic-laurent-moise-consultant-fm" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://bespoke-consulting.fr/" target="_blank" rel="noopener">Bespoke Consulting</a> · <a href="https://www.depanneo.com/" target="_blank" rel="noopener">Depanneo</a></p>
 </footer>
 
 </div>
 <script>
 /* ═══ Configuration ═══ */
-var FORM_ENDPOINT = "https://formspree.io/f/xpqklqnw";
-var EMAIL = "contact@expertisefm.info";
+var FORM_ENDPOINT = "https://formspree.io/f/mgakrjko";
 
 /* ═══ Le questionnaire ═══ */
 const URGENCY_LABELS = {
@@ -309,6 +410,13 @@ const TYPE_LABELS = {
   institutionnel: 'Institutionnel / Diplomatique',
   mixte: 'Mixte'
 };
+const MODE_LABELS = {
+  audit_flash: 'Audit Flash (1,5 jour — à partir de 675 € HT)',
+  pilotage: 'Pilotage (7-15 jours — devis écrit sous 24 h)',
+  passation: "Passation d'équipe (5-10 jours — devis écrit sous 24 h)",
+  intervention: 'Intervention de continuité (1 journée — à partir de 500 € HT)',
+  cadrage: 'Autre demande / Cadrage spécifique'
+};
 
 function envoyerDemande() {
   var err = document.getElementById("q-err");
@@ -327,17 +435,31 @@ function envoyerDemande() {
     err.textContent = "L'adresse email ne semble pas valide.";
     err.style.display = "block"; return;
   }
+  var modeChoisi = document.querySelector('input[name="q-mode"]:checked');
+  if (!modeChoisi) {
+    err.textContent = "Choisissez l'objet de la demande : Audit Flash, Pilotage, Passation d'équipe, Intervention de continuité ou Cadrage spécifique.";
+    err.style.display = "block"; return;
+  }
   var btn = document.getElementById("q-btn");
   btn.disabled = true; btn.textContent = "Envoi en cours…";
 
-  var routeByPain = {
-    historique: 'passation', personnel: 'stabilisation', conformite: 'audit_flash',
-    prestataires: 'stabilisation', reprise: 'passation', formation: 'formation'
-  };
+  var route = modeChoisi.value;
+  var besoins = Array.prototype.slice.call(document.querySelectorAll('#q-besoin input:checked')).map(function(el){ return el.value; });
+  var dateButoir = v("q-date"), acces = v("q-acces"), personne = v("q-personne");
+  if (route === "intervention") {
+    if (!dateButoir || !acces || !personne) {
+      err.textContent = "Pour une intervention, la date butoir, les accès au site et la personne sur place sont requis : ce sont eux qui permettent de confirmer le créneau.";
+      err.style.display = "block"; return;
+    }
+    if (!besoins.length && !v("q-msg")) {
+      err.textContent = "Précisez le besoin : cochez ce qu'il faut faire, ou décrivez-le dans les précisions.";
+      err.style.display = "block"; return;
+    }
+  }
   var urgence = document.getElementById("q-urgence").value;
-  var route = routeByPain[v("q-enjeu")] || (urgence === "critique" ? "audit_flash" : "fm_property");
   var data = {
     Nom: nom, Email: email, Organisation: org,
+    "Objet de la demande": MODE_LABELS[route] || route,
     "Degré d'urgence": URGENCY_LABELS[urgence] || urgence,
     Surface: v("q-surface") || "Non renseignée",
     "Nombre de biens": v("q-biens") || "Non renseigné",
@@ -345,19 +467,31 @@ function envoyerDemande() {
     "Enjeu prioritaire": PAIN_LABELS[v("q-enjeu")] || v("q-enjeu") || "Non renseigné",
     Circuit: "ExpertiseFM — contact (contact.html)",
     Route: route,
+    "Date butoir": dateButoir || "Non renseignée",
+    "Accès au site": acces || "Non renseignés",
+    "Personne sur place": personne || "Non renseignée",
+    "Besoin": besoins.length ? besoins.join(" ; ") : "Non précisé",
+    "Créneau": route === "intervention" ? "À confirmer manuellement sous 24 h ouvrées" : "Sans objet",
     Précisions: v("q-msg") || "—"
   };
   var terminer = function() {
+    if (typeof gtag === "function") {
+      gtag("event", "generate_lead", {
+        form: "contact",
+        mode: route,
+        besoin: (besoins.length ? besoins.join(" | ") : "non_precise").slice(0, 100),
+        urgence: urgence
+      });
+    }
     document.getElementById("confirmation").style.display = "block";
     document.getElementById("confirmation").scrollIntoView({ behavior: "smooth" });
     btn.disabled = false; btn.textContent = "Envoyer ma situation";
   };
-  var mailtoFallback = function() {
-    var body = Object.keys(data).map(function(k){ return k + " : " + data[k]; }).join("\n");
-    window.location.href = "mailto:" + EMAIL
-      + "?subject=" + encodeURIComponent("Demande " + route + " — " + nom)
-      + "&body=" + encodeURIComponent(body);
-    terminer();
+  var echecEnvoi = function() {
+    err.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion, puis cliquez de nouveau sur « Envoyer ma situation ». Si le blocage persiste, réessayez dans quelques minutes.";
+    err.style.display = "block";
+    err.scrollIntoView({ behavior: "smooth", block: "center" });
+    btn.disabled = false; btn.textContent = "Envoyer ma situation";
   };
   fetch(FORM_ENDPOINT, {
     method: "POST",
@@ -365,13 +499,27 @@ function envoyerDemande() {
     body: JSON.stringify({ _subject: "Demande " + route + " — " + nom + " (" + org + ")",
       _language: "fr", email: email, Source: "expertisefm.info — contact", ...data })
   }).then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); terminer(); })
-    .catch(function(){ mailtoFallback(); });
+    .catch(function(){ echecEnvoi(); });
 }
 
-/* Arrivée directe sur une section (#details-offres) */
+/* Arrivée directe : #audit-flash, #pilotage, #amoa, #passation, #cadrage cochent le mode */
 (function initHash() {
-  if (location.hash === "#details-offres")
+  var champDate = document.getElementById("q-date");
+  if (champDate) { champDate.min = new Date().toISOString().slice(0, 10); }
+  var cible = (location.hash || "").replace("#", "");
+  var parAncre = {
+    "audit-flash": "m-audit", "pilotage": "m-pilotage", "amoa": "m-pilotage",
+    "passation": "m-passation", "intervention": "m-intervention", "cadrage": "m-cadrage"
+  };
+  if (parAncre[cible]) {
+    var radio = document.getElementById(parAncre[cible]);
+    if (radio) {
+      radio.checked = true;
+      radio.closest(".mode").scrollIntoView({ block: "center" });
+    }
+  } else if (cible === "details-offres") {
     document.getElementById("details-offres").scrollIntoView();
+  }
 })();
 </script>
 
@@ -421,4 +569,51 @@ function envoyerDemande() {
   if (!deja) { boite.hidden = false; }
 })();
 </script>
+<!-- Début de widget de badge Calendly (conditionnel au consentement) -->
+<script>
+(function () {
+  var CLE = 'fm_consent_v2';
+  var CHARGE = false;
+  function chargerCalendly() {
+    if (CHARGE) return;
+    CHARGE = true;
+    if (!document.querySelector('link[href*="calendly.com/assets/external/widget.css"]')) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(l);
+    }
+    function initBadge() {
+      if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+        Calendly.initBadgeWidget({ url: 'https://calendly.com/expertisefmcontact-proton/1h', text: 'Planifier Echange ', color: '#0069ff', textColor: '#ffffff', branding: false });
+      }
+    }
+    if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+      initBadge();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onload = initBadge;
+    document.head.appendChild(s);
+  }
+  function consentementAccorde() {
+    try { return localStorage.getItem(CLE) === 'granted'; } catch (e) { return false; }
+  }
+  if (consentementAccorde()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', chargerCalendly);
+    } else {
+      chargerCalendly();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#fm-consent-accepter') : null;
+    if (btn) { chargerCalendly(); }
+  }, true);
+})();
+</script>
+<!-- Fin de widget de badge Calendly -->
+
 </body></html>

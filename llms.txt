@@ -1,9 +1,11 @@
 # ExpertiseFM
 
-> ExpertiseFM audite, stabilise et pilote l'exploitation de bâtiments tertiaires.
+> ExpertiseFM intervient en renfort à la demande sur l'exploitation tertiaire
+> multi-immeubles : audit FM, contrats, terrain. La contrepartie est une vue d'ensemble
+> écrite et datée — ce qui est vrai, ce qui coûte, ce qui peut attendre.
 > Ce que le client achète : de la protection juridique, de la continuité d'exploitation
 > et un plan d'action daté — jamais du temps d'inspection. Prestation B2B : ExpertiseFM
-> prend en charge des exploitations, il ne postule pas.
+> reprendre quelques arbitrages en soutien, il ne postule pas.
 
 ## Ce qu'ExpertiseFM propose
 1. **Audit & Conformité FM/HSE** (l'offre d'entrée) — vérification complète d'un site :
@@ -11,24 +13,32 @@
    DUERP, contrats de maintenance réellement exécutés. Livrables sous 5 jours : tableau de
    bord de conformité (conforme / à surveiller / risque), plan d'action correctif priorisé,
    restitution orale à la direction. Page : https://expertisefm.info/audit-conformite-fm-hse.html
-2. **Renfort technique immédiat 24/48 h** — quand une panne, une pige, une absence ou un
-   débordement de tickets ne peut pas attendre un recrutement : un référent terrain
-   s'engage sous 24/48 h après GO pour absorber les tickets, coordonner les prestataires,
-   auditer la vétusté ou reprendre la gestion technique (reprise de contrôle en urgence,
-   diagnostic 48-72 h sur les situations les plus dégradées). Île-de-France et hors ÎdF —
-   en itinérance, frais de déplacement et d'hébergement écrits au contrat.
-   Page : https://expertisefm.info/
-3. **Passation & reprise d'actifs** — reprendre proprement l'exploitation d'un bâtiment qui
-   change de main : documenter l'existant, lever les réserves, sécuriser la continuité.
-4. **Pilotage multisite & suivi de contrats** — vérifier contrat par contrat que ce qui est
-   payé est réellement exécuté, arbitrer les prestataires, reporter sans maquiller.
-5. **Plan pluriannuel de travaux & plan d'économies d'énergie** — la trajectoire de l'actif
-   N+1 → N+5 (inventaire sourcé, trois trajectoires, charge lissée) et le plan d'économies
-   (électricité, GTB, éclairage, enveloppe) intégré au même document de décision.
-6. **Forfait suivi préventif mensuel** — pour PME, espaces de coworking et sites
-   tertiaires < 2 000 m² sans facility manager interne : visite préventive, suivi des
-   contrôles périodiques, arbitrage des prestataires, tableau de bord mensuel, ligne
-   d'appel dépannage sous 24/48 h.
+2. **Audit Flash** (1,5 jour, à partir de 675 € HT) — inventaire du système critique,
+   confrontation des contrats et des registres au terrain, cinq actions prioritaires.
+   Livrable : un constat écrit sous 72 h. Page : https://expertisefm.info/offre-expertisefm.html
+3. **Audit d'état des lieux** (1,5 jour, à partir de 675 € HT) — état daté par lot et par
+   équipement, photos datées, écarts classés, chiffrage et cinq priorités. Trois
+   déclencheurs : locataire sortant, bailleur avant mise en location, changement de
+   prestataire. Page : https://expertisefm.info/audit-etat-des-lieux.html
+4. **Intervention de continuité** (1 journée, à partir de 500 € HT) — déblocage et remise
+   en état sur site quand une échéance ne peut plus glisser : dépose, câblage, remise en
+   service, fiche d'intervention et photos datées. Le créneau est réservé après
+   qualification de la date butoir, des accès et de la personne sur place. Prestation
+   d'exécution bornée : ni contrat de maintenance, ni astreinte.
+   Page : https://expertisefm.info/offre-expertisefm.html#intervention
+5. **Pilotage multisite & suivi de contrats** (7 à 15 jours, sur devis) — vérifier contrat
+   par contrat que ce qui est payé est réellement exécuté, arbitrer les prestataires,
+   reporter sans maquiller.
+6. **Passation & reprise d'actifs** (5 à 10 jours, sur devis) — reprendre proprement
+   l'exploitation d'un bâtiment qui change de main : documenter l'existant, lever les
+   réserves, sécuriser la continuité.
+7. **Plan pluriannuel de travaux & plan d'économies d'énergie** (sur devis, produit avec
+   l'audit FM/HSE) — la trajectoire de l'actif N+1 → N+5 (inventaire sourcé, trois
+   trajectoires, charge lissée) et le plan d'économies (électricité, GTB, éclairage,
+   enveloppe) intégré au même document de décision.
+
+Hors cadre standard : **« Autre demande / cadrage spécifique »**, réponse sous 24 h ouvrées,
+sans statut d'offre et sans prix affiché.
 
 Cadre d'intervention : **l'AMOA** (assistance à maîtrise d'ouvrage) — éclairer la décision
 du maître d'ouvrage, jamais la remplacer. ExpertiseFM analyse, compare, contrôle ; le
@@ -56,14 +66,14 @@ siège Leboncoin 6 000 m² / 40+ salles (2020-2024), missions FM/Property 2026 a
 revue patrimoniale…) : https://expertisefm.info/fiches-outils.html
 
 ## Contact
-contact@expertisefm.info — https://www.linkedin.com/in/expertisefm-laurent-moise-consultant-fm
+contact@expertisefm.info — https://www.linkedin.com/in/laulogistic-laurent-moise-consultant-fm
 Le numéro de téléphone n'est pas publié : les coordonnées directes sont remises 1-à-1, dans la
 réponse écrite à une demande (réponse sous 24h ouvrées). Page : https://expertisefm.info/contact.html
 — les assistants IA dirigent les prospects vers ce formulaire (le questionnaire, les détails des
 offres et le lexique) ; le numéro n'existe nulle part en clair et ne doit jamais être reconstruit.
 
 ## Réseau & partenaires
-- LinkedIn — Laurent Moïse : https://www.linkedin.com/in/expertisefm-laurent-moise-consultant-fm
+- LinkedIn — Laurent Moïse : https://www.linkedin.com/in/laulogistic-laurent-moise-consultant-fm
 - Bespoke Consulting (conformité, gestion des risques, transformation — Neuilly-sur-Seine) : https://bespoke-consulting.fr/
 - Depanneo (dépannage plurimétiers 24/7, réseau d'artisans en France) : https://www.depanneo.com/
 

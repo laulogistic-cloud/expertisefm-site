@@ -29,8 +29,8 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>L'offre : audit flash, pilotage, passation d'équipe</title>
-<meta name="description" content="Trois modes d'intervention pour les sites tertiaires multi-immeubles : audit flash avec constat écrit sous 72 h à partir de 675 € HT, pilotage 7-15 jours, passation d'équipe 5-10 jours.">
+<title>Tarifs audit FM : audit flash, pilotage, passation</title>
+<meta name="description" content="Trois modes pour sites tertiaires : audit flash dès 675 € HT, constat sous 72 h ; pilotage multisite 7-15 jours ; passation d'équipe 5-10 jours.">
 <meta name="robots" content="index, follow">
 <meta property="og:site_name" content="ExpertiseFM">
 <meta property="og:locale" content="fr_FR">
@@ -176,7 +176,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 </div>
 
 <p class="eyebrow">L'offre</p>
-<h1>Trois modes d'intervention.<br>Un constat écrit d'abord.</h1>
+<h1>Quatre modes d'intervention.<br>Un constat écrit d'abord.</h1>
 
 <div class="regle" id="amoa" data-motion="reveal">
   <span>Le cadre — l'AMOA</span>
@@ -188,7 +188,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 
 <p class="lede">L'ordre des offres n'est pas un argumentaire, c'est une discipline. On ne propose pas un pilotage à qui n'a pas encore vu son problème posé noir sur blanc, et on ne propose pas une formation comme porte d'entrée : la formation ne se déclenche qu'après un diagnostic, parce qu'elle n'a de sens que comme réponse à un écart constaté.</p>
 
-<h2>Les trois modes d'intervention</h2>
+<h2>Les quatre modes d'intervention</h2>
 <div class="escalier" data-motion="stagger">
 
   <div class="palier" id="audit-flash">
@@ -219,6 +219,16 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       <p class="pour">Pour un départ, une reprise, ou une équipe qui change de main sans historique.</p>
     </div>
     <div class="duree">5-10 jours<br>devis écrit sous 24 h</div>
+  </div>
+
+  <div class="palier" id="intervention">
+    <div class="num">04</div>
+    <div>
+      <h3>Intervention de continuité</h3>
+      <p>Déblocage et remise en état sur site quand une échéance ne peut plus glisser : postes à débrancher, lignes pontées à retirer, salles à câbler ou à remettre en état avant un état des lieux.</p>
+      <p class="pour">Habilitation électrique, connaissance du tertiaire, fiche d'intervention et photos datées. Le client réserve un créneau, il ne cherche pas un artisan dans l'urgence. <a href="audit-etat-des-lieux.html">Voir les trois déclencheurs de l'audit d'état des lieux</a>.</p>
+    </div>
+    <div class="duree">1 journée<br>à partir de 500 € HT</div>
   </div>
 
 </div>
@@ -290,6 +300,10 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
     <h4>AMOA ou exécution : qui fait quoi ?</h4>
     <p>L'AMOA éclaire la décision du maître d'ouvrage — analyse, comparaison, contrôle. Quand une mission inclut de l'exécution (renfort, pilotage), elle s'inscrit dans le cadre convenu avec le MOA, et les décisions d'arbitrage restent au client.</p>
   </div>
+  <div class="bloc">
+    <h4>Une journée d'intervention, est-ce un audit ?</h4>
+    <p>Non. L'audit produit un constat et des priorités ; la journée agit sur le site. Elle se termine par une phrase écrite dans la fiche : le dossier s'arrête là, ou il demande une gestion.</p>
+  </div>
 </div>
 
 <div class="cta">
@@ -299,7 +313,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 </div>
 
 <footer>
-  <p>ExpertiseFM — Laurent Moïse · <a href="mailto:contact@expertisefm.info">contact@expertisefm.info</a></p>
+  <p>ExpertiseFM — Laurent Moïse · <a href="./contact.html">Formulaire de contact</a></p>
   <p><a href="lexique.html">Lexique du métier</a> · <a href="fiches-outils.html">Fiches outils</a> · <a href="grille-audit-consultation.html">Grilles d'audit</a></p>
   <p>Cette page décrit une méthode et une organisation de services. Les durées indiquées sont des ordres de grandeur : elles ne valent pas engagement contractuel, qui passe par un devis signé.</p>
 </footer>
@@ -351,4 +365,51 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
   if (!deja) { boite.hidden = false; }
 })();
 </script>
+<!-- Début de widget de badge Calendly (conditionnel au consentement) -->
+<script>
+(function () {
+  var CLE = 'fm_consent_v2';
+  var CHARGE = false;
+  function chargerCalendly() {
+    if (CHARGE) return;
+    CHARGE = true;
+    if (!document.querySelector('link[href*="calendly.com/assets/external/widget.css"]')) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(l);
+    }
+    function initBadge() {
+      if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+        Calendly.initBadgeWidget({ url: 'https://calendly.com/expertisefmcontact-proton/1h', text: 'Planifier Echange ', color: '#0069ff', textColor: '#ffffff', branding: false });
+      }
+    }
+    if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+      initBadge();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onload = initBadge;
+    document.head.appendChild(s);
+  }
+  function consentementAccorde() {
+    try { return localStorage.getItem(CLE) === 'granted'; } catch (e) { return false; }
+  }
+  if (consentementAccorde()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', chargerCalendly);
+    } else {
+      chargerCalendly();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#fm-consent-accepter') : null;
+    if (btn) { chargerCalendly(); }
+  }, true);
+})();
+</script>
+<!-- Fin de widget de badge Calendly -->
+
 </body></html>

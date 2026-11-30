@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<!-- Mode Consentement v2 : défauts posés AVANT tout envoi (ordre critique), choix mémorisé localement -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var fmChoix = 'denied';
+  try {
+    var fmDeja = localStorage.getItem('fm_consent_v2');
+    if (fmDeja === 'granted' || fmDeja === 'denied') { fmChoix = fmDeja; }
+  } catch (e) {}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': fmChoix,
+    'wait_for_update': 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1VK90JVF1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z1VK90JVF1');
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Audit d'état des lieux d'immeuble tertiaire — constat 72 h</title>
+<meta name="description" content="Un rapport daté, photographié et chiffré avant de rendre des locaux, de louer ou de changer de prestataire. 1,5 jour, dès 675 € HT, constat sous 72 h.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="ExpertiseFM">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Audit d'état des lieux — ExpertiseFM">
+<meta property="og:description" content="Trois déclencheurs, un seul travail : savoir ce que le bâtiment va coûter avant de signer ou de rendre les clés.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://expertisefm.info/audit-etat-des-lieux.html">
+<meta property="og:image" content="https://expertisefm.info/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ExpertiseFM — audit d'état des lieux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://expertisefm.info/og-image.png">
+<meta name="theme-color" content="#01182F">
+<link rel="canonical" href="https://expertisefm.info/audit-etat-des-lieux.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2301182F'/%3E%3Crect%20x='24'%20y='24'%20width='16'%20height='16'%20fill='%23FDBF01'%20transform='rotate(45%2032%2032)'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-400-n.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="motion/vendor/lenis.css">
+<script src="motion/vendor/gsap.min.js" defer></script>
+<script src="motion/vendor/ScrollTrigger.min.js" defer></script>
+<script src="motion/vendor/SplitText.min.js" defer></script>
+<script src="motion/vendor/lenis.min.js" defer></script>
+<script src="motion/site-motion.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Audit d'état des lieux",
+  "serviceType": "État daté d'un bâtiment tertiaire avant état des lieux, mise en location ou changement de prestataire",
+  "description": "Inventaire par lot et par équipement, photos datées, écarts classés, chiffrage par ordre de grandeur et cinq priorités. Constat écrit sous 72 h.",
+  "url": "https://expertisefm.info/audit-etat-des-lieux.html",
+  "provider": { "@id": "https://expertisefm.info/#organisation" },
+  "areaServed": "FR",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR",
+    "price": "675",
+    "description": "Audit d'état des lieux, 1,5 jour sur site, constat écrit sous 72 h."
+  }
+}
+</script>
+<style>
+:root{--navy:#01182F;--navy-mid:#01203E;--card:#01203E;--card2:#013264;--gold:#FDBF01;--goldw:#FFD24A;--white:#fff;--text:rgba(255,255,255,.84);--dim:rgba(255,255,255,.55);--line:rgba(253,191,1,.22);--ease-out:cubic-bezier(0.23,1,0.32,1);--dur-base:220ms;--dur-fast:180ms}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:radial-gradient(1200px 800px at 50% -10%, rgba(253,191,1,.06), transparent 60%), var(--navy);color:var(--text);line-height:1.7;padding:40px 20px 90px}
+.wrap{max-width:900px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.top a{color:var(--goldw);text-decoration:none}
+.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.6vw,46px);font-weight:700;color:#fff;line-height:1.1;margin:10px 0 14px}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--white);margin:44px 0 14px;line-height:1.2}
+h3{font-size:16px;color:#fff;margin-bottom:8px}
+h4{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+p{margin-bottom:12px}
+.lede{font-size:16px;max-width:70ch;margin-bottom:20px}
+.prix{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:8px 14px;border-radius:999px;margin-bottom:8px}
+.declencheurs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.declencheur{background:var(--card);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column}
+.declencheur .num{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold);line-height:1}
+.declencheur h3{margin-top:8px}
+.declencheur p{font-size:13.5px;color:var(--text);margin-bottom:10px}
+.declencheur .quand{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.declencheur a{color:var(--goldw);text-decoration:none;font-size:13px;margin-top:auto}
+@media (hover:hover) and (pointer:fine){.declencheur a:hover{text-decoration:underline}}
+.liste{list-style:none;padding:0;margin:0 0 8px}
+.liste li{position:relative;padding-left:20px;margin-bottom:9px;font-size:14px}
+.liste li::before{content:'—';position:absolute;left:0;color:var(--gold)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.bloc{background:var(--card);border:1px solid var(--line);padding:20px}
+.bloc p{font-size:13.5px;margin-bottom:0}
+.cadre{margin-top:26px;background:var(--card2);border:1px solid var(--gold);padding:24px}
+.cadre p{font-size:14px}
+.cadre strong{color:#fff}
+.form-card{background:var(--card);border:1px solid var(--line);padding:28px;margin-top:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;letter-spacing:.1em}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;background:var(--navy-mid);border:1px solid var(--line);color:var(--white);font-family:inherit;border-radius:2px;font-size:14px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field .aide{display:block;font-size:12px;color:var(--dim);margin-top:5px;letter-spacing:0;text-transform:none}
+.deux-champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rgpd{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--dim);margin:8px 0 18px}
+.rgpd input{width:auto;margin-top:3px}
+.rgpd a{color:var(--goldw)}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg, var(--gold) 0%, var(--goldw) 100%);color:var(--navy);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:16px 34px;border:none;border-radius:999px;cursor:pointer;text-decoration:none}
+.btn-primary:disabled{opacity:.55;cursor:wait}
+.err-panel{display:none;margin-top:14px;padding:14px 16px;font-size:13px;background:rgba(200,60,60,.12);border:1px solid rgba(200,60,60,.4);color:#E8B4B4;border-radius:2px}
+#confirmation{display:none;margin-top:20px;background:var(--card2);border:1px solid var(--gold);padding:26px}
+#confirmation h2{font-size:24px;margin:0 0 8px}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+footer p{margin-bottom:6px}
+footer a{color:var(--goldw);text-decoration:none}
+@media(max-width:760px){.declencheurs,.deux,.deux-champs{grid-template-columns:1fr}}
+@media print{.noprint{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="top">
+  <a href="index.html" aria-label="ExpertiseFM — accueil"><img src="assets/logo-expertisefm-compact-inverse.png" alt="ExpertiseFM" style="height:28px;width:auto;display:block"></a>
+  <span><a href="offre-expertisefm.html">L'offre</a> · <a href="contact.html">Contact</a></span>
+</div>
+
+<p class="eyebrow">Audit d'état des lieux</p>
+<h1>Savoir ce que le bâtiment va coûter,<br>avant de signer ou de rendre les clés.</h1>
+<p class="lead lede">Un rapport daté, photographié et chiffré : ce qui est conforme, ce qui ne l'est pas, ce qu'il faudra engager. Trois moments où il change la décision, avec chaque fois un enjeu financier à la sortie.</p>
+<p class="prix">1,5 jour sur site · à partir de 675 € HT · constat sous 72 h</p>
+
+<h2>Trois déclencheurs, un seul travail</h2>
+<p class="lede">Le rapport est le même. Seule la lecture change selon qui le commande et ce qu'il risque.</p>
+
+<div class="declencheurs">
+  <div class="declencheur" id="locataire-sortant">
+    <div class="num">01</div>
+    <h3>Locataire sortant</h3>
+    <p class="quand">Avant l'état des lieux de sortie</p>
+    <p>Distinguer ce qui relève de vos ajouts, de la vétusté normale et de l'état d'entrée. Sortir avec un dossier de preuves datées, pas avec la parole du bailleur.</p>
+    <a href="#demande" onclick="choisirType('locataire')">Cadrer ma sortie</a>
+  </div>
+  <div class="declencheur" id="bailleur">
+    <div class="num">02</div>
+    <h3>Bailleur avant mise en location</h3>
+    <p class="quand">Avant de louer ou de vendre</p>
+    <p>État daté par lot et par équipement, chiffrage par ordre de grandeur, cinq priorités. Éviter les travaux découverts après signature et la vacance qui va avec.</p>
+    <a href="#demande" onclick="choisirType('bailleur')">Évaluer mon bien</a>
+  </div>
+  <div class="declencheur" id="prestataire">
+    <div class="num">03</div>
+    <h3>Changement de prestataire</h3>
+    <p class="quand">Avant de signer ou de renouveler</p>
+    <p>Confronter le contrat au terrain : ce qui est payé et réellement exécuté, ce qui manque, ce qu'il faut remettre à niveau avant de confier le site à quelqu'un d'autre.</p>
+    <a href="#demande" onclick="choisirType('prestataire')">Contrôler l'existant</a>
+  </div>
+</div>
+
+<h2>Ce que le rapport contient</h2>
+<ul class="liste">
+  <li>Un inventaire par lot et par équipement, avec la source de chaque information.</li>
+  <li>Des photos datées, y compris de ce qui est conforme : un état se juge aussi sur ce qui va bien.</li>
+  <li>Les écarts classés : sécurité, réglementaire, contractuel, esthétique, usage.</li>
+  <li>Un chiffrage par ordre de grandeur, avec la mention explicite de ce qui reste à vérifier.</li>
+  <li>Cinq priorités maximum, et la liste de ce qui peut attendre.</li>
+  <li>Les points ouverts, c'est-à-dire ce que personne ne peut affirmer sans pièce complémentaire.</li>
+</ul>
+
+<div class="deux">
+  <div class="bloc">
+    <h4>Ce qu'il n'est pas</h4>
+    <p>Ni un diagnostic de conformité, ni une attestation, ni un devis de travaux. Il ne remplace pas le bureau de contrôle et ne prononce pas la conformité d'une installation.</p>
+  </div>
+  <div class="bloc">
+    <h4>Ce qu'il ne fait pas</h4>
+    <p>Il ne comble pas un vide : quand la donnée manque, il écrit « information manquante ». Un état qui conclut sur tout est un état qui a inventé une partie de ses réponses.</p>
+  </div>
+</div>
+
+<h2>Prix, délai et cadre</h2>
+<div class="cadre">
+  <p><strong>1,5 jour sur site, à partir de 675 € HT.</strong> Constat écrit sous 72 h après la visite. Déplacement inclus dans un rayon défini au devis, au-delà chiffré séparément.</p>
+  <p>Une seule partie par opération : le rapport est produit pour un commanditaire, jamais pour les deux côtés d'un même état des lieux. Une mission tripartite n'est possible qu'avec l'accord explicite des deux parties.</p>
+  <p>Si le constat débouche sur une remise en état, la journée d'intervention est facturée à part, à partir de 500 € HT. Détail sur <a href="offre-expertisefm.html#intervention" style="color:var(--goldw)">la page Offre</a>.</p>
+</div>
+
+<h2 id="demande">Demander le cadrage</h2>
+<p class="lede">Quatre informations décident de la faisabilité : la date butoir, l'adresse, les accès et la personne qui sera sur place. Le reste se règle ensuite.</p>
+
+<div class="form-card noprint">
+  <div class="field">
+    <label for="a-type">Type d'audit</label>
+    <select id="a-type">
+      <option value="">Sélectionner la situation</option>
+      <option value="locataire">Locataire sortant — avant état des lieux</option>
+      <option value="bailleur">Bailleur — avant mise en location ou vente</option>
+      <option value="prestataire">Changement ou renouvellement de prestataire</option>
+      <option value="autre">Autre situation</option>
+    </select>
+  </div>
+  <div class="deux-champs">
+    <div class="field">
+      <label for="a-nom">Nom et prénom</label>
+      <input type="text" id="a-nom" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="a-org">Organisation</label>
+      <input type="text" id="a-org" autocomplete="organization" required>
+    </div>
+  </div>
+  <div class="deux-champs">
+    <div class="field">
+      <label for="a-email">Email professionnel</label>
+      <input type="email" id="a-email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="a-tel">Téléphone</label>
+      <input type="tel" id="a-tel" autocomplete="tel" placeholder="Optionnel">
+    </div>
+  </div>
+  <div class="field">
+    <label for="a-adresse">Adresse du site</label>
+    <input type="text" id="a-adresse" autocomplete="street-address" placeholder="Numéro, rue, code postal, ville" required>
+  </div>
+  <div class="deux-champs">
+    <div class="field">
+      <label for="a-surface">Surface approximative</label>
+      <input type="text" id="a-surface" placeholder="Ex. 2 500 m²">
+    </div>
+    <div class="field">
+      <label for="a-date">Date butoir</label>
+      <input type="date" id="a-date" required>
+      <span class="aide">État des lieux, signature, fin de bail.</span>
+    </div>
+  </div>
+  <div class="field">
+    <label for="a-acces">Accès au site</label>
+    <textarea id="a-acces" rows="2" placeholder="Badge, ascenseur, horaires d'ouverture, tableau électrique accessible, courant coupé ou non"></textarea>
+  </div>
+  <div class="field">
+    <label for="a-personne">Personne sur place</label>
+    <input type="text" id="a-personne" placeholder="Nom et mobile de la personne qui ouvre les portes" required>
+  </div>
+  <div class="field">
+    <label for="a-contexte">Contexte</label>
+    <textarea id="a-contexte" rows="3" placeholder="Ce qui rend la date difficile : déménagement, départ, changement de prestataire, travaux, installations ajoutées…"></textarea>
+  </div>
+  <div class="rgpd">
+    <input type="checkbox" id="a-rgpd">
+    <label for="a-rgpd">J'accepte qu'ExpertiseFM utilise ces données pour préparer la réponse.
+    <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></label>
+  </div>
+  <button class="btn-primary" id="a-btn" type="button" onclick="envoyerAudit()">Envoyer la demande</button>
+  <div class="err-panel" id="a-err" aria-live="polite"></div>
+
+  <div id="confirmation" aria-live="polite">
+    <h2>Demande enregistrée.</h2>
+    <p style="font-size:14px">Réponse sous 24 h ouvrées avec le périmètre, la date possible et le prix confirmé. Si la date butoir est intenable, elle est dite dans cette réponse, pas pendant l'intervention.</p>
+  </div>
+</div>
+
+<footer>
+  <p>ExpertiseFM — Laurent Moïse · <a href="./contact.html">Formulaire de contact</a></p>
+  <p><a href="index.html">Accueil</a> · <a href="offre-expertisefm.html">L'offre</a> · <a href="lexique.html">Lexique</a> · <a href="fiches-outils.html">Fiches outils</a> · <a href="mentions-legales.html">Mentions légales</a></p>
+  <p>Les durées et les prix indiqués sont des points de départ : ils valent après cadrage du périmètre et devis écrit.</p>
+</footer>
+
+</div>
+<script>
+var FORM_ENDPOINT = "https://formspree.io/f/mgakrjko";
+var TYPES = {
+  locataire: "Locataire sortant — état des lieux de sortie",
+  bailleur: "Bailleur — avant mise en location ou vente",
+  prestataire: "Changement ou renouvellement de prestataire",
+  autre: "Autre situation"
+};
+
+function choisirType(valeur) {
+  var sel = document.getElementById("a-type");
+  if (sel && TYPES[valeur]) { sel.value = valeur; }
+}
+
+function envoyerAudit() {
+  var err = document.getElementById("a-err");
+  err.style.display = "none";
+  if (!document.getElementById("a-rgpd").checked) {
+    err.textContent = "Merci d'accepter l'utilisation de vos données pour préparer la réponse.";
+    err.style.display = "block"; return;
+  }
+  var v = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; };
+  var nom = v("a-nom"), email = v("a-email"), org = v("a-org"),
+      adresse = v("a-adresse"), date = v("a-date"), personne = v("a-personne"),
+      type = v("a-type");
+  if (!type || !nom || !email || !org || !adresse || !date || !personne) {
+    err.textContent = "Type d'audit, nom, email, organisation, adresse, date butoir et personne sur place sont requis.";
+    err.style.display = "block"; return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    err.textContent = "L'adresse email ne semble pas valide.";
+    err.style.display = "block"; return;
+  }
+  var btn = document.getElementById("a-btn");
+  btn.disabled = true; btn.textContent = "Envoi en cours…";
+
+  var data = {
+    "Type d'audit": TYPES[type] || type,
+    "Nom": nom,
+    "Organisation": org,
+    "Email": email,
+    "Téléphone": v("a-tel") || "Non renseigné",
+    "Adresse du site": adresse,
+    "Surface": v("a-surface") || "Non renseignée",
+    "Date butoir": date,
+    "Accès": v("a-acces") || "Non renseignés",
+    "Personne sur place": personne,
+    "Contexte": v("a-contexte") || "—",
+    "Source": "expertisefm.info — audit d'état des lieux"
+  };
+
+  fetch(FORM_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      _subject: "Audit d'état des lieux — " + org + " — " + date,
+      _language: "fr",
+      email: email,
+      ...data
+    })
+  })
+    .then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); })
+    .then(function(){
+      if (typeof gtag === "function") {
+        gtag("event", "generate_lead", {
+          form: "audit_etat_des_lieux",
+          mode: "audit_etat_des_lieux",
+          besoin: type,
+          urgence: "normale"
+        });
+      }
+      document.querySelectorAll(".form-card .field, .form-card .deux-champs, .form-card .rgpd, #a-btn").forEach(function(el){ el.style.display = "none"; });
+      document.getElementById("confirmation").style.display = "block";
+      document.getElementById("confirmation").scrollIntoView({ behavior: "smooth", block: "center" });
+    })
+    .catch(function(){
+      err.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion, puis cliquez de nouveau sur « Envoyer la demande ». Si le blocage persiste, réessayez dans quelques minutes.";
+      err.style.display = "block";
+    })
+    .finally(function(){
+      btn.disabled = false; btn.textContent = "Envoyer la demande";
+    });
+}
+
+(function initType() {
+  var cible = (location.hash || "").replace("#", "");
+  if (TYPES[cible]) {
+    var sel = document.getElementById("a-type");
+    if (sel) { sel.value = cible; }
+  }
+})();
+</script>
+
+<!-- Bannière de consentement — mesure d'audience GA4 -->
+<style>
+#fm-consent{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#01203E;color:#FFFFFF;border-top:1px solid rgba(253,191,1,.45);box-shadow:0 -10px 30px rgba(255,255,255,.14);font-family:'DM Sans',sans-serif}
+#fm-consent .fm-consent-inner{max-width:1020px;margin:0 auto;padding:16px 24px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+#fm-consent p{margin:0;font-size:14px;line-height:1.55;flex:1 1 420px;color:rgba(255,255,255,.86)}
+#fm-consent a{color:#FDBF01;text-decoration:underline}
+#fm-consent .fm-consent-actions{display:flex;gap:10px;flex-shrink:0}
+#fm-consent button{font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:11px 22px;cursor:pointer;border-radius:2px}
+#fm-consent-accepter{background:#FDBF01;color:#01203E;border:1px solid #FDBF01;font-weight:500}
+@media (hover: hover) and (pointer: fine) { #fm-consent-accepter:hover { background:#FFD24A;border-color:#FFD24A } }
+#fm-consent-refuser{background:transparent;color:#FFFFFF;border:1px solid rgba(253,191,1,.6)}
+@media (hover: hover) and (pointer: fine) { #fm-consent-refuser:hover { border-color:#FDBF01 } }
+@media (max-width:560px){#fm-consent .fm-consent-actions{width:100%}#fm-consent button{flex:1}}
+@media print{#fm-consent{display:none!important}}
+</style>
+<div id="fm-consent" role="region" aria-label="Consentement pour la mesure d'audience" hidden>
+  <div class="fm-consent-inner">
+    <p>Ce site mesure son audience avec Google Analytics&nbsp;4, uniquement après votre accord. Aucun cookie ni identifiant ni clé de stockage conservé avant votre choix, aucune publicité, aucune revente de données. <a href="confidentialite.html">Politique de confidentialité</a></p>
+    <div class="fm-consent-actions">
+      <button type="button" id="fm-consent-accepter">J'accepte</button>
+      <button type="button" id="fm-consent-refuser">Je refuse</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var CLE = 'fm_consent_v2';
+  var boite = document.getElementById('fm-consent');
+  function enregistrer(valeur) {
+    try { localStorage.setItem(CLE, valeur); } catch (e) {}
+    gtag('consent', 'update', {
+      'analytics_storage': valeur,
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+    boite.hidden = true;
+  }
+  document.getElementById('fm-consent-accepter').addEventListener('click', function () { enregistrer('granted'); });
+  document.getElementById('fm-consent-refuser').addEventListener('click', function () { enregistrer('denied'); });
+  var deja = null;
+  try { deja = localStorage.getItem(CLE); } catch (e) {}
+  if (!deja) { boite.hidden = false; }
+})();
+</script>
+</body></html>

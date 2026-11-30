@@ -31,7 +31,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2301182F'/%3E%3Crect%20x='24'%20y='24'%20width='16'%20height='16'%20fill='%23FDBF01'%20transform='rotate(45%2032%2032)'/%3E%3C/svg%3E">
-<meta name="description" content="Registre de sécurité, contrôles périodiques, DUERP, contrats de maintenance : ce qui est conforme, ce qui ne l'est pas, et le plan d'action.">
+<meta name="description" content="Registre de sécurité, contrôles périodiques, DUERP, contrats de maintenance : ce qui est conforme, ce qui ne l'est pas, et le plan d'action priorisé.">
 <meta property="og:image" content="https://expertisefm.info/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,7 +47,7 @@
 <meta property="og:site_name" content="ExpertiseFM">
 <meta name="theme-color" content="#01182F">
 <link rel="canonical" href="https://expertisefm.info/audit-conformite-fm-hse.html">
-<title>Audit &amp; conformité FM/HSE — ExpertiseFM</title>
+<title>Audit conformité FM/HSE : SSI, registre de sécurité</title>
 <link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-400-n.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="motion/vendor/lenis.css">
@@ -159,6 +159,11 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
     transform: none;
   }
 }
+.lex{margin:26px 0 0;padding:16px;background:#01203E;border:1px solid rgba(253,191,1,.22);font-size:14px;line-height:1.6}
+.lex span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#FDBF01;margin-bottom:6px}
+.lex a{color:#FFD24A;text-decoration:none;border-bottom:1px solid rgba(253,191,1,.35)}
+@media (hover: hover) and (pointer: fine){.lex a:hover{color:#fff;border-color:#FDBF01}}
+@media print{.lex{display:none}}
 </style>
 </head>
 <body>
@@ -169,8 +174,8 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
     <a class="nb" href="offre-expertisefm.html">L'offre</a>
     <a class="nb" href="audit-conformite-fm-hse.html" style="color:var(--gold-warm)">Audit FM/HSE</a>
     <a class="nb" href="fiches-outils.html">Fiches outils</a>
-    <a class="nb" href="https://www.linkedin.com/in/ExpertiseFM-laurent-moise-consultant-fm" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="nb" href="mailto:contact@expertisefm.info">contact@expertisefm.info</a>
+    <a class="nb" href="https://www.linkedin.com/in/laulogistic-laurent-moise-consultant-fm" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="nb" href="contact.html">Contact</a>
   </div>
 </nav>
 
@@ -234,7 +239,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       <div class="card"><h3>Audit &amp; Sécurité Événementielle</h3><p>Forfait montage + jour J + démontage, avec régie sécurité dédiée.</p></div>
       <div class="card"><h3>Audit flash registres &amp; contrats</h3><p>Revue documentaire + 2 h sur site. La porte d'entrée la plus légère.</p></div>
     </div>
-    <p style="margin-top:18px;font-size:.9rem;color:var(--text-dim)">Devis sur mesure selon le site — <a href="mailto:contact@expertisefm.info">contact@expertisefm.info</a></p>
+    <p style="margin-top:18px;font-size:.9rem;color:var(--text-dim)">Devis sur mesure selon le site : <a href="contact.html">décrivez votre site</a></p>
   </div>
 </section>
 
@@ -265,9 +270,15 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
   <div class="wrap">
     <p class="quote">« L'objectif n'est pas de donner des leçons, mais de vous remettre un plan d'action clair qui identifie les risques invisibles — avant qu'un contrôle, une commission de sécurité ou un incident ne survienne. »</p>
     <div style="margin-top:26px">
-      <a class="btn btn-p" href="mailto:contact@expertisefm.info?subject=Audit%20FM%2FHSE%20—%20demande%20de%20contact">Demander un point de 15 minutes</a>
+      <a class="btn btn-p" href="contact.html">Demander un point de 15 minutes</a>
       <a class="btn btn-g" href="index.html">L'approche ExpertiseFM</a>
     </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="lex noprint"><span>Pour aller plus loin</span>Les termes employés ici sont définis dans le lexique, avec ce qu'ils ne veulent pas dire : <a href="./lexique.html#sigle-006">SSI</a>, <a href="./lexique.html#sigle-007">ERP</a> et <a href="./lexique.html#sigle-008">DOE</a>.</div>
   </div>
 </section>
 
@@ -358,5 +369,52 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
   if (!deja) { boite.hidden = false; }
 })();
 </script>
+<!-- Début de widget de badge Calendly (conditionnel au consentement) -->
+<script>
+(function () {
+  var CLE = 'fm_consent_v2';
+  var CHARGE = false;
+  function chargerCalendly() {
+    if (CHARGE) return;
+    CHARGE = true;
+    if (!document.querySelector('link[href*="calendly.com/assets/external/widget.css"]')) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(l);
+    }
+    function initBadge() {
+      if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+        Calendly.initBadgeWidget({ url: 'https://calendly.com/expertisefmcontact-proton/1h', text: 'Planifier Echange ', color: '#0069ff', textColor: '#ffffff', branding: false });
+      }
+    }
+    if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+      initBadge();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onload = initBadge;
+    document.head.appendChild(s);
+  }
+  function consentementAccorde() {
+    try { return localStorage.getItem(CLE) === 'granted'; } catch (e) { return false; }
+  }
+  if (consentementAccorde()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', chargerCalendly);
+    } else {
+      chargerCalendly();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#fm-consent-accepter') : null;
+    if (btn) { chargerCalendly(); }
+  }, true);
+})();
+</script>
+<!-- Fin de widget de badge Calendly -->
+
 </body>
 </html>

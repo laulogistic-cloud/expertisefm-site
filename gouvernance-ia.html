@@ -31,8 +31,8 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Gouvernance IA — 6 couches pour un cadre solide | ExpertiseFM</title>
-<meta name="description" content="Six couches pour bâtir une gouvernance IA solide : inventaire, données, sécurité et accès, assurance des modèles, supervision humaine, audit.">
+<title>Gouvernance IA : 6 couches pour un cadre solide</title>
+<meta name="description" content="Six couches pour bâtir une gouvernance IA solide : inventaire des usages, données, sécurité et accès, assurance des modèles, supervision humaine, audit.">
 <meta name="robots" content="index, follow">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -197,10 +197,57 @@ button, a, [role="button"] { touch-action: manipulation; -webkit-user-select: no
 </div>
 
 <footer>
-  <p>ExpertiseFM — Laurent Moïse · <a href="mailto:contact@expertisefm.info">contact@expertisefm.info</a></p>
+  <p>ExpertiseFM — Laurent Moïse · <a href="./contact.html">Formulaire de contact</a></p>
   <p><a href="index.html">Accueil</a> · <a href="offre-expertisefm.html">L'offre</a> · <a href="fiches-outils.html">Fiches outils</a></p>
 </footer>
 
 </div>
+<!-- Début de widget de badge Calendly (conditionnel au consentement) -->
+<script>
+(function () {
+  var CLE = 'fm_consent_v2';
+  var CHARGE = false;
+  function chargerCalendly() {
+    if (CHARGE) return;
+    CHARGE = true;
+    if (!document.querySelector('link[href*="calendly.com/assets/external/widget.css"]')) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(l);
+    }
+    function initBadge() {
+      if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+        Calendly.initBadgeWidget({ url: 'https://calendly.com/expertisefmcontact-proton/1h', text: 'Planifier Echange ', color: '#0069ff', textColor: '#ffffff', branding: false });
+      }
+    }
+    if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+      initBadge();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onload = initBadge;
+    document.head.appendChild(s);
+  }
+  function consentementAccorde() {
+    try { return localStorage.getItem(CLE) === 'granted'; } catch (e) { return false; }
+  }
+  if (consentementAccorde()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', chargerCalendly);
+    } else {
+      chargerCalendly();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#fm-consent-accepter') : null;
+    if (btn) { chargerCalendly(); }
+  }, true);
+})();
+</script>
+<!-- Fin de widget de badge Calendly -->
+
 </body>
 </html>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Patrimoine tertiaire multi-sites">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a2c4c"/>
+      <stop offset="1" stop-color="#04182e"/>
+    </linearGradient>
+    <radialGradient id="burst2" cx=".5" cy=".3" r=".65">
+      <stop offset="0" stop-color="#1b5f8f" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#1b5f8f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b5f8f"/>
+      <stop offset="1" stop-color="#0a3052"/>
+    </linearGradient>
+    <linearGradient id="bB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#155078"/>
+      <stop offset="1" stop-color="#082641"/>
+    </linearGradient>
+    <linearGradient id="bC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#236a96"/>
+      <stop offset="1" stop-color="#0d3a5e"/>
+    </linearGradient>
+    <pattern id="winA" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect x="3" y="4" width="5" height="7" rx="1" fill="#FFD24A" opacity=".5"/>
+      <rect x="11" y="4" width="4" height="7" rx="1" fill="#FFD24A" opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg2)"/>
+  <rect width="600" height="400" fill="url(#burst2)"/>
+  <g stroke="#FDBF01" stroke-opacity=".10" stroke-width="1">
+    <path d="M0 300H600M0 345H600M120 0V400M300 0V400M480 0V400"/>
+  </g>
+
+  <!-- liens entre sites -->
+  <path d="M150 250 L300 180 L452 240" fill="none" stroke="#FDBF01" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <circle cx="300" cy="180" r="4" fill="#FDBF01"/>
+
+  <!-- bâtiment A -->
+  <g>
+    <rect x="86" y="150" width="120" height="170" fill="url(#bA)"/>
+    <rect x="92" y="158" width="108" height="154" fill="url(#winA)"/>
+    <rect x="86" y="150" width="120" height="4" fill="#FDBF01" opacity=".55"/>
+  </g>
+
+  <!-- bâtiment B -->
+  <g>
+    <rect x="250" y="100" width="100" height="220" fill="url(#bB)"/>
+    <rect x="256" y="108" width="88" height="204" fill="url(#winA)" opacity=".8"/>
+    <rect x="250" y="100" width="100" height="4" fill="#FDBF01" opacity=".6"/>
+  </g>
+
+  <!-- bâtiment C -->
+  <g>
+    <rect x="392" y="170" width="130" height="150" fill="url(#bC)"/>
+    <rect x="398" y="178" width="118" height="134" fill="url(#winA)" opacity=".65"/>
+    <rect x="392" y="170" width="130" height="4" fill="#FDBF01" opacity=".5"/>
+  </g>
+
+  <!-- sol -->
+  <rect x="70" y="320" width="470" height="2" fill="#FDBF01" opacity=".25"/>
+</svg>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#01182F" />
-  <title>Tableau de bord 3D — ExpertiseFM</title>
+  <title>Tableau de bord 3D FM : criticité des lots techniques</title>
   <meta name="description" content="Démonstration du tableau de bord 3D ExpertiseFM : lecture visuelle d'un patrimoine tertiaire, criticité des lots techniques et priorités d'action.">
   <link rel="canonical" href="https://expertisefm.info/dashboard-3d.html">
   <meta name="robots" content="index, follow">
@@ -85,6 +85,31 @@
       border-radius: 2px;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
+    }
+
+    .back {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      z-index: 15;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--gold);
+      background: rgba(1,41,82,.7);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 2px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: color .2s var(--ease-out), border-color .2s var(--ease-out);
+    }
+
+    .back:hover,
+    .back:focus-visible {
+      color: var(--gold-warm);
+      border-color: var(--gold);
     }
 
     .sheet {
@@ -243,6 +268,7 @@
 
     @media (max-width: 720px) {
       .panel { top: 12px; left: 12px; right: 12px; }
+      .back { left: 12px; bottom: 12px; }
       .sheet { bottom: 12px; width: calc(100% - 24px); padding: 14px 16px; }
       .sheet-stats { grid-template-columns: 1fr; }
     }
@@ -330,6 +356,8 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       <div class="hint">Cliquez sur un objet pour voir les données associées</div>
     </div>
 
+    <a class="back" href="index.html">← Retour au site</a>
+
     <div class="sheet" id="sheet" role="dialog" aria-live="polite">
       <div class="sheet-head">
         <div>
@@ -356,6 +384,14 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
     <div class="loading" id="loading">Chargement de la scène…</div>
   </div>
 
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+        "three/": "https://cdn.jsdelivr.net/npm/three@0.186.1/"
+      }
+    }
+  </script>
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -801,5 +837,52 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 
     animate();
   </script>
+<!-- Début de widget de badge Calendly (conditionnel au consentement) -->
+<script>
+(function () {
+  var CLE = 'fm_consent_v2';
+  var CHARGE = false;
+  function chargerCalendly() {
+    if (CHARGE) return;
+    CHARGE = true;
+    if (!document.querySelector('link[href*="calendly.com/assets/external/widget.css"]')) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(l);
+    }
+    function initBadge() {
+      if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+        Calendly.initBadgeWidget({ url: 'https://calendly.com/expertisefmcontact-proton/1h', text: 'Planifier Echange ', color: '#0069ff', textColor: '#ffffff', branding: false });
+      }
+    }
+    if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+      initBadge();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onload = initBadge;
+    document.head.appendChild(s);
+  }
+  function consentementAccorde() {
+    try { return localStorage.getItem(CLE) === 'granted'; } catch (e) { return false; }
+  }
+  if (consentementAccorde()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', chargerCalendly);
+    } else {
+      chargerCalendly();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#fm-consent-accepter') : null;
+    if (btn) { chargerCalendly(); }
+  }, true);
+})();
+</script>
+<!-- Fin de widget de badge Calendly -->
+
 </body>
 </html>

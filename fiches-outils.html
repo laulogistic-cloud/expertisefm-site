@@ -29,8 +29,8 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Fiches outils FM & Property — ExpertiseFM</title>
-<meta name="description" content="11 fiches de méthode d'une page pour piloter un patrimoine : préventif, audit, GMAO, GTB, conformité, passation.">
+<title>Fiches outils FM & Property : 11 grilles de méthode</title>
+<meta name="description" content="11 fiches d'une page pour piloter un patrimoine tertiaire : préventif, audit, GMAO, GTB, conformité, passation. À télécharger, sans inscription.">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Fiches outils FM &amp; Property — ExpertiseFM">
 <meta property="og:description" content="11 fiches de méthode d'une page pour piloter un patrimoine : préventif, audit, GMAO, GTB, conformité, passation.">
@@ -41,7 +41,7 @@
 <meta property="og:image" content="https://expertisefm.info/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ExpertiseFM — Pilote d'environnements opérationnels complexes">
+<meta property="og:image:alt" content="ExpertiseFM — Renfort à la demande, vue d'ensemble en retour">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://expertisefm.info/og-image.png">
 <link rel="canonical" href="https://expertisefm.info/fiches-outils.html">
@@ -88,6 +88,11 @@ li a{font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);pa
 .capture button{padding:11px 20px;background:var(--gold);color:var(--navy);border:none;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:2px}
 .capture button:disabled{opacity:.6;cursor:wait}
 .capture .ok{display:none;margin-top:12px;font-size:13px;color:var(--goldw)}
+.lex{margin:26px 0 0;padding:16px;background:#01203E;border:1px solid rgba(253,191,1,.22);font-size:14px;line-height:1.6}
+.lex span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#FDBF01;margin-bottom:6px}
+.lex a{color:#FFD24A;text-decoration:none;border-bottom:1px solid rgba(253,191,1,.35)}
+@media (hover: hover) and (pointer: fine){.lex a:hover{color:#fff;border-color:#FDBF01}}
+@media print{.lex{display:none}}
 .foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .foot a{color:var(--goldw);text-decoration:none}
 @media print{
@@ -291,7 +296,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 <div class="a-retenir" data-motion="reveal"><span>Pourquoi une fiche ne suffit pas</span>En 2026, la contrainte budgétaire n'est plus un argument de négociation : elle est réelle. Énergie, assurances, contrats multiservices, travaux différés — chaque poste est arbitré à budget fermé. Une fiche dit où regarder. Elle ne dit ni ce que l'écart coûte sur votre site, ni ce qu'il faut couper, ni ce qui peut attendre. Un investissement engage du capital sur plusieurs exercices : il se cadre sur des faits datés et sur une responsabilité, pas sur une grille lue seul.</div>
 <div class="capture noprint" data-motion="reveal"><h3>Les 11 points de contrôle, en PDF</h3><p>Un e-mail, et vous recevez les 11 fiches au format PDF, prêtes à imprimer et à poser en comité. À lire comme une liste de questions à poser — pas comme un mode d'emploi. Votre adresse ne sert qu'à cet envoi.</p>
 <form id="cap-form"><input type="email" id="cap-email" placeholder="vous@entreprise.com" required autocomplete="email"><button type="submit" id="cap-btn">Recevoir les fiches</button></form>
-<p class="ok" id="cap-ok">C'est envoyé. Vous recevrez les fiches sous 24 h ouvrées.</p><p class="ok" id="cap-fallback">Votre messagerie s'est ouverte avec la demande pré-remplie : envoyez ce message pour recevoir les fiches.</p></div>
+<p class="ok" id="cap-ok">C'est envoyé. Vous recevrez les fiches sous 24 h ouvrées.</p><p class="ok" id="cap-fallback">L'envoi n'a pas abouti. Vérifiez votre connexion, puis cliquez de nouveau sur « Recevoir les fiches ».</p></div>
 <script>
 (function(){
 var f=document.getElementById('cap-form');
@@ -303,14 +308,15 @@ f.addEventListener('submit',function(e){
   var btn=document.getElementById('cap-btn');
   btn.disabled=true;btn.textContent='Envoi…';
   function confirmer(id){['cap-ok','cap-fallback'].forEach(function(p){document.getElementById(p).style.display='none'});document.getElementById(id).style.display='block';}
-  fetch('https://formspree.io/f/xpqklqnw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Demande fiches outils PDF',_language:'fr',email:email,'Source':'fiches-outils.html'})})
+  fetch('https://formspree.io/f/mgakrjko',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Demande fiches outils PDF',_language:'fr',email:email,'Source':'fiches-outils.html'})})
   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);confirmer('cap-ok');f.reset();})
-  .catch(function(){window.location.href='mailto:contact@expertisefm.info?subject='+encodeURIComponent('Demande fiches outils PDF')+'&body='+encodeURIComponent('Bonjour, je souhaite recevoir les 11 fiches outils en PDF. Mon e-mail : '+email);confirmer('cap-fallback');})
+  .catch(function(){confirmer('cap-fallback');})
   .finally(function(){btn.disabled=false;btn.textContent='Recevoir les fiches';});
 });
 })();
 </script><div class="cta" data-motion="reveal"><h3>Les fiches montrent où l'argent fuit. Le diagnostic dit combien.</h3><p>Envoyez le mot-clé qui correspond à votre situation, ou demandez directement un diagnostic flash : en une visite, vous obtenez vos écarts écrits, priorisés et chiffrés — ce qui peut être corrigé cette année, ce qui doit être engagé, et ce que cela coûte si rien ne change.</p><a class="btn" href="https://expertisefm.info/#contact">Faire chiffrer mes écarts</a></div>
-<div class="foot"><span>ExpertiseFM · <a href="https://expertisefm.info">expertisefm.info</a> · <a href="mailto:contact@expertisefm.info">contact@expertisefm.info</a></span><span><a href="./confidentialite.html">Confidentialité</a> · 11 fiches · mise à jour manuelle · <a href="./lexique.html">Lexique</a></span></div>
+<div class="lex noprint"><span>Pour aller plus loin</span>Les termes employés ici sont définis dans le lexique, avec ce qu'ils ne veulent pas dire : <a href="./lexique.html#sigle-002">AMOA</a>, <a href="./lexique.html#sigle-001">FM</a> et <a href="./lexique.html#sigle-012">TJM</a>.</div>
+<div class="foot"><span>ExpertiseFM · <a href="https://expertisefm.info">expertisefm.info</a> · <a href="./contact.html">Formulaire de contact</a></span><span><a href="./confidentialite.html">Confidentialité</a> · 11 fiches · mise à jour manuelle · <a href="./lexique.html">Lexique</a></span></div>
 </div>
 <!-- Bannière de consentement — mesure d'audience GA4 -->
 <style>
@@ -358,4 +364,51 @@ f.addEventListener('submit',function(e){
   if (!deja) { boite.hidden = false; }
 })();
 </script>
+<!-- Début de widget de badge Calendly (conditionnel au consentement) -->
+<script>
+(function () {
+  var CLE = 'fm_consent_v2';
+  var CHARGE = false;
+  function chargerCalendly() {
+    if (CHARGE) return;
+    CHARGE = true;
+    if (!document.querySelector('link[href*="calendly.com/assets/external/widget.css"]')) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(l);
+    }
+    function initBadge() {
+      if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+        Calendly.initBadgeWidget({ url: 'https://calendly.com/expertisefmcontact-proton/1h', text: 'Planifier Echange ', color: '#0069ff', textColor: '#ffffff', branding: false });
+      }
+    }
+    if (typeof Calendly !== 'undefined' && Calendly.initBadgeWidget) {
+      initBadge();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onload = initBadge;
+    document.head.appendChild(s);
+  }
+  function consentementAccorde() {
+    try { return localStorage.getItem(CLE) === 'granted'; } catch (e) { return false; }
+  }
+  if (consentementAccorde()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', chargerCalendly);
+    } else {
+      chargerCalendly();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#fm-consent-accepter') : null;
+    if (btn) { chargerCalendly(); }
+  }, true);
+})();
+</script>
+<!-- Fin de widget de badge Calendly -->
+
 </body></html>
