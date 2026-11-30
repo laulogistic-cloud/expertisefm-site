@@ -1,0 +1,20 @@
+# Publication Netlify — ExpertiseFM (expertisefm.info)
+#
+# Le contenu du dépôt EST le site : des pages HTML autonomes, leurs images,
+# leurs polices et les fichiers d'indexation. Aucune dépendance, aucune étape
+# de compilation. Relier ce dépôt à Netlify suffit : la racine est publiée
+# telle quelle.
+[build]
+  publish = "."
+  # `true` est un no-op : Netlify ne construit rien, mais la clé est bien
+  # définie, ce qui empêche un réglage laissé dans l'interface de reprendre la
+  # main. Une chaîne vide est traitée comme « commande non définie ».
+  command = "true"
+
+# Le fichier de configuration reste dans le dépôt pour Netlify, mais il n'a
+# rien à faire en ligne : toute requête dessus renvoie vers l'accueil.
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/"
+  status = 301
+  force = true
