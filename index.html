@@ -1915,6 +1915,10 @@ function go(page) {
   if (history.replaceState) history.replaceState(null, '', '#' + page);
 }
 
+// Correspondance entre les champs du hero et ceux du questionnaire : [nom du champ hero, id de la cible].
+// Une seule table, pour que renommer un champ ne casse pas silencieusement le pré-remplissage.
+const reprise = [['site', 'q-org'], ['blocage', 'q-msg'], ['email', 'q-email']];
+
 // FORMULAIRE DU HERO (3 champs) → le questionnaire, pré-rempli, qui reste le seul point d'envoi
 function heroVersContact(form) {
   const d = new FormData(form);
@@ -1930,7 +1934,7 @@ function heroVersContact(form) {
     if (lbl) {
       const label = lbl.textContent.trim();
       const cible = document.getElementById('q-case-label');
-      if (cible) { cible.value = label; },
+      if (cible) { cible.value = label; }
       const msg = document.getElementById('q-msg');
       if (msg && !msg.value.trim() && !msg.value.startsWith('Cas de figure :')) {
         msg.value = 'Cas de figure : ' + label.charAt(0).toLowerCase() + label.slice(1) + '. ';
