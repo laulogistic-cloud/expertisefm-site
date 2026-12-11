@@ -108,10 +108,15 @@
       transition: color .2s var(--ease-out), border-color .2s var(--ease-out);
     }
 
-    .back:hover,
     .back:focus-visible {
       color: var(--gold-warm);
       border-color: var(--gold);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .back:hover {
+        color: var(--gold-warm);
+        border-color: var(--gold);
+      }
     }
 
     .sheet {

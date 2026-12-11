@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#01182F">
+<title>L'immeuble qui parle — le lexique FM en couches | ExpertiseFM</title>
+<meta name="description" content="Une maquette pédagogique du bâtiment : chaque sigle ouvre une fenêtre, révèle un acteur, crée une obligation et exige une preuve. 98 fiches, 7 calques superposables.">
+<meta property="og:title" content="L'immeuble qui parle — ExpertiseFM">
+<meta property="og:description" content="Un sigle n'est jamais seul : il ouvre une fenêtre, révèle un acteur, crée une obligation et exige une preuve.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://expertisefm.info/immeuble.html">
+<link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-400-n.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --navy:#01182F; --card:#01203E; --card2:#01294D;
+  --gold:#FDBF01; --goldw:#FFD24A;
+  --text:rgba(255,255,255,.84); --dim:rgba(255,255,255,.55); --faint:rgba(255,255,255,.35);
+  --line:rgba(253,191,1,.22); --line-s:rgba(253,191,1,.45);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color: transparent}
+body{font-family:var(--sans);background:var(--navy);color:var(--text);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+a{color:var(--goldw)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ── bandeau ── */
+header{position:sticky;top:0;z-index:40;background:rgba(1,24,47,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.mark{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-decoration:none}
+.dia{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);flex:0 0 auto}
+.hd nav{display:flex;gap:18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.hd nav a{color:var(--dim);text-decoration:none}
+@media (hover: hover) and (pointer: fine){.hd nav a:hover{color:var(--gold)}}
+
+/* ── hero ── */
+.hero{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6.6vw,64px);line-height:1.02;color:#fff;margin:12px 0 18px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--goldw)}
+.lead{font-size:clamp(15px,1.5vw,17.5px);font-weight:300;color:var(--dim);max-width:66ch}
+.regle{margin:30px 0 0;padding:20px 22px;background:var(--card);border-left:3px solid var(--gold);max-width:74ch}
+.regle span{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.regle p{font-size:15px;color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:34px;margin:34px 0 4px;padding-top:22px;border-top:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-size:32px;font-weight:700;color:var(--gold);line-height:1}
+.stat span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* ── sections ── */
+section{padding:44px 0 6px}
+h2{font-family:var(--serif);font-size:clamp(23px,2.6vw,32px);font-weight:600;color:#fff;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+h2 small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:400}
+.portee{font-size:14px;color:var(--dim);max-width:72ch;margin:10px 0 20px}
+
+/* ── parcours ── */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.chip{border:1px solid var(--line);padding:9px 14px;font-size:11.5px;letter-spacing:.06em;color:var(--text);border-radius:2px;transition:border-color .18s,background .18s,color .18s}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:500}
+@media (hover: hover) and (pointer: fine){.chip:hover{border-color:var(--gold)}}
+.parcours-note{font-size:13px;color:var(--goldw);min-height:20px;margin-bottom:6px}
+
+/* ── immeuble (façade en volume) ── */
+.immeuble{position:relative;max-width:940px;margin:26px auto 6px;isolation:isolate}
+
+.reseaux{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.reseau{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:7 13;opacity:.22;animation:flux 3s linear infinite}
+.reseau.elec{stroke:#FFD24A}.reseau.air{stroke:#7FB2FF}.reseau.eau{stroke:#59D6C0}
+.reseau.chaleur{stroke:#FF9C6B}.reseau.data{stroke:#C7A8FF}
+@keyframes flux{to{stroke-dashoffset:-38}}
+.immeuble.reseaux-on .reseau{opacity:.62;stroke-width:2.8}
+
+.toiture{position:relative;z-index:1;border:2px solid rgba(253,191,1,.42);border-radius:10px 10px 0 0;background:linear-gradient(180deg,rgba(253,191,1,.24),rgba(10,42,77,.96));display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:16px 16px 16px 104px;min-height:96px}
+.toiture::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:10px 10px 0 0}
+
+.corps{position:relative;z-index:1;border:2px solid rgba(253,191,1,.42);border-top:0;background:linear-gradient(180deg,rgba(1,41,77,.96),rgba(1,24,47,.97))}
+.etage{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:16px 16px 16px 104px;min-height:120px;border-left:2px solid rgba(253,191,1,.42);border-right:2px solid rgba(253,191,1,.42);border-bottom:1px solid rgba(253,191,1,.16)}
+.etage:last-child{border-bottom:0}
+
+.tag{position:absolute;z-index:3;left:0;top:0;bottom:0;width:104px;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 10px;background:rgba(1,16,31,.55);border-right:1px solid rgba(253,191,1,.16)}
+.tag b{font-family:var(--serif);font-size:14.5px;color:#fff;font-weight:600;line-height:1.12}
+.tag i{font-style:normal;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);line-height:1.25}
+.tag u{text-decoration:none;font-family:var(--mono);font-size:8px;color:var(--faint);margin-top:3px}
+
+.rdc{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px 16px 18px 104px;min-height:132px;background:linear-gradient(180deg,rgba(1,41,77,.96),rgba(1,30,56,.97));border-left:2px solid rgba(253,191,1,.42);border-right:2px solid rgba(253,191,1,.42);border-bottom:1px solid rgba(253,191,1,.16)}
+.porte{width:66px;height:104px;flex:0 0 auto;border-radius:8px 8px 0 0;border:1px solid var(--line-s);background:linear-gradient(180deg,#0d3357,#04182c);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldw);transition:border-color .18s}
+@media (hover: hover) and (pointer: fine){.porte:hover{border-color:var(--gold);box-shadow:0 0 22px -6px rgba(253,191,1,.6)}}
+
+.sous-sol{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:16px 16px 16px 104px;min-height:128px;background:rgba(0,8,18,.88);border:2px solid rgba(253,191,1,.22);border-top:0}
+.sous-sol .tag{background:rgba(1,10,20,.6)}
+.parking{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:16px 16px 16px 104px;min-height:112px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px),rgba(1,20,38,.9);border:2px solid rgba(253,191,1,.14);border-top:0;border-radius:0 0 10px 10px}
+.parking .tag{background:rgba(1,12,24,.55)}
+
+.fen{position:relative;z-index:3;width:58px;height:76px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border:1px solid rgba(253,191,1,.34);border-radius:4px;background:linear-gradient(180deg,#0A2A4D,#062038);color:var(--goldw);font-family:var(--mono);font-size:12px;letter-spacing:.02em;transition:transform .16s var(--ease),border-color .16s}
+.fen b{font-weight:500}
+.fen::before{content:'';position:absolute;inset:5px;border:1px solid rgba(255,255,255,.07);border-radius:2px;pointer-events:none}
+.fen::after{content:'';position:absolute;inset:0;border-radius:4px;background:radial-gradient(circle at 50% 65%,rgba(253,191,1,.45),transparent 68%);opacity:0;transition:opacity .25s;pointer-events:none}
+@media (hover: hover) and (pointer: fine){.fen:hover{border-color:var(--gold);box-shadow:0 0 24px -6px rgba(253,191,1,.65);transform:translateY(-2px)}.fen:hover::after{opacity:1}}
+.fen:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.fen.dim{opacity:.22}
+.fen.hit{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 26px -8px rgba(253,191,1,.8)}
+.fen.hit::after{opacity:.9}
+.fen.lie{border-color:var(--goldw);background:linear-gradient(180deg,rgba(253,191,1,.28),rgba(6,32,56,.9))}
+.fen.alerte{border-color:rgba(255,122,107,.62);animation:alerteHalo 2s ease-in-out infinite}
+.fen.alerte::before{border-color:rgba(255,122,107,.4)}
+@keyframes alerteHalo{0%,100%{box-shadow:0 0 0 1px rgba(255,122,107,.3),0 0 6px -3px rgba(255,122,107,.4)}50%{box-shadow:0 0 0 1px rgba(255,122,107,.9),0 0 22px -2px rgba(255,122,107,.8)}}
+.immeuble:not(.complet) .fen.sec{display:none}
+.zone-active{box-shadow:inset 0 0 60px rgba(253,191,1,.18)}
+.immeuble.reseaux-on .zone-technique{box-shadow:inset 0 0 40px rgba(127,178,255,.18)}
+.immeuble.calque-securite .zone-securite,.immeuble.calque-securite .zone-energie{box-shadow:inset 0 0 46px rgba(255,122,107,.22)}
+
+.legende{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.legende span{display:flex;align-items:center;gap:6px}
+.legende i{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+.tete-bat{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.btn-vue{border:1px solid var(--line-s);padding:8px 13px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldw);border-radius:2px;white-space:nowrap;transition:background .18s,color .18s}
+@media (hover: hover) and (pointer: fine){.btn-vue:hover{background:rgba(253,191,1,.12)}}
+.btn-vue[aria-pressed="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+/* ── calques ── */
+.calques{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px;margin-top:6px}
+.calque{border:1px solid var(--line);border-left:3px solid var(--c,var(--faint));background:var(--card);padding:13px 15px;text-align:left;transition:border-color .18s,background .18s,transform .18s var(--ease)}
+.calque b{display:block;font-size:12.5px;color:#fff;letter-spacing:.04em;margin-bottom:3px}
+.calque span{display:block;font-size:11.5px;color:var(--dim);line-height:1.45}
+.calque[aria-pressed="true"]{background:rgba(2,40,72,.95);transform:translateY(-1px)}
+.calque[aria-pressed="true"] b{color:var(--goldw)}
+
+/* pile de calques (papier calque) */
+.pile{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.feuille{border:1px solid rgba(255,255,255,.10);border-left:3px solid var(--c,#7FB2FF);background:rgba(2,32,58,.55);padding:14px 16px;margin-bottom:-6px;transition:transform .22s var(--ease),background .22s}
+@media (hover: hover) and (pointer: fine) { .pile:hover .feuille{transform:translateX(6px)} }
+.feuille b{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--c,#7FB2FF);margin-bottom:5px}
+.feuille b i{font-style:normal;color:var(--faint);letter-spacing:.06em;text-transform:none;font-size:10.5px}
+.feuille p{font-size:12.5px;color:var(--text);line-height:1.5}
+.feuille p em{color:var(--goldw);font-style:normal}
+
+/* ── alertes ── */
+.alertes{display:grid;gap:9px;margin-top:6px}
+.alertes .alerte{display:grid;grid-template-columns:14px 1fr auto;gap:13px;align-items:start;border:1px solid var(--line);background:var(--card);padding:13px 15px;text-align:left;width:100%;transition:border-color .18s,background .18s}
+.alertes .alerte .pt{width:9px;height:9px;margin-top:6px;border-radius:50%;background:#FF7A6B;animation:clignote 1.9s infinite}
+.alertes .alerte.ecart .pt{background:#FFD24A;animation-duration:2.6s}
+.alertes .alerte b{display:block;font-size:13px;color:#fff;margin-bottom:3px}
+.alertes .alerte span{display:block;font-size:12px;color:var(--dim);line-height:1.5}
+.alertes .alerte u{text-decoration:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line-s);padding-bottom:1px;white-space:nowrap}
+@media (hover: hover) and (pointer: fine){.alertes .alerte:hover{border-color:var(--line-s);background:rgba(2,40,72,.9)}}
+
+/* ── incidents ── */
+.inc{display:grid;gap:11px;margin-top:6px}
+.inc article{border:1px solid var(--line);background:var(--card);padding:16px 17px}
+.inc h3{font-family:var(--serif);font-size:18px;color:#fff;font-weight:600;margin-bottom:11px;line-height:1.25}
+.inc .opts{display:grid;gap:7px}
+.inc .opt{border:1px solid var(--line);padding:10px 13px;font-size:12.5px;text-align:left;color:var(--text);transition:border-color .16s,background .16s}
+@media (hover: hover) and (pointer: fine){.inc .opt:hover{border-color:var(--gold)}}
+.inc .opt.ok{border-color:#9BE07A;background:rgba(155,224,122,.10)}
+.inc .opt.no{border-color:#FF7A6B;background:rgba(255,122,107,.10)}
+.inc .exp{font-size:12.5px;color:var(--dim);border-left:2px solid var(--line-s);padding-left:11px;margin-top:10px;line-height:1.55;display:none}
+.inc .exp.on{display:block}
+
+/* ── tiroir fiche ── */
+.voile{position:fixed;inset:0;background:rgba(1,8,18,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.voile.on{opacity:1;pointer-events:auto}
+.fiche{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#01203E;border-left:1px solid var(--line-s);z-index:61;transform:translateX(102%);visibility:hidden;transition:transform .32s var(--ease),visibility 0s .32s;display:flex;flex-direction:column;box-shadow:-30px 0 60px -30px rgba(0,0,0,.9)}
+.fiche.on{transform:none;visibility:visible;transition:transform .32s var(--ease)}
+html.fiche-on,html.fiche-on body{overflow:hidden}
+section,#bat{scroll-margin-top:64px}
+.fiche-hd{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(253,191,1,.07),transparent)}
+.fiche-hd .eyebrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fiche-hd .fermer{border:1px solid var(--line);width:30px;height:30px;line-height:1;font-size:16px;color:var(--dim);border-radius:2px}
+@media (hover: hover) and (pointer: fine){.fiche-hd .fermer:hover{color:var(--gold);border-color:var(--gold)}}
+.fiche-hd h3{font-family:var(--serif);font-size:36px;font-weight:700;color:var(--goldw);line-height:1;margin:8px 0 4px;letter-spacing:.01em}
+.fiche-hd p{font-size:13.5px;color:var(--text);line-height:1.4}
+.fiche-hd .fen-tag{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:7px;display:block}
+.fiche-bd{overflow-y:auto;padding:16px 20px 40px;flex:1;-webkit-overflow-scrolling:touch}
+.blk{margin-bottom:16px;border-left:1px solid var(--line);padding-left:12px}
+.blk h4{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.blk h4 i{font-style:normal;font-family:var(--mono);font-size:8.5px;color:var(--faint);letter-spacing:.06em;text-transform:none}
+.blk p{font-size:13px;line-height:1.55}
+.blk ul{list-style:none;display:grid;gap:4px}
+.blk li{font-size:12.5px;line-height:1.45;padding-left:11px;position:relative}
+.blk li::before{content:'—';position:absolute;left:0;color:var(--gold)}
+.blk.clignote{border-left-color:#FF7A6B;background:rgba(255,122,107,.06);padding:10px 12px}
+.blk.clignote h4{color:#FF9C90}
+.blk.clignote li::before{content:'●';font-size:7px;top:5px;color:#FF7A6B}
+.blk.momo{border:1px solid var(--line-s);border-left:3px solid var(--gold);padding:11px 13px;background:rgba(253,191,1,.06)}
+.blk.momo p{font-family:var(--serif);font-size:17px;color:#fff;line-height:1.3}
+.blk li a{color:var(--goldw);text-decoration:none;border-bottom:1px solid rgba(253,191,1,.3)}
+.liens{display:flex;flex-wrap:wrap;gap:6px}
+.liens button{border:1px solid var(--line);padding:5px 9px;font-family:var(--mono);font-size:11px;color:var(--goldw);transition:border-color .16s,background .16s}
+@media (hover: hover) and (pointer: fine){.liens button:hover{border-color:var(--gold);background:rgba(253,191,1,.1)}}
+
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:11.5px;color:var(--dim)}
+footer .fl{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .toiture,.etage,.rdc,.sous-sol,.parking{padding-left:92px;gap:8px;min-height:0}
+  .tag{width:92px;padding:0 8px}
+  .tag b{font-size:13px}
+  .tag i{font-size:8px}
+  .tag u{font-size:9px}
+  .fen{width:50px;height:66px;font-size:11px}
+  .fen.dim{opacity:.45}
+  .porte{width:56px;height:88px;font-size:8px}
+  .hero{padding-top:34px}
+  .hd nav{display:none}
+  /* cibles tactiles : 44 px minimum */
+  .chip{padding:11px 14px}
+  .fiche-hd{padding:16px 16px 12px}
+  .fiche-hd .fermer{width:44px;height:44px;font-size:18px}
+  .fiche-hd h3{font-size:32px}
+  .fiche-bd{padding:14px 16px 40px}
+  .liens button{padding:9px 12px;font-size:11.5px}
+  .blk p{font-size:14px}
+  .blk li{font-size:13px}
+  .alertes .alerte{grid-template-columns:14px 1fr;row-gap:4px}
+  .alertes .alerte u{grid-column:2;justify-self:start;white-space:normal}
+  .feuille b{flex-direction:column;gap:3px}
+  }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.08s!important;transform: none!important}
+}
+</style>
+<style>
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--dur-press:160ms;--dur-base:220ms}
+html{-webkit-tap-highlight-color: transparent}
+button,[role="button"],.btn{touch-action: manipulation}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="mark" href="index.html"><span class="dia"></span> ExpertiseFM</a>
+    <nav>
+      <a href="#bat">L’immeuble</a>
+      <a href="#calques">Les calques</a>
+      <a href="#alertes">Ce qui clignote</a>
+      <a href="#incidents">Incidents</a>
+      <a href="lexique.html">Lexique</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="eyebrow">Le lexique FM en couches · maquette pédagogique</p>
+    <h1>L’immeuble<br><em>qui parle</em>.</h1>
+    <p class="lead">Un sigle n’est jamais seul. Il ouvre une fenêtre, révèle un acteur, crée une obligation et exige une preuve. Cliquez une fenêtre : la fiche dit ce que c’est, qui est derrière, ce que cela change, ce qui doit clignoter et ce qui le démontre.</p>
+    <div class="regle">
+      <span>Une fenêtre, une vérité</span>
+      <p>On ne comprend pas un sigle isolé : on comprend ce qu’il déclenche dans le bâtiment. Les calques se superposent comme du papier calque — aucun ne remplace l’autre, chacun ajoute une information.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="st-fiches">98</b><span>fiches complètes</span></div>
+      <div class="stat"><b id="st-calques">7</b><span>calques superposables</span></div>
+      <div class="stat"><b id="st-niveaux">10</b><span>niveaux de lecture</span></div>
+      <div class="stat"><b id="st-alertes">12</b><span>alertes réglementaires</span></div>
+    </div>
+  </div>
+
+  <section id="parcours">
+    <h2><small>Étape 1 — l’accueil</small>Qui êtes-vous aujourd’hui ?</h2>
+    <p class="portee">Le parcours change les fenêtres mises en avant. Le maître d’ouvrage voit les décisions, les budgets et les responsabilités ; le technicien voit les équipements, la GMAO et les interventions ; le contrôleur voit les obligations, les échéances et les preuves.</p>
+    <div class="chips" id="chips-profil"></div>
+    <p class="parcours-note" id="note-profil">Aucun parcours sélectionné : toutes les fenêtres sont actives.</p>
+  </section>
+
+  <section id="bat-sec">
+    <div class="tete-bat">
+      <h2><small>Étape 2 — le bâtiment</small>Un immeuble, pas un tableau</h2>
+      <button class="btn-vue" id="vue-complete" type="button" aria-pressed="false">Vue complète · 98 fenêtres</button>
+    </div>
+    <p class="portee">Entrez par la porte du rez-de-chaussée, puis montez : la stratégie en toiture, les usages au milieu, la technique et la mémoire en bas, les intervenants au parking. Les réseaux traversent le bâtiment — ils s’illuminent quand vous activez le calque correspondant. Le premier écran ne montre que les fenêtres qui portent une décision ou une obligation ; « Vue complète » ouvre les 98.</p>
+    <div class="immeuble" id="bat"></div>
+  </section>
+
+  <section id="calques">
+    <h2><small>Étape 3 — les calques</small>Superposer, sans remplacer</h2>
+    <p class="portee">Activez un ou plusieurs calques : les fenêtres concernées s’allument. Chaque couche ajoute une compréhension, aucune ne se substitue aux autres.</p>
+    <div class="calques" id="calques-liste"></div>
+
+    <div class="pile" id="pile-gtb">
+      <h3 style="font-family:var(--serif);font-size:22px;color:#fff;font-weight:600;margin-bottom:6px">L’exemple qui explique tout : la couche GTB</h3>
+      <p class="portee" style="margin-top:0">Activez GTB et le bâtiment s’éclaire couche par couche. Ce n’est pas « un système de pilotage » : c’est un ensemble de liens entre l’électricité, l’éclairage, le CVC — même bridé —, les ouvrants et le chauffage, avec des obligations qui clignotent.</p>
+      <div class="feuille" style="--c:#7FB2FF"><b>Calque 1 — bâtiment et espaces <i>salle technique, bureaux, façade</i></b><p>La GTB habite un local technique et dialogue avec des <em>zones</em> : plateaux, salles de réunion, circulations, parkings. Sans découpage en zones, aucune consigne ne peut être appliquée.</p></div>
+      <div class="feuille" style="--c:#FFD24A"><b>Calque 2 — équipements <i>ce qu’elle voit et commande</i></b><p>Chaudière et brûleurs, pompes et vannes, groupes froids, ventilo-convecteurs, CTA, extracteurs, luminaires et détecteurs, stores et ouvrants motorisés, compteurs et capteurs. Elle ne pilote que ce qui est <em>raccordé, paramétré et maintenu</em>.</p></div>
+      <div class="feuille" style="--c:#59D6C0"><b>Calque 3 — réseaux et fluides <i>ce qui circule</i></b><p>Électricité (contacteurs, variateurs, relais), air (CTA, gaines, registres), eau (boucles, pompes, vannes), chaleur et froid (production, distribution), données (capteurs, automates, superviseur). <em>La GTB ne crée ni chaleur ni froid : elle voit, décide et commande.</em></p></div>
+      <div class="feuille" style="--c:#FDBF01"><b>Calque 4 — pilotage <i>qui règle et alerte</i></b><p>Consignes de température, plages horaires, scénarios d’occupation, régulation de la ventilation, asservissement de l’éclairage. Une climatisation <em>bridée</em> garde sa puissance : c’est le réglage qui la limite — et ce réglage doit être écrit, sinon personne ne sait pourquoi la pièce chauffe.</p></div>
+      <div class="feuille" style="--c:#C7A8FF"><b>Calque 5 — exploitation <i>qui intervient</i></b><p>L’exploitant lit les alarmes, le technicien diagnostique, l’intégrateur paramètre, la GMAO garde l’historique, le contrat fixe le délai. Une alarme acquittée sans intervention n’est pas un incident réglé : c’est une alarme cachée.</p></div>
+      <div class="feuille" style="--c:#FF7A6B"><b>Calque 6 — obligations <i>ce qui clignote</i></b><p>BACS : plus de 290 kW, échéance passée au 1<sup>er</sup> janvier 2025 ; de 70 à 290 kW, au 1<sup>er</sup> janvier 2030 ou au renouvellement. Extincteurs : au moins un portatif pour 300 m² et un par niveau en ERP de 5<sup>e</sup> catégorie — la GTB ne les pilote pas, mais ils font partie de la réponse immédiate. SSI et ERP restent des classements distincts.</p></div>
+      <div class="feuille" style="--c:#9BE07A"><b>Calque 7 — preuves <i>ce qui le démontre</i></b><p>Liste des équipements raccordés, schéma d’architecture, puissance nominale utile, niveau de fonctions atteint, relevés de consommation, historique des alarmes, sauvegarde du paramétrage. <em>Sans preuve, la GTB est une boîte noire.</em></p></div>
+    </div>
+  </section>
+
+  <section id="alertes">
+    <h2><small>Étape 4 — ce qui clignote</small>Les obligations, datées</h2>
+    <p class="portee">Une alerte clignote seulement lorsqu’elle est documentée, datée et rattachée à un équipement ou à un site. Sinon, elle reste une question ouverte — pas une certitude.</p>
+    <div class="alertes" id="alertes-liste"></div>
+  </section>
+
+  <section id="incidents">
+    <h2><small>Étape 5 — les incidents</small>Cinq confusions qui coûtent cher</h2>
+    <p class="portee">Choisissez une réponse : l’explication dit pourquoi, puis renvoie à la fiche.</p>
+    <div class="inc" id="incidents-liste"></div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap fl">
+    <div>ExpertiseFM — Facility &amp; Property Management · <a href="index.html">expertisefm.info</a></div>
+    <div>Maquette pédagogique · sources réglementaires datées · <a href="lexique.html">lexique complet</a></div>
+  </div>
+</footer>
+
+<div class="voile" id="voile"></div>
+<aside class="fiche" id="fiche" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Fiche du sigle" inert>
+  <div class="fiche-hd">
+    <div class="eyebrow"><span id="f-fam">Fiche</span><button class="fermer" id="fermer" aria-label="Fermer">✕</button></div>
+    <h3 id="f-sigle">GTB</h3>
+    <p id="f-nom">Gestion technique du bâtiment</p>
+    <span class="fen-tag" id="f-fen"></span>
+  </div>
+  <div class="fiche-bd" id="fiche-bd"></div>
+</aside>
+
+<script src="assets/immeuble-donnees.js"></script>
+<script src="assets/fiches-pilotage.js"></script>
+<script src="assets/fiches-securite.js"></script>
+<script src="assets/fiches-energie.js"></script>
+<script src="assets/fiches-technique.js"></script>
+<script src="assets/fiches-maintenance.js"></script>
+<script src="assets/fiches-immobilier.js"></script>
+<script src="assets/fiches-gestion.js"></script>
+<script src="assets/fiches-terrain.js"></script>
+<script src="assets/fiches-preuves.js"></script>
+<script src="assets/fiches-parking.js"></script>
+<script src="assets/fiches-complement.js"></script>
+<script src="assets/fiches-metier.js"></script>
+<script src="assets/immeuble-facade.js"></script>
+<script src="assets/immeuble-app.js"></script>
+</body>
+</html>

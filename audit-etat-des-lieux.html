@@ -125,6 +125,36 @@ footer a{color:var(--goldw);text-decoration:none}
 @media(max-width:760px){.declencheurs,.deux,.deux-champs{grid-template-columns:1fr}}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000}}
 </style>
+<style>
+/* ─── PERF-LAYER v1 (emil-skills) ─── */
+:root{
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 160ms;
+  --dur-fast:  180ms;
+  --dur-base:  220ms;
+  --dur-slow:  250ms;
+}
+html{
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit {
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html{ scroll-behavior: auto; }
+  .tome, .train-card, .search-card, .ev-card, .pack, .prob-card, .step, .btn, .btn-primary,
+  .btn-ghost, .btn-submit { transform: none; }
+}
+</style>
 </head>
 <body><div class="wrap">
 
@@ -269,7 +299,7 @@ footer a{color:var(--goldw);text-decoration:none}
 </div>
 
 <footer>
-  <p>ExpertiseFM — Laurent Moïse · <a href="./contact.html">Formulaire de contact</a></p>
+  <p>ExpertiseFM · <a href="./contact.html">Formulaire de contact</a></p>
   <p><a href="index.html">Accueil</a> · <a href="offre-expertisefm.html">L'offre</a> · <a href="lexique.html">Lexique</a> · <a href="fiches-outils.html">Fiches outils</a> · <a href="mentions-legales.html">Mentions légales</a></p>
   <p>Les durées et les prix indiqués sont des points de départ : ils valent après cadrage du périmètre et devis écrit.</p>
 </footer>

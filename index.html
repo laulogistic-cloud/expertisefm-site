@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Consultant FM indépendant : audit FM, exploitation tertiaire multi-immeubles. Renfort à la demande, constat sous 72 h dès 675 € HT, Paris et Île-de-France.">
 <meta name="keywords" content="audit facility management immeuble tertiaire, consultant facility management indépendant, exploitation tertiaire multi-immeubles, renfort à la demande FM, audit contrat de maintenance multitechnique, arbitrages exploitation immobilière, pilotage prestataires maintenance, consultant property management Paris, audit conformité SSI HSE immeuble tertiaire, gestion technique bâtiment">
-<meta name="author" content="Laurent Moïse – ExpertiseFM">
+<meta name="author" content="ExpertiseFM – ExpertiseFM">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Audit FM &amp; exploitation tertiaire multi-immeubles">
 <meta property="og:description" content="Consultant FM indépendant : audit FM, exploitation tertiaire multi-immeubles. Renfort à la demande, constat sous 72 h dès 675 € HT, Paris et Île-de-France.">
@@ -67,20 +67,27 @@
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
   font-family: 'DM Sans', sans-serif;
-  background: #01182F;
-  color: rgba(255,255,255,.82);
+  background: var(--surface);
+  color: var(--text);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Bleu marine d'origine : la page entière est sur fond profond, l'or porte l'accent.
+   Aucune zone claire : le contraste vient de la typographie et des filets, pas d'un fond papier. */
 :root {
   --nav:          rgba(253,191,1,.08);
   --navy:         #01182F;
   --navy-mid:     #01203E;
   --navy-card:    #01203E;
   --navy-light:   #01203E;
+  --ink:          #FFFFFF;
+  --surface:      #01182F;
+  --surface-2:    #01203E;
+  --surface-card: #01203E;
   --gold:         #FDBF01;
   --gold-warm:    #FFD24A;
+  --gold-ink:     #FFD24A;
   --blue:         #0067BD;
   --blue-light:   #3D9BE9;
   --gold-pale:    rgba(253,191,1,.10);
@@ -122,15 +129,15 @@ body {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .01em;
-  color: var(--white);
+  color: var(--ink);
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .nav-mark { display: block; height: 38px; width: auto; filter: drop-shadow(0 0 14px rgba(253,191,1,.18)); }
-.nav-word { color: var(--white); }
-.nav-word em { font-style: normal; color: var(--gold); }
+.nav-word { color: var(--ink); }
+.nav-word em { font-style: normal; color: var(--gold-ink); }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nb {
   background: none;
@@ -157,13 +164,13 @@ body {
   transform: scaleX(.4);
   transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
-.nb.on { color: var(--white); }
+.nb.on { color: var(--ink); }
 .nb.on::after {
   opacity: .8;
   transform: scaleX(1);
 }
 @media (hover: hover) and (pointer: fine) {
-  .nb:hover { color: var(--gold-warm); }
+  .nb:hover { color: var(--gold-ink); }
   .nb:hover::after {
     opacity: .6;
     transform: scaleX(1);
@@ -182,20 +189,20 @@ body {
 /* ─── TYPOGRAPHY ─── */
 .eyebrow {
   font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 14px; display: block;
+  color: var(--gold-ink); margin-bottom: 14px; display: block;
 }
 .h1 {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(36px, 6vw, 62px);
   font-weight: 700; line-height: 1.08;
-  color: var(--white);
+  color: var(--ink);
 }
 h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
 .h2 {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(26px, 4vw, 42px);
   font-weight: 600; line-height: 1.18;
-  color: var(--white);
+  color: var(--ink);
 }
 .lead {
   font-size: 18px; font-weight: 300;
@@ -244,7 +251,7 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   align-items: center;
   gap: 10px;
   background: transparent;
-  color: var(--gold-warm);
+  color: var(--gold-ink);
   font-family: 'DM Sans', sans-serif;
   font-size: 10px;
   letter-spacing: .22em;
@@ -258,15 +265,15 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-ghost:hover {
-    border-color: var(--gold-warm);
-    color: var(--white);
+    border-color: var(--gold-ink);
+    color: var(--ink);
     transform: translateY(-4px);
   }
 }
 
 /* ─── HERO HOME ─── */
 .hero-home {
-  background: linear-gradient(180deg, #01182F 0%, #01203E 58%, var(--navy) 100%);
+  background: linear-gradient(180deg, #01182F 0%, #01203E 58%, #01182F 100%);
   padding: clamp(120px, 18vw, 200px) var(--pad) clamp(110px, 15vw, 160px);
   position: relative; overflow: hidden;
   text-align: center;
@@ -274,8 +281,9 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
 }
 .hero-bg {
   position: absolute; inset: -6%;
-  background: url('assets/hero-sites.svg') center bottom / cover no-repeat;
-  opacity: .72;
+  background: #01182F url('assets/hero-atmosphere.jpg') 50% 60% / cover no-repeat;
+  opacity: .34;
+  filter: saturate(.88) contrast(1.04);
   transform: scale(1.02);
   animation: heroDrift 28s ease-in-out infinite alternate;
   pointer-events: none;
@@ -291,8 +299,8 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(760px 420px at 50% 34%, rgba(1,24,47,.30), rgba(1,24,47,.80) 72%),
-    linear-gradient(180deg, rgba(1,24,47,.55) 0%, rgba(1,32,62,.28) 46%, #01182F 100%);
+    radial-gradient(860px 480px at 50% 38%, rgba(1,24,47,.52), rgba(1,24,47,.90) 74%),
+    linear-gradient(180deg, rgba(1,24,47,.78) 0%, rgba(1,32,62,.42) 44%, #01182F 100%);
   pointer-events: none;
 }
 .hero-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 2; }
@@ -306,8 +314,8 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
 }
 .hero-brand-mark { display: block; height: 46px; width: auto; filter: drop-shadow(0 0 18px rgba(253,191,1,.32)); }
 .hero-brand-text { display: flex; flex-direction: column; text-align: left; line-height: 1.05; }
-.hero-brand-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 4vw, 34px); font-weight: 700; color: var(--white); letter-spacing: -.01em; }
-.hero-brand-name em { font-style: normal; color: var(--gold-warm); }
+.hero-brand-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 4vw, 34px); font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.hero-brand-name em { font-style: normal; color: var(--gold-ink); }
 .hero-brand-tag { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--text-dim); margin-top: 5px; }
 @keyframes brandRise {
   from { opacity: 0; transform: translateY(14px) scale(.98); }
@@ -326,7 +334,7 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   font-size: 9px;
   letter-spacing: .32em;
   text-transform: uppercase;
-  color: var(--gold-warm);
+  color: var(--gold-ink);
   margin-bottom: 40px;
   backdrop-filter: blur(6px);
 }
@@ -339,7 +347,7 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   box-shadow: 0 0 0 6px rgba(253,191,1,.08);
 }
 .hero-title { margin-bottom: 28px; letter-spacing: -0.01em; }
-.hero-title em { font-style: italic; color: var(--gold-warm); }
+.hero-title em { font-style: italic; color: var(--gold-ink); }
 /* Les mots du métier, sous l'accroche : présents dans le H1, visuellement en retrait. */
 .hero-title .hero-kicker {
   display: block; margin-top: 26px;
@@ -359,38 +367,108 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   margin: 0 auto 56px;
 }
 
+/* ─── BANDE PHOTO : une image grande, une phrase. La preuve avant le discours. ─── */
+.photo-band { padding: 0 var(--pad) clamp(48px, 7vw, 84px); background: var(--surface); }
+.photo-band figure { max-width: var(--max); margin: 0 auto; }
+.photo-band img {
+  display: block; width: 100%; height: clamp(240px, 36vw, 470px);
+  object-fit: cover; object-position: 42% 55%; border-radius: 6px;
+  border: 1px solid rgba(0,103,189,.35);
+}
+.photo-band figcaption {
+  display: flex; align-items: baseline; gap: 14px;
+  margin-top: 16px; padding-left: 2px;
+  font-size: clamp(13px, 1.3vw, 15px); line-height: 1.7; color: var(--text-dim);
+}
+.photo-band figcaption::before {
+  content: ''; flex: 0 0 26px; height: 1px; background: var(--gold-warm);
+  transform: translateY(-4px);
+}
+.photo-band figcaption em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25em; color: var(--ink); }
+
+/* ─── CONSTAT D'UN RÉSULTAT : ce qui est compté, ce qui ne l'est pas, la pièce. ─── */
+.constat {
+  margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line);
+  font-size: 13px; line-height: 1.75; color: var(--text-dim);
+}
+.constat b { color: var(--text); font-weight: 500; }
+.foot-maj { display: block; margin-top: 6px; color: var(--text-dim); }
+
+/* ─── LA RÉPONSE : l'offre d'audit, juste après le constat. ─── */
+.audit-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(28px, 4vw, 40px); }
+.audit-item { background: var(--surface-card); border: 1px solid rgba(0,103,189,.32); border-top: 2px solid var(--gold); padding: 24px 22px; }
+.audit-item b { display: block; font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 36px); font-weight: 700; color: var(--gold-ink); line-height: 1; }
+.audit-item span { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin: 10px 0 12px; }
+.audit-item p { font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+@media (max-width: 860px) { .audit-band { grid-template-columns: 1fr; } }
+
+/* ─── LE CONSTAT : quatre observations vérifiées, en tête de page. ─── */
+.constats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 4vw, 56px); margin-top: clamp(36px, 5vw, 48px); }
+.constat-item { border-top: 1px solid var(--line); padding: 24px 0 26px; display: grid; grid-template-columns: 42px 1fr; gap: 0 14px; }
+.constat-item .num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .16em; color: var(--gold-ink); padding-top: 6px; }
+.constat-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; line-height: 1.3; color: var(--ink); margin-bottom: 8px; }
+.constat-item p { font-size: 14.5px; line-height: 1.7; color: var(--text-dim); }
+.constat-item .verif { display: block; font-size: 12.5px; line-height: 1.6; color: var(--blue-light); margin-top: 10px; }
+@media (max-width: 860px) { .constats { grid-template-columns: 1fr; } }
+
+/* ─── QUESTION PRÉCISE : la porte d'entrée de celui qui arrive avec un point de métier, pas avec un projet. ─── */
+.question-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 22px); margin-top: clamp(28px, 4vw, 40px); }
+.question-item { border: 1px solid var(--line); border-left: 2px solid var(--gold); background: var(--surface-card); padding: 20px 22px; }
+.question-item h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 8px; font-weight: 600; }
+.question-item p { font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+.question-reponse { margin-top: clamp(26px, 3vw, 34px); max-width: 68ch; font-size: 15px; line-height: 1.8; color: var(--text-dim); }
+.question-reponse b { color: var(--ink); font-weight: 500; }
+@media (max-width: 760px) { .question-grid { grid-template-columns: 1fr; } }
+
+/* ─── DYNAMISME : lecture, arrivée des pages, photos en mouvement ─── */
+#progres { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1200; pointer-events: none; }
+#progres span { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-warm)); }
+.pg.on { animation: pgEntree .45s var(--ease-out) both; }
+@keyframes pgEntree { from { opacity: 0; } to { opacity: 1; } }
+.photo-band figure { overflow: hidden; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .pg.on { animation: none; }
+  [data-motion="parallax"] { transform: none !important; }
+}
+@media (max-width: 700px) {
+  .photo-band img { height: 220px; object-position: 40% 58%; }
+  .photo-band figcaption { flex-direction: column; gap: 10px; }
+  .photo-band figcaption::before { display: none; }
+}
+
 /* ─── CAS DE FIGURE (bandeau d'accueil : quatre situations, pas quatre types de bâtiment) ─── */
-.sites-band { padding: 0 var(--pad) clamp(40px, 6vw, 64px); background: var(--navy); }
+.sites-band { padding: 0 var(--pad) clamp(40px, 6vw, 64px); background: var(--surface); }
 .sites-band-inner {
   max-width: var(--max); margin: 0 auto;
   display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 18px);
-  transform: translateY(-42px);
+  transform: translateY(0);
 }
 .site-visual {
   margin: 0; position: relative; overflow: hidden; border-radius: 6px;
   border: 1px solid rgba(0,103,189,.35);
-  background: var(--navy-card);
+  background: var(--surface-card);
   display: flex; flex-direction: column;
   transition: border-color var(--dur-fast) ease, transform var(--dur-base) var(--ease-out);
 }
-.site-visual img { display: block; width: 100%; height: clamp(118px, 13vw, 168px); object-fit: cover; filter: brightness(1.12) saturate(1.08); transition: transform .7s var(--ease-out); }
+.site-visual img { display: block; width: 100%; height: clamp(170px, 19vw, 240px); object-fit: cover; filter: brightness(1.12) saturate(1.08); transition: transform .7s var(--ease-out); }
 .site-visual::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,210,74,.06), inset 0 70px 100px -70px rgba(255,210,74,.20); }
 .site-visual figcaption {
   display: flex; align-items: baseline; gap: 10px;
   padding: 16px 16px 8px;
   font-size: 11px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.55;
-  color: var(--white);
+  color: var(--ink);
 }
-.site-visual figcaption span { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 18px; letter-spacing: 0; }
+.site-visual figcaption span { color: var(--gold-ink); font-family: 'Cormorant Garamond', serif; font-size: 18px; letter-spacing: 0; }
 .site-visual .case-desc { padding: 0 16px 10px; font-size: 12.5px; line-height: 1.6; color: var(--text-dim); }
 .site-visual .case-more {
   margin: auto 16px 0; padding: 11px 0 15px;
   border-top: 1px solid rgba(255,210,74,.16);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold);
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink);
 }
 .site-visual .case-more i { font-style: normal; transition: transform var(--dur-fast) var(--ease-out); }
-.site-visual:hover .case-more i { transform: translateX(4px); }
+@media (hover: hover) and (pointer: fine) { .site-visual:hover .case-more i { transform: translateX(4px); } }
 .site-visual .case-cover { position: absolute; inset: 0; z-index: 3; display: block; border-radius: 6px; text-decoration: none; }
 .site-visual .case-cover:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 /* .sr : texte lu par les lecteurs d'écran uniquement (une seule définition pour tout le site) */
@@ -398,8 +476,8 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
 
 .hero-form { display: flex; flex-direction: column; gap: 10px; max-width: 380px; margin: 26px auto 0; }
 .hero-form input, .hero-form textarea {
-  width: 100%; padding: 11px 13px; background: var(--navy-mid); border: 1px solid var(--line);
-  border-radius: 2px; color: var(--white); font-family: inherit; font-size: 14px;
+  width: 100%; padding: 11px 13px; background: var(--surface-card); border: 1px solid var(--line);
+  border-radius: 2px; color: var(--ink); font-family: inherit; font-size: 14px;
 }
 .hero-form textarea { resize: vertical; min-height: 62px; }
 .hero-form input::placeholder, .hero-form textarea::placeholder { color: var(--text-dim); }
@@ -421,7 +499,7 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   inset: 0; margin: auto;
   width: min(660px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0;
   border: 1px solid rgba(253,191,1,.32); border-radius: 8px;
-  background: var(--navy-card); color: var(--text);
+  background: var(--surface-card); color: var(--text);
   box-shadow: 0 60px 120px -60px rgba(0,0,0,.9); overflow: auto;
 }
 .case-panel::backdrop { background: rgba(1,12,24,.78); backdrop-filter: blur(6px); }
@@ -432,9 +510,9 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   display: flex; align-items: center; justify-content: center;
   border: 0; background: none; color: var(--text-dim); font-size: 26px; line-height: 1; cursor: pointer;
 }
-.case-panel .case-close:hover { color: var(--gold-warm); }
-.case-panel .case-eyebrow { display: block; margin-bottom: 12px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
-.case-panel .case-h { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; color: var(--white); }
+@media (hover: hover) and (pointer: fine) { .case-panel .case-close:hover { color: var(--gold-ink); } }
+.case-panel .case-eyebrow { display: block; margin-bottom: 12px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink); }
+.case-panel .case-h { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; color: var(--ink); }
 .case-panel .case-delay { display: block; margin: 20px 0 16px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
 .case-panel .case-list { margin: 0; padding: 0; list-style: none; }
 .case-panel .case-list li { position: relative; margin-bottom: 12px; padding-left: 22px; font-size: 15px; line-height: 1.65; color: var(--text); }
@@ -448,10 +526,10 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   font-size: 13px; color: var(--text);
 }
 .q-case-note[hidden] { display: none; }
-.q-case-note span { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
-.q-case-note strong { font-weight: 500; color: var(--white); }
+.q-case-note span { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); }
+.q-case-note strong { font-weight: 500; color: var(--ink); }
 .q-case-note button { margin-left: auto; border: 0; background: none; padding: 0; cursor: pointer; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); text-decoration: underline; }
-.q-case-note button:hover { color: var(--gold-warm); }
+@media (hover: hover) and (pointer: fine) { .q-case-note button:hover { color: var(--gold-ink); } }
 @media (max-width: 560px) {
   .case-panel .case-actions .btn-primary { width: 100%; justify-content: center; }
 }
@@ -461,7 +539,7 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
 .prob-grid.g4 { grid-template-columns: repeat(2, 1fr); }
 .prob-card {
   position: relative;
-  background: radial-gradient(400px 200px at 50% 0%, rgba(253,191,1,.08), transparent 70%), linear-gradient(180deg, rgba(255,255,255,.01) 0%, transparent 100%), var(--navy-card);
+  background: radial-gradient(400px 200px at 50% 0%, rgba(253,191,1,.10), transparent 70%), linear-gradient(180deg, rgba(11,34,57,.02) 0%, transparent 100%), var(--surface-card);
   border: 1px solid rgba(0,103,189,.32);
   padding: clamp(34px, 5vw, 46px) clamp(26px, 4vw, 38px);
   border-radius: 4px;
@@ -485,22 +563,24 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
     box-shadow: 0 80px 120px -80px rgba(0,103,189,.55);
   }
 }
-.prob-icon { font-size: 22px; color: var(--gold-warm); margin-bottom: 22px; }
-.prob-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 2.6vw, 26px); color: var(--white); margin-bottom: 14px; letter-spacing: -0.01em; }
-.prob-pain { font-size: 13px; color: rgba(255,255,255,.48); margin-bottom: 22px; font-style: italic; line-height: 1.8; }
+.prob-icon { font-size: 22px; color: var(--gold-ink); margin-bottom: 22px; }
+.prob-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 2.6vw, 26px); color: var(--ink); margin-bottom: 14px; letter-spacing: -0.01em; }
+.prob-pain { font-size: 13px; color: var(--text-dim); margin-bottom: 22px; font-style: italic; line-height: 1.8; }
 .prob-sol { font-size: 14px; color: var(--text); line-height: 1.9; }
+/* La perspective : ce que l'expérience ouvre, écrit après le fait, jamais avant. */
+.perspective { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.8; color: var(--gold-ink); letter-spacing: .01em; }
 
 /* ─── METHOD SECTION ─── */
 .method-container { 
-  background: var(--cream); 
+  background: var(--surface-2); 
   color: var(--navy); 
   padding: 80px var(--pad); 
   border-radius: 2px;
 }
 .method-header { text-align: center; margin-bottom: 64px; }
-.method-header .h2 { color: #FFFFFF; }
-.method-header .lead { color: rgba(255,255,255,.86); margin: 0 auto; }
-.method-header .eyebrow { color: var(--gold); }
+.method-header .h2 { color: var(--ink); }
+.method-header .lead { color: var(--text-dim); margin: 0 auto; }
+.method-header .eyebrow { color: var(--gold-ink); }
 
 .method-steps { 
   display: grid; 
@@ -515,13 +595,13 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
 }
 .step:last-child { border-right: none; }
 @media (hover: hover) and (pointer: fine) { .step:hover { background: rgba(253,191,1,.05); } }
-.step-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: #FDBF01; margin-bottom: 12px; display: block; }
-.step-title { font-size: 14px; font-weight: 600; color: #FFFFFF; margin-bottom: 8px; }
-.step-desc { font-size: 12px; color: rgba(255,255,255,.72); line-height: 1.6; }
+.step-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--gold-ink); margin-bottom: 12px; display: block; }
+.step-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.step-desc { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
 
 /* ─── PROOF BAND ─── */
 .proof-band { 
-  background: var(--navy-mid); 
+  background: var(--surface-card); 
   border-left: 4px solid var(--gold); 
   padding: 40px; 
   margin: 48px 0; 
@@ -529,25 +609,25 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   gap: 32px; 
   align-items: center;
 }
-.proof-text h4 { color: var(--gold); text-transform: uppercase; font-size: 11px; letter-spacing: .1em; margin-bottom: 8px; }
-.proof-text p { font-size: 15px; line-height: 1.6; color: var(--white); }
-.proof-stat { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 700; color: var(--gold); line-height: 1; }
+.proof-text h4 { color: var(--gold-ink); text-transform: uppercase; font-size: 11px; letter-spacing: .1em; margin-bottom: 8px; }
+.proof-text p { font-size: 15px; line-height: 1.6; color: var(--ink); }
+.proof-stat { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 700; color: var(--gold-ink); line-height: 1; }
 .proof-stat span { display: block; font-size: 12px; color: var(--text-dim); font-family: 'DM Sans'; text-transform: uppercase; letter-spacing: .1em; margin-top: 4px; }
 
 /* ─── VISUEL TERRAIN ─── */
 .terrain-visual {
   position: relative; margin: 0 0 52px; border-radius: 8px; overflow: hidden;
-  border: 1px solid var(--line); background: var(--navy-card);
+  border: 1px solid var(--line); background: var(--surface-card);
 }
 .terrain-visual img { display: block; width: 100%; height: clamp(200px, 30vw, 340px); object-fit: cover; filter: brightness(1.08) saturate(1.05); opacity: .95; transition: transform .8s var(--ease-out); }
 .terrain-caption { position: absolute; left: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 4px; }
-.terrain-caption span { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
-.terrain-caption strong { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 3vw, 30px); color: var(--white); font-weight: 600; }
+.terrain-caption span { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-ink); }
+.terrain-caption strong { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 3vw, 30px); color: var(--ink); font-weight: 600; }
 @media (hover: hover) and (pointer: fine) { .terrain-visual:hover img { transform: scale(1.04); } }
 
 /* ─── FOOTER ─── */
 .foot {
-  background: var(--navy); border-top: 1px solid var(--line);
+  background: var(--surface); border-top: 1px solid var(--line);
   padding: 40px var(--pad);
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 24px;
@@ -557,66 +637,66 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   font-size: 12px; color: var(--text-dim);
   cursor: pointer; text-decoration: none; transition: color var(--dur-fast) ease;
 }
-@media (hover: hover) and (pointer: fine) { .foot-links span:hover, .foot-links a:hover { color: var(--gold-warm); } }
-.foot-links .on { color: var(--gold-warm); }
+@media (hover: hover) and (pointer: fine) { .foot-links span:hover, .foot-links a:hover { color: var(--gold-ink); } }
+.foot-links .on { color: var(--gold-ink); }
 .foot-logo { display: block; height: 40px; width: 100%; object-fit: contain; object-position: left center; margin-bottom: 6px; }
 .foot-legal { font-size: 11px; color: rgba(255,255,255,.28); }
 
 /* ─── PAGE SPEC ─── */
-.hero-spec { background: var(--navy); padding: 80px var(--pad); text-align: center; }
+.hero-spec { background: var(--surface); padding: 80px var(--pad); text-align: center; }
 .hero-spec-inner { max-width: var(--max); margin: 0 auto; }
 .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
 .spec-card { 
-  background: var(--navy-card); border: 1px solid var(--line); 
+  background: var(--surface-card); border: 1px solid var(--line); 
   padding: 32px; border-radius: 2px; 
 }
-.spec-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--white); margin-bottom: 16px; }
+.spec-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--ink); margin-bottom: 16px; }
 .spec-card ul { list-style: none; }
 .spec-card li { font-size: 14px; color: var(--text-dim); margin-bottom: 12px; display: flex; gap: 10px; }
-.spec-card li::before { content: "→"; color: var(--gold); }
+.spec-card li::before { content: "→"; color: var(--gold-ink); }
 
 /* ─── PAGE TRAINING ─── */
 .train-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
 .train-card { 
-  background: var(--navy-card); border: 1px solid var(--line); 
+  background: var(--surface-card); border: 1px solid var(--line); 
   padding: 32px; border-radius: 2px; transition: transform var(--dur-base) var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) { .train-card:hover { transform: translateY(-5px); border-color: var(--gold); } }
-.train-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold); margin-bottom: 12px; }
+@media (hover: hover) and (pointer: fine) { .train-card:hover { transform: translateY(-5px); border-color: var(--gold-ink); } }
+.train-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold-ink); margin-bottom: 12px; }
 .train-card p { font-size: 14px; color: var(--text); line-height: 1.6; margin-bottom: 20px; }
-.train-meta { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.train-card .livrable { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; color: var(--gold-warm); font-size: 12.5px; }
-.train-card .livrable::before { content: "◆"; color: var(--gold); margin-right: 8px; }
+.train-meta { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 16px; }
+.train-card .livrable { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; color: var(--gold-ink); font-size: 12.5px; }
+.train-card .livrable::before { content: "◆"; color: var(--gold-ink); margin-right: 8px; }
 .train-list { list-style: none; }
 .train-list li { font-size: 12px; color: var(--text-dim); margin-bottom: 8px; display: flex; gap: 8px; }
-.train-list li::before { content: "•"; color: var(--gold); }
+.train-list li::before { content: "•"; color: var(--gold-ink); }
 
 /* ─── RESSOURCES RÉGLEMENTAIRES ─── */
 .res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
 .res-card {
-  background: var(--navy-card); border: 1px solid var(--line);
+  background: var(--surface-card); border: 1px solid var(--line);
   padding: 28px; border-radius: 2px; display: flex; flex-direction: column;
 }
-.res-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--white); margin-bottom: 14px; }
+.res-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--ink); margin-bottom: 14px; }
 .res-card ul { list-style: none; }
 .res-card li { font-size: 13px; color: var(--text-dim); margin-bottom: 11px; display: flex; gap: 9px; }
-.res-card li::before { content: "→"; color: var(--gold); }
-.res-card a { color: var(--gold-warm); text-decoration: none; }
+.res-card li::before { content: "→"; color: var(--gold-ink); }
+.res-card a { color: var(--gold-ink); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .res-card a:hover { text-decoration: underline; } }
-.res-src { font-size: 11px; color: rgba(255,255,255,.38); display: block; margin-top: 2px; }
+.res-src { font-size: 11px; color: var(--text-dim); display: block; margin-top: 2px; }
 .know-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 32px; margin-top: 12px; }
 .know-grid div { font-size: 13.5px; color: var(--text); line-height: 1.55; padding-left: 16px; position: relative; }
 .know-grid div::before { content: ''; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
-.know-grid b { color: var(--white); }
+.know-grid b { color: var(--ink); }
 @media (max-width: 900px) { .res-grid, .know-grid { grid-template-columns: 1fr; } }
 
 /* ─── CONTACT PAGE ─── */
 .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .field { margin-bottom: 20px; }
-.field label { display: block; font-size: 12px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; letter-spacing: .1em; }
+.field label { display: block; font-size: 12px; color: var(--gold-ink); text-transform: uppercase; margin-bottom: 8px; letter-spacing: .1em; }
 .field input, .field select, .field textarea {
-  width: 100%; padding: 12px; background: var(--navy-mid); border: 1px solid var(--line);
-  color: var(--white); font-family: inherit; border-radius: 2px;
+  width: 100%; padding: 12px; background: var(--surface-card); border: 1px solid var(--line);
+  color: var(--ink); font-family: inherit; border-radius: 2px;
 }
 .btn-submit {
   background: var(--gold); color: var(--navy); width: 100%; padding: 16px;
@@ -626,7 +706,7 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
 /* ─── QUESTIONNAIRE ─── */
 .q-container {
   max-width: 700px; margin: 0 auto;
-  background: var(--navy-card); border: 1px solid var(--line);
+  background: var(--surface-card); border: 1px solid var(--line);
   padding: 40px; border-radius: 2px;
 }
 .q-step { display: none; }
@@ -642,17 +722,17 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
 .q-dot.on { background: var(--gold); }
 .q-title { 
   font-family: 'Cormorant Garamond', serif; 
-  font-size: 24px; color: var(--white); 
+  font-size: 24px; color: var(--ink); 
   margin-bottom: 24px; text-align: center; 
 }
 
 .h3 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 20px; color: var(--white);
+  font-size: 20px; color: var(--ink);
 }
 .nav-burger {
   display: none; background: none; border: none;
-  color: var(--white); font-size: 22px; line-height: 1;
+  color: var(--ink); font-size: 22px; line-height: 1;
   cursor: pointer; padding: 8px 4px;
 }
 @media (max-width: 900px) {
@@ -660,7 +740,7 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   .nav-links {
     display: none; position: absolute; top: 60px; left: 0; right: 0;
     flex-direction: column; padding: 8px 0 16px;
-    background: var(--navy);
+    background: var(--surface);
     border-bottom: 1px solid var(--line);
   }
   .nav-links.open { display: flex; }
@@ -672,6 +752,60 @@ h2.h1 { margin: .67em 0; } /* un h2 qui garde la tenue d'un h1 */
   .prob-grid.g4 { grid-template-columns: 1fr; }
   .step { border-right: none; border-bottom: 1px solid rgba(253,191,1,.2); }
 }
+
+/* ── ÉCRAN D'ENTRÉE (racine) ─────────────────────────────── */
+html.entree-on,body.entree-on{overflow:hidden;height:100%}
+.entree{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 0%,#062B4E 0%,#01182F 55%,#010F1E 100%);
+  color:#fff;padding:28px;text-align:center;opacity:1;transition:opacity .4s ease,transform .4s ease}
+.entree.sortie{opacity:0;transform:scale(1.02);pointer-events:none}
+.entree-in{max-width:760px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.entree-marque{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#fff}
+.entree-marque em{font-style:normal;color:#FDBF01}
+.dia-entree{width:10px;height:10px;background:#FDBF01;transform:rotate(45deg);display:inline-block}
+.entree-phrase{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;
+  font-size:clamp(30px,5.2vw,56px);line-height:1.08;letter-spacing:-.01em;margin:26px 0 8px;color:#fff}
+.entree-phrase em{font-style:italic;color:#FFD24A}
+.entree-sous{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:34px}
+.entree-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.entree-cta{background:linear-gradient(90deg,#FDBF01,#FFD24A);color:#01182F;border:0;border-radius:2px;
+  padding:16px 30px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;
+  transition:transform .16s cubic-bezier(.23,1,.32,1),filter .16s}
+@media (hover: hover) and (pointer: fine) { .entree-cta:hover{filter:brightness(1.06);transform:translateY(-1px)} }
+.entree-lien{background:none;border:1px solid rgba(253,191,1,.32);color:#FFD24A;border-radius:2px;
+  padding:16px 24px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .16s,background .16s}
+@media (hover: hover) and (pointer: fine) { .entree-lien:hover{border-color:#FDBF01;background:rgba(253,191,1,.08)} }
+@media (max-width:620px){ .entree-actions{flex-direction:column;width:100%} .entree-cta,.entree-lien{width:100%} }
+
+/* ── PARCOURS FILTRÉ ─────────────────────────────────────── */
+.choix{max-width:1100px;margin:0 auto;padding:64px 20px 80px}
+.choix small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#FDBF01;margin-bottom:10px}
+.choix h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,4vw,44px);font-weight:600;color:#fff;line-height:1.1;margin-bottom:10px}
+.choix p.portee{font-size:15px;color:rgba(255,255,255,.55);max-width:62ch;margin-bottom:30px}
+.profils{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.profil{text-align:left;background:#01203E;border:1px solid rgba(253,191,1,.2);border-left:3px solid rgba(253,191,1,.25);
+  padding:16px 18px;border-radius:3px;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.profil b{display:block;font-size:14px;color:#fff;margin-bottom:5px;letter-spacing:.01em}
+.profil span{display:block;font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.5}
+@media (hover: hover) and (pointer: fine) { .profil:hover{border-color:#FDBF01;transform:translateY(-1px)} }
+.profil[aria-pressed="true"]{border-left-color:#FDBF01;background:#022B4E;border-color:rgba(253,191,1,.5)}
+.profil[aria-pressed="true"] b{color:#FFD24A}
+.offres{display:none;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:26px}
+.offres.on{display:grid}
+.offre{background:#01203E;border:1px solid rgba(253,191,1,.2);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.offre-tete{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.offre-prix{align-self:flex-start}
+.offre-tete h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;color:#fff;font-weight:600;line-height:1.15}
+.offre-prix{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#FFD24A;white-space:nowrap;border:1px solid rgba(253,191,1,.3);padding:5px 8px;border-radius:2px}
+.offre-promesse{font-size:13.5px;color:rgba(255,255,255,.8);line-height:1.5}
+.offre-detail{font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.55}
+.offre-detail b{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#FDBF01;font-weight:500;margin-bottom:2px}
+.offre-pied{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid rgba(253,191,1,.16)}
+.offre-statut{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.offre-cta{background:none;border:1px solid rgba(253,191,1,.35);color:#FFD24A;padding:8px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .16s,border-color .16s}
+@media (hover: hover) and (pointer: fine) { .offre-cta:hover{background:rgba(253,191,1,.12);border-color:#FDBF01} }
+.choix-retour{margin-top:28px;background:none;border:0;color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+@media (hover: hover) and (pointer: fine) { .choix-retour:hover{color:#FFD24A} }
 
 /* ─── PERF-LAYER v1 (emil-skills) ─── */
 :root{
@@ -748,10 +882,10 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
   "@id": "https://expertisefm.info/#organisation",
   "name": "ExpertiseFM",
   "url": "https://expertisefm.info/",
-  "description": "Laurent Moïse – Renfort à la demande, vue d'ensemble en retour. Consulting, Audit FM, Transmission de compétences et Formation technique. 25+ ans d'expérience terrain.",
+  "description": "ExpertiseFM – Renfort à la demande, vue d'ensemble en retour. Consulting, Audit FM, Transmission de compétences et Formation technique. 25+ ans d'expérience terrain.",
   "email": "contact@expertisefm.info",
   "founder": {
-    "@id": "https://expertisefm.info/#laurent-moise"
+    "@id": "https://expertisefm.info/#expertisefm"
   },
   "address": {
     "@type": "PostalAddress",
@@ -772,9 +906,6 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       "@type": "Country",
       "name": "Belgique"
     }
-  ],
-  "sameAs": [
-    "https://www.linkedin.com/in/laulogistic-laurent-moise-consultant-fm"
   ],
   "knowsAbout": [
     "Facility Management",
@@ -863,17 +994,14 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://expertisefm.info/#laurent-moise",
-  "name": "Laurent Moïse",
-  "jobTitle": "Consultant opérationnel indépendant — Facility & Property Management",
+  "@type": "Organization",
+  "@id": "https://expertisefm.info/#expertisefm",
+  "name": "ExpertiseFM",
+  "description": "Conseil opérationnel indépendant — Facility & Property Management.",
   "url": "https://expertisefm.info/",
   "worksFor": {
     "@id": "https://expertisefm.info/#organisation"
   },
-  "sameAs": [
-    "https://www.linkedin.com/in/laulogistic-laurent-moise-consultant-fm"
-  ],
   "knowsAbout": [
     "Facility Management",
     "Property Management",
@@ -909,7 +1037,21 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 }
 </script>
 </head>
-<body>
+<body class="entree-on">
+<div id="progres" aria-hidden="true"><span></span></div>
+<!-- Écran d'entrée : une marque, une phrase, deux actions -->
+<div class="entree" id="entree">
+  <div class="entree-in">
+    <span class="entree-marque"><span class="dia-entree"></span> Expertise<em>FM</em></span>
+    <h1 class="entree-phrase">Le facility management, <em>sans angle mort</em> : je rends visible ce que votre bâtiment ne dit pas.</h1>
+    <p class="entree-sous">Facility management · audit tertiaire · Île-de-France</p>
+    <div class="entree-actions">
+      <button type="button" class="entree-cta" id="entree-voir">Voir ce que je propose</button>
+      <button type="button" class="entree-lien" id="entree-acces">Accès client</button>
+    </div>
+  </div>
+</div>
+
 
 <nav class="nav">
   <a href="#" class="nav-logo" onclick="go('home');return false" aria-label="ExpertiseFM — accueil">
@@ -922,6 +1064,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
     <a class="nb" href="offre-expertisefm.html" style="text-decoration:none" onclick="closeNav()">L'offre</a>
     <a class="nb" href="audit-conformite-fm-hse.html" style="text-decoration:none" onclick="closeNav()">Audit FM/HSE</a>
     <a class="nb" href="lexique.html" style="text-decoration:none" onclick="closeNav()">Lexique</a>
+    <a class="nb" href="immeuble.html" style="text-decoration:none" onclick="closeNav()">L'immeuble</a>
     <button class="nb" id="nb-contact" onclick="go('contact')">Contact</button>
   </div>
   <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleNav()">☰</button>
@@ -930,6 +1073,18 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 <!-- ═══════════════════════════════════════════════
      PAGE ACCUEIL
 ═══════════════════════════════════════════════ -->
+<!-- PARCOURS FILTRÉ : un profil, trois offres -->
+<div id="pg-choix" class="pg" role="main">
+  <div class="choix">
+    <small>Ce que je propose</small>
+    <h2>Dites-moi qui vous êtes.</h2>
+    <p class="portee">Trois propositions par profil, avec le livrable, le délai et le prix. Pas de catalogue de quarante pages : ce qui correspond à votre situation, et rien d'autre.</p>
+    <div class="profils" id="profils"></div>
+    <div class="offres" id="offres"></div>
+    <button type="button" class="choix-retour" id="choix-retour">← Revenir à la présentation</button>
+  </div>
+</div>
+
 <div id="pg-home" class="pg on" role="main">
 
   <section class="hero-home" data-motion="hero">
@@ -942,8 +1097,8 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
           <span class="hero-brand-tag">Facility Management · Property Management · Audit tertiaire</span>
         </div>
       </div>
-      <h1 class="h1 hero-title">Quand les arbitrages s'empilent plus vite qu'ils ne se règlent.<br><em>Un renfort à la demande. Une vue d'ensemble en retour.</em><span class="hero-kicker">Audit FM · exploitation tertiaire · multi-immeubles</span></h1>
-      <p class="hero-sub">Vous n'avez pas à dire que vous êtes débordé. <strong style="color:var(--white);">ExpertiseFM</strong> reprend quelques arbitrages sur une exploitation tertiaire multi-immeubles — audit FM, contrats, terrain — le temps d'un périmètre&nbsp;: ce qui est vrai, ce qui coûte, ce qui peut attendre. Freelance, pas un poste. Constat sous 72 h dès 675 € HT.</p>
+      <h1 class="h1 hero-title">Un site tertiaire se juge sur ses preuves.<br><em>Elles sont rarement là où on les cherche.</em><span class="hero-kicker">Directions immobilières · exploitants FM · gestionnaires de patrimoine tertiaire</span></h1>
+      <p class="hero-sub">Des contrats payés sans trace d'exécution. Des réserves SSI ouvertes sans date de clôture. Un historique qui part avec la personne qui s'en va. Ce n'est pas un accident&nbsp;: c'est ce que produit une exploitation qui court. Je pars de ce constat, je le vérifie sur site, et j'écris ce qui manque. <strong style="color: var(--ink);">Constat écrit sous 72 h, dès 675 € HT.</strong></p>
       <form class="hero-form" onsubmit="return heroVersContact(this)">
         <label class="sr" for="h-site">Votre site ou organisation</label>
         <input id="h-site" name="site" type="text" placeholder="Votre site / organisation" autocomplete="organization">
@@ -951,9 +1106,119 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
         <textarea id="h-blocage" name="blocage" rows="2" placeholder="Ce qui vous bloque"></textarea>
         <label class="sr" for="h-email">Votre email</label>
         <input id="h-email" name="email" type="email" placeholder="Votre email" autocomplete="email">
-        <button class="btn-primary" type="submit">Envoyer</button>
+        <button class="btn-primary" type="submit" data-motion="magnet">Envoyer</button>
       </form>
     </div>
+  </section>
+
+  <!-- LE CONSTAT D'ABORD : ce que je retrouve sur presque tous les sites, avant de parler d'audit.
+       Chaque point dit sur quoi il est vérifié. Texte repris de la maquette marine. -->
+  <section class="sec" id="constat" data-motion="section">
+    <span class="eyebrow">Le constat</span>
+    <h2 class="h2">Quatre choses que je retrouve<br><em>sur presque tous les sites.</em></h2>
+    <p class="lead" style="margin-top: 18px">Ce ne sont pas des impressions. Ce sont des points que je vérifie à chaque passage, et qui ressortent dans le même ordre.</p>
+    <div class="constats">
+      <div class="constat-item">
+        <span class="num">01</span>
+        <div>
+          <h3>Le contrat est payé. L'exécution n'est pas prouvée.</h3>
+          <p>Les prestations sont facturées au forfait annuel. Le justificatif d'intervention existe rarement dans un dossier consultable au moment où on en a besoin.</p>
+          <span class="verif">Vérifié sur : les lignes du contrat, une par une, contre les bons d'intervention datés.</span>
+        </div>
+      </div>
+      <div class="constat-item">
+        <span class="num">02</span>
+        <div>
+          <h3>Les réserves restent ouvertes. Personne ne porte la date.</h3>
+          <p>Une réserve sans porteur ni échéance ne se ferme pas. Elle se transmet, et elle réapparaît à la visite suivante.</p>
+          <span class="verif">Vérifié sur : le registre de sécurité, les rapports de contrôle, les PV de levée.</span>
+        </div>
+      </div>
+      <div class="constat-item">
+        <span class="num">03</span>
+        <div>
+          <h3>L'historique part avec la personne qui part.</h3>
+          <p>Un départ emporte ce qui n'a jamais été écrit : pourquoi cet équipement a été changé, pourquoi ce devis a été refusé, qui a validé quoi.</p>
+          <span class="verif">Vérifié sur : ce qui reste dans le dossier du site après le départ.</span>
+        </div>
+      </div>
+      <div class="constat-item">
+        <span class="num">04</span>
+        <div>
+          <h3>La conformité vit dans trois endroits différents.</h3>
+          <p>Classeurs sur site, mails du prestataire, portail du bureau de contrôle. Aucun des trois ne donne la vue d'ensemble, et chacun croit que l'autre tient le registre.</p>
+          <span class="verif">Vérifié sur : les échéances de contrôle, leur date réelle et leur preuve.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA RÉPONSE : l'offre d'audit vient juste après le constat, avant la photo.
+       Prix et délai sont ceux déjà publiés sur la page offre : 1,5 jour, 675 € HT, constat sous 72 h. -->
+  <section class="sec-wide" id="reponse" style="background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);" data-motion="section">
+    <div style="max-width: var(--max); margin: 0 auto;">
+      <span class="eyebrow">La réponse · audit tertiaire</span>
+      <h2 class="h2">Un audit n'a de sens<br><em>que s'il répond à ce constat.</em></h2>
+      <p class="lead" style="margin-top: 18px">Je ne commence pas par vendre une mission. Je vérifie ces quatre points sur votre site, et je rends ce que j'ai trouvé : une décision écrite par sujet, cinq priorités classées, et la preuve attendue pour chaque point. Sous 72 h, à partir de 675 € HT.</p>
+      <div class="audit-band">
+        <div class="audit-item">
+          <b>675 € HT</b>
+          <span>Audit Flash · 1,5 jour sur site</span>
+          <p>Le prix de départ est affiché. Le devis est écrit avant le démarrage, avec le périmètre et les livrables.</p>
+        </div>
+        <div class="audit-item">
+          <b>72 h</b>
+          <span>Délai de remise du constat</span>
+          <p>Le constat écrit arrive 72 h après la visite. Ce n'est pas un rapport de quarante pages : c'est une décision par sujet.</p>
+        </div>
+        <div class="audit-item">
+          <b>5</b>
+          <span>Actions prioritaires classées</span>
+          <p>Chaque point porte la preuve attendue et la décision qui va avec : garder, renégocier, arrêter, attendre.</p>
+        </div>
+      </div>
+      <div style="margin-top: 34px;">
+        <a class="btn-primary" href="contact.html" data-motion="magnet">Demander le constat sous 72 h</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANDE PHOTO : sortir du texte, montrer le lieu où le travail se fait. -->
+  <section class="photo-band" aria-label="Sur site">
+    <figure>
+      <img src="assets/hero-atmosphere.jpg" alt="Local technique en début de matinée : tuyauteries, classeur de maintenance ouvert sur un support, clés étiquetées suspendues" width="1568" height="672" loading="eager" data-motion="parallax" data-motion-parallax="4">
+      <figcaption>Registres, contrats de maintenance, réserves&nbsp;: chaque point du constat est vu sur place, daté et chiffré. <em>Reprise de site · portefeuille multi-sites · passation.</em></figcaption>
+    </figure>
+  </section>
+
+  <!-- QUESTION PRÉCISE : celui qui arrive avec un point de métier, pas avec un projet.
+       La promesse est celle de la page contact : réponse écrite sous 24 h ouvrées. -->
+  <section class="sec" id="question" data-motion="section">
+    <span class="eyebrow">Une question précise</span>
+    <h2 class="h2">Une question sur votre site&nbsp;?<br><em>Écrivez-la. Réponse sous 24 h ouvrées.</em></h2>
+    <p class="lead" style="margin-top: 18px">Pas besoin d'un projet, ni d'un cahier des charges. Une situation, un document, un doute&nbsp;: c'est le point de départ. Vous écrivez ce que vous avez sous les yeux, même si le dossier est incomplet.</p>
+    <div class="question-grid">
+      <div class="question-item">
+        <h3>Un contrat</h3>
+        <p>Ce qu'il couvre, ce qu'il ne couvre pas, et la prestation facturée dont vous ne trouvez pas la trace.</p>
+      </div>
+      <div class="question-item">
+        <h3>Un équipement ou un contrôle</h3>
+        <p>Ce qui est à jour, ce qui manque, et la pièce que l'on vous demande sans que vous sachiez où elle est.</p>
+      </div>
+      <div class="question-item">
+        <h3>Une situation</h3>
+        <p>Une reprise de site, un départ, une réserve ouverte, une échéance qui approche et que personne ne porte.</p>
+      </div>
+    </div>
+    <p class="question-reponse"><b>Ce que vous recevez&nbsp;:</b> une réponse écrite sous 24 h ouvrées. Elle dit ce que je peux vérifier, ce qu'il faut produire pour aller plus loin, et si une intervention est nécessaire — ou non. Une question n'oblige à rien.</p>
+    <div style="margin-top: 32px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
+      <a class="btn-primary" href="contact.html" data-motion="magnet">Écrire ma question</a>
+      <span style="font-size: 14px; color: var(--text-dim);">ou directement&nbsp;:
+        <a href="mailto:contact@expertisefm.info?subject=Question%20FM" style="color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px;">contact@expertisefm.info</a>
+      </span>
+    </div>
+    <p style="margin-top: 18px; font-size: 14px; color: var(--text-dim);">Deux questions reviennent souvent, et deux pages y répondent&nbsp;: <a href="erp-igh-visite-commission.html" style="color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px;">ERP et IGH — la visite de la commission</a>, et la <a href="checklist-visite-commission.html" style="color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px;">checklist en quatre moments</a>.</p>
   </section>
 
   <!-- CAS DE FIGURE : quatre situations vécues, pas quatre types de bâtiment.
@@ -965,28 +1230,28 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
         <img src="assets/cas-heritage.jpg" alt="Local technique à la reprise d'un site : cartons, clés étiquetées, classeurs de maintenance" loading="lazy" width="600" height="400">
         <figcaption><span>01</span> Je reprends un site que je n'ai pas monté</figcaption>
         <p class="case-desc">Reprise, héritage, départ d'un prestataire : relever ce qui existe vraiment avant que quelqu'un tranche.</p>
-        <span class="case-more">Reçu sous 72 h <i aria-hidden="true">→</i></span>
+        <span class="case-more">Premier constat sous 72 h <i aria-hidden="true">→</i></span>
         <a class="case-cover" href="#cas-panel" onclick="return openCase('heritage')"><span class="sr">Voir le détail du cas 01</span></a>
       </figure>
       <figure class="site-visual">
         <img src="assets/cas-surcharge.jpg" alt="Bureau le soir sous des piles d'arbitrages, de contrats et de plans" loading="lazy" width="600" height="400">
         <figcaption><span>02</span> Les arbitrages s'empilent, personne ne tranche</figcaption>
         <p class="case-desc">Je prends les sujets en attente un par un et je rends des décisions écrites — pas une liste de plus.</p>
-        <span class="case-more">Reçu sous 72 h <i aria-hidden="true">→</i></span>
+        <span class="case-more">Premier constat sous 72 h <i aria-hidden="true">→</i></span>
         <a class="case-cover" href="#cas-panel" onclick="return openCase('surcharge')"><span class="sr">Voir le détail du cas 02</span></a>
       </figure>
       <figure class="site-visual">
         <img src="assets/cas-transition.jpg" alt="Une personne traverse une allée entre deux immeubles de bureaux au petit matin" loading="lazy" width="600" height="400">
         <figcaption><span>03</span> Je suis entre deux périodes</figcaption>
         <p class="case-desc">Un départ, une mutation, un creux d'activité : un renfort sur un périmètre défini, le temps que ça tienne.</p>
-        <span class="case-more">Reçu sous 72 h <i aria-hidden="true">→</i></span>
+        <span class="case-more">Premier constat sous 72 h <i aria-hidden="true">→</i></span>
         <a class="case-cover" href="#cas-panel" onclick="return openCase('transition')"><span class="sr">Voir le détail du cas 03</span></a>
       </figure>
       <figure class="site-visual">
         <img src="assets/cas-vue-ensemble.jpg" alt="Vue aérienne au crépuscule d'un parc tertiaire de plusieurs immeubles" loading="lazy" width="600" height="400">
         <figcaption><span>04</span> Il me faut une vue d'ensemble, vite</figcaption>
         <p class="case-desc">Portefeuille multi-sites : ce qui coûte, ce qui bloque, ce qui peut attendre — en une page.</p>
-        <span class="case-more">Reçu sous 72 h <i aria-hidden="true">→</i></span>
+        <span class="case-more">Premier constat sous 72 h <i aria-hidden="true">→</i></span>
         <a class="case-cover" href="#cas-panel" onclick="return openCase('vue')"><span class="sr">Voir le détail du cas 04</span></a>
       </figure>
     </div>
@@ -1034,10 +1299,10 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
         <span class="case-delay">Sous 72 h — le premier constat</span>
         <ul class="case-list">
           <li>Le périmètre repris, écrit : qui ouvre, qui décide, quoi transmettre.</li>
-          <li>Ce qui doit tenir pendant le creux, et ce que ça coûte — la journée de continuité est à 500 € HT.</li>
+          <li>Ce qui doit tenir pendant le creux, et ce que ça coûte — la journée de continuité est à partir de 500 € HT.</li>
           <li>Les points de rupture à traiter avant la reprise, classés par date.</li>
         </ul>
-        <p class="case-after">Puis la passation complète, 5 à 10 jours sur devis, avec la checklist de reprise comme fil conducteur.</p>
+        <p class="case-after">Puis la passation complète, 5 à 10 jours, devis écrit sous 24 h, avec la checklist de reprise comme fil conducteur.</p>
         <div class="case-actions">
           <button class="btn-primary" type="button" onclick="demanderCas('transition')">Décrire ma situation</button>
         </div>
@@ -1052,7 +1317,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
           <li>Les contrats à arbitrer en premier, et ceux qu'on peut laisser courir.</li>
           <li>L'ordre dans lequel traiter, pour ne pas tout ouvrir en même temps.</li>
         </ul>
-        <p class="case-after">Puis le pilotage multisite, 7 à 15 jours sur devis : contrat par contrat, ce qui est payé comparé à ce qui est exécuté, sans maquiller le reporting.</p>
+        <p class="case-after">Puis le pilotage multisite, 7 à 15 jours, devis écrit sous 24 h : contrat par contrat, ce qui est payé comparé à ce qui est exécuté, sans maquiller le reporting.</p>
         <div class="case-actions">
           <button class="btn-primary" type="button" onclick="demanderCas('vue')">Décrire ma situation</button>
         </div>
@@ -1088,20 +1353,20 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
     </div>
     <div style="text-align: center; margin-top: 48px">
       <p class="lead" style="margin:0 auto 24px;">Travailler autrement ne veut pas dire dépenser plus. Cela veut dire engager la dépense sur des faits datés, avec quelqu'un qui en répond.</p>
-      <button class="btn-primary" onclick="go('contact')">Faire cadrer mon budget d'exploitation</button>
+      <button class="btn-primary" data-motion="magnet" onclick="go('contact')">Faire cadrer mon budget d'exploitation</button>
     </div>
   </section>
 
   <!-- TROIS NIVEAUX D'ACCOMPAGNEMENT (doctrine §1 BIS, révision du 20/10/2026).
        La signature commerciale se lit ici, avant les formats d'intervention. -->
-  <section class="sec-wide" style="background: var(--navy); padding: 60px var(--pad);" data-motion="section">
+  <section class="sec-wide" style="background: var(--surface); padding: 60px var(--pad);" data-motion="section">
     <div style="max-width: var(--max); margin: 0px auto">
       <span class="eyebrow">Trois niveaux d'accompagnement</span>
-      <h2 class="h2" style="margin-bottom: 0; color: var(--white);">Où en êtes-vous&nbsp;?</h2>
+      <h2 class="h2" style="margin-bottom: 0; color: var(--ink);">Où en êtes-vous&nbsp;?</h2>
 
       <div class="prob-grid">
         <div class="prob-card">
-          <span style="font-size: 18px; color: var(--gold-warm); margin-bottom: 16px; font-weight: 600;">01 · DIAGNOSTIQUER</span>
+          <span style="font-size: 18px; color: var(--gold-ink); margin-bottom: 16px; font-weight: 600;">01 · DIAGNOSTIQUER</span>
           <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6;">
             « Je ne sais plus où j'en suis. »
           </p>
@@ -1113,7 +1378,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
         </div>
 
         <div class="prob-card">
-          <span style="font-size: 18px; color: var(--gold-warm); margin-bottom: 16px; font-weight: 600;">02 · OPTIMISER</span>
+          <span style="font-size: 18px; color: var(--gold-ink); margin-bottom: 16px; font-weight: 600;">02 · OPTIMISER</span>
           <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6;">
             « Ça fonctionne, mais on peut mieux faire. »
           </p>
@@ -1125,7 +1390,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
         </div>
 
         <div class="prob-card">
-          <span style="font-size: 18px; color: var(--gold-warm); margin-bottom: 16px; font-weight: 600;">03 · PILOTER DURABLEMENT</span>
+          <span style="font-size: 18px; color: var(--gold-ink); margin-bottom: 16px; font-weight: 600;">03 · PILOTER DURABLEMENT</span>
           <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6;">
             « Ça tourne, mais personne ne suit dans la durée. »
           </p>
@@ -1147,7 +1412,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       <div class="prob-grid g4" style="margin-top: 0;">
         <!-- AUDIT FLASH -->
         <div class="prob-card">
-          <span style="font-size: 18px; color: var(--gold-warm); margin-bottom: 16px; font-weight: 600;">🔎 AUDIT FLASH</span>
+          <span style="font-size: 18px; color: var(--gold-ink); margin-bottom: 16px; font-weight: 600;">🔎 AUDIT FLASH</span>
           <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6;">
             Diagnostic d'urgence, constat écrit sous 72 h.
           </p>
@@ -1156,12 +1421,12 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
             <li>✓ Diagnostic HSE/SSI/maintenance</li>
             <li>✓ 5 actions prioritaires</li>
           </ul>
-          <p style="font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; margin-top: auto;">1,5 jour | à partir de 675 € HT</p>
+          <p style="font-size: 12px; color: var(--gold-ink); text-transform: uppercase; letter-spacing: .1em; margin-top: auto;">1,5 jour | à partir de 675 € HT</p>
         </div>
 
         <!-- PILOTAGE (remise en ordre) -->
         <div class="prob-card">
-          <span style="font-size: 18px; color: var(--gold-warm); margin-bottom: 16px; font-weight: 600;">⚙ PILOTAGE 7-15J</span>
+          <span style="font-size: 18px; color: var(--gold-ink); margin-bottom: 16px; font-weight: 600;">⚙ PILOTAGE 7-15J</span>
           <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6;">
             Optimiser et remettre en ordre.
           </p>
@@ -1170,12 +1435,12 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
             <li>✓ Reportings + KPIs</li>
             <li>✓ Coordination équipes</li>
           </ul>
-          <p style="font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; margin-top: auto;">7-15 jours | devis écrit sous 24 h</p>
+          <p style="font-size: 12px; color: var(--gold-ink); text-transform: uppercase; letter-spacing: .1em; margin-top: auto;">7-15 jours | devis écrit sous 24 h</p>
         </div>
 
         <!-- PASSATION/TRANSITION -->
         <div class="prob-card">
-          <span style="font-size: 18px; color: var(--gold-warm); margin-bottom: 16px; font-weight: 600;">🔄 PASSATION ÉQUIPE</span>
+          <span style="font-size: 18px; color: var(--gold-ink); margin-bottom: 16px; font-weight: 600;">🔄 PASSATION ÉQUIPE</span>
           <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6;">
             Transférer savoir-faire terrain.
           </p>
@@ -1184,12 +1449,12 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
             <li>✓ Documentation complète</li>
             <li>✓ Support transition</li>
           </ul>
-          <p style="font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; margin-top: auto;">5-10 jours | devis écrit sous 24 h</p>
+          <p style="font-size: 12px; color: var(--gold-ink); text-transform: uppercase; letter-spacing: .1em; margin-top: auto;">5-10 jours | devis écrit sous 24 h</p>
         </div>
 
         <!-- INTERVENTION DE CONTINUITÉ (ajoutée le 25/11/2026, tarif journalier 500 € HT) -->
         <div class="prob-card">
-          <span style="font-size: 18px; color: var(--gold-warm); margin-bottom: 16px; font-weight: 600;">🧰 INTERVENTION DE CONTINUITÉ</span>
+          <span style="font-size: 18px; color: var(--gold-ink); margin-bottom: 16px; font-weight: 600;">🧰 INTERVENTION DE CONTINUITÉ</span>
           <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6;">
             Débloquer un site et le remettre en état avant une échéance.
           </p>
@@ -1198,8 +1463,8 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
             <li>✓ Dépose, câblage, remise en service</li>
             <li>✓ Fiche d'intervention et photos datées</li>
           </ul>
-          <p style="font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; margin-top: auto;">1 journée | à partir de 500 € HT</p>
-          <p style="margin-top: 14px; font-size: 13px;"><a href="offre-expertisefm.html#intervention" style="color: var(--gold-warm);">Voir le détail</a></p>
+          <p style="font-size: 12px; color: var(--gold-ink); text-transform: uppercase; letter-spacing: .1em; margin-top: auto;">1 journée | à partir de 500 € HT</p>
+          <p style="margin-top: 14px; font-size: 13px;"><a href="offre-expertisefm.html#intervention" style="color: var(--gold-ink);">Voir le détail</a></p>
         </div>
       </div>
     </div>
@@ -1229,7 +1494,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
   <section class="sec-wide" data-motion="section">
     <div class="method-container">
       <div class="method-header">
-        <span class="eyebrow" style="color:#FDBF01;">Ma Méthode</span>
+        <span class="eyebrow" style="color:var(--gold-ink);">Ma Méthode</span>
         <h2 class="h2">Une boucle de valeur continue</h2>
         <p class="lead">Chaque mission suit la même boucle : observer, écrire, corriger, suivre.</p>
       </div>
@@ -1268,49 +1533,77 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       <div class="proof-stat">72 h<span>Constat écrit</span></div>
       <div class="proof-text">
         <h4>Ce que vous recevez</h4>
-        <p>Un constat écrit sous 72 h : réserves critiques listées avec leur preuve attendue, cinq actions prioritaires classées, et ce qui reste à vérifier clairement identifié. <strong style="color:var(--gold-warm);">Références détaillées sur demande, avec accord des clients.</strong></p>
+        <p>Un constat écrit sous 72 h : réserves critiques listées avec leur preuve attendue, cinq actions prioritaires classées, et ce qui reste à vérifier clairement identifié. <strong style="color: var(--gold-ink);">Références détaillées sur demande, avec accord des clients.</strong></p>
       </div>
     </div>
     
     <div class="terrain-visual">
-      <img src="assets/site-technique.jpg" alt="Salle technique : supervision, maintenance et conformité" loading="lazy" width="600" height="400">
+      <img src="assets/site-technique.jpg" alt="Salle technique : supervision, maintenance et conformité" loading="lazy" width="600" height="400" data-motion="parallax" data-motion-parallax="5">
       <div class="terrain-caption">
         <span>Sur site</span>
-        <strong>Ce qui se vérifie ne se déclare pas.</strong>
+        <strong>Contrats, registres, réserves&nbsp;: contrôlés sur site, écrits, datés.</strong>
       </div>
     </div>
     <div style="text-align: center; margin-top: 64px">
-      <h2 class="h2">Une expérience de terrain, pas une plaquette.</h2>
-      <p class="lead" style="margin: 24px auto;">Vingt-cinq ans sur des sites tertiaires exigeants : exploitation, conformité SSI/HSE, contrats de maintenance. Expérience auprès d'investisseurs institutionnels, d'ASL et de gestionnaires de patrimoines tertiaires.</p>
-      <button class="btn-primary" onclick="go('contact')">Sécuriser mon exploitation</button>
+      <h2 class="h2">Vingt-cinq ans de sites tenus.<br><em>Ce que cela ouvre pour vous.</em></h2>
+      <p class="lead" style="margin: 24px auto;">Exploitation, conformité SSI/HSE, contrats de maintenance, auprès d'investisseurs institutionnels, d'ASL et de gestionnaires de patrimoines tertiaires. Chaque mission a laissé la même trace : un site lisible par celui qui arrive après.</p>
+    </div>
+
+    <div class="prob-grid" style="margin-top: 28px;">
+      <div class="prob-card">
+        <div class="prob-title">Reprises de sites dégradés</div>
+        <div class="prob-sol">Réserves SSI/HSE, registres incomplets, contrats payés sans trace d'exécution.</div>
+        <p class="perspective">Ce que cela ouvre — un inventaire daté et chiffré, utilisable en comité dès le lendemain.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-title">Contrôles et levées de réserves</div>
+        <div class="prob-sol">Ce qui est vrai, ce qui reste ouvert, ce que cela coûte si personne ne tranche.</div>
+        <p class="perspective">Ce que cela ouvre — chaque réserve a son porteur, sa date et sa preuve attendue.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-title">Passations documentées</div>
+        <div class="prob-sol">Historique reconstruit, frise réglementaire, dossier remis à celui qui prend la suite.</div>
+        <p class="perspective">Ce que cela ouvre — un dossier que votre successeur utilise sans vous appeler.</p>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 44px">
+      <button class="btn-primary" data-motion="magnet" onclick="go('contact')">Sécuriser mon exploitation</button>
     </div>
   </section>
 
   <section class="sec" data-motion="section">
     <span class="eyebrow">Résultats</span>
-    <h2 class="h2">Ce que la méthode produit, chiffré.</h2>
-    <p class="lead" style="margin-top: 18px">Trois missions, trois écarts traités. Chiffres arrondis, périmètres anonymisés : les références détaillées sont présentées en premier échange, dans le respect des confidentialités.</p>
+    <h2 class="h2">Trois missions finies.<br><em>Trois situations débloquées.</em></h2>
+    <p class="lead" style="margin-top: 18px">Chiffres arrondis, périmètres anonymisés, aucune donnée client publiée. Sous chaque chiffre : ce qui est compté, ce qui ne l'est pas, et la pièce qui le prouve.</p>
     <div class="prob-grid">
       <div class="prob-card">
-        <div class="proof-stat" style="font-size:38px;">38 k€<span>par an récupérés</span></div>
+        <div class="proof-stat" style="font-size:38px;" data-compte="38" data-suffixe=" k€">38 k€<span>par an récupérés</span></div>
         <div class="prob-title" style="margin-top:18px;">Prestations facturées, non exécutées</div>
         <div class="prob-sol">Confrontation contrat / terrain sur un ensemble tertiaire : 11 prestations fantômes identifiées, clause de revue annuelle instaurée, écart résorbé en 6 mois.</div>
+        <p class="perspective">Ce que cela ouvre — une revue annuelle contractualisée&nbsp;: 38 k€ par an, reconduits.</p>
+        <p class="constat"><b>Ce qui est compté :</b> les lignes du contrat de maintenance, une par une, confrontées à un justificatif daté d'exécution. <b>Ce qui n'est pas compté :</b> la qualité de réalisation, les travaux hors contrat. <b>Pièce :</b> relevé contractuel daté, transmis avec l'accord du client.</p>
       </div>
       <div class="prob-card">
-        <div class="proof-stat" style="font-size:38px;">17<span>sites en 6 semaines</span></div>
+        <div class="proof-stat" style="font-size:38px;" data-compte="17" data-suffixe="">17<span>sites en 6 semaines</span></div>
         <div class="prob-title" style="margin-top:18px;">Revue patrimoniale multi-sites</div>
         <div class="prob-sol">État daté par équipement avec source, plan quinquennal chiffré voté par le comité : la dépense alignée sur la durée réelle du bail.</div>
+        <p class="perspective">Ce que cela ouvre — le budget de travaux se discute sur des dates réelles, pas sur des promesses.</p>
+        <p class="constat"><b>Ce qui est compté :</b> les équipements visités, avec leur état, leur échéance de contrôle et leur source. <b>Ce qui n'est pas compté :</b> les sites non visités, les équipements non accessibles. <b>Pièce :</b> état daté par équipement, remis au comité.</p>
       </div>
       <div class="prob-card">
-        <div class="proof-stat" style="font-size:38px;">2 mois<span>de passation documentée</span></div>
+        <div class="proof-stat" style="font-size:38px;" data-compte="2" data-suffixe=" mois">2 mois<span>de passation documentée</span></div>
         <div class="prob-title" style="margin-top:18px;">Passation après départ du gestionnaire</div>
         <div class="prob-sol">Historique reconstruit, frise réglementaire et PV de passation signés en 2 mois : le successeur reprend un site lisible, pas une boîte noire.</div>
+        <p class="perspective">Ce que cela ouvre — la passation se transmet sans qu'une seule réunion ne soit refaite.</p>
+        <p class="constat"><b>Ce qui est compté :</b> les documents remis au successeur, chacun avec sa date. <b>Ce qui n'est pas compté :</b> les accords oraux, les documents restés chez le prédécesseur. <b>Pièce :</b> bordereau de remise et PV de passation signés.</p>
       </div>
     </div>
+    <p style="margin: 26px auto 0; max-width: 720px; text-align: center; font-size: 13px; line-height: 1.8; color: var(--text-dim);">Aucun chiffre sans document : demandez la pièce, elle est transmise avec l'accord du client. Date, montant du contrat et nom du site restent hors du site.</p>
   </section>
 
   <!-- TARIFICATION TRANSPARENTE (ajout 2026-09-25 : transparence totale, pas de surprise client) -->
-  <section class="sec-wide" style="background: var(--navy-card); padding: 60px var(--pad); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);" data-motion="section">
+  <section class="sec-wide" style="background: var(--surface-card); padding: 60px var(--pad); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);" data-motion="section">
     <div style="max-width: var(--max); margin: 0px auto">
       <span class="eyebrow">Modalités &amp; conditions</span>
       <h2 class="h2" style="margin-bottom: 32px;">Chaque mission commence par un cadrage écrit</h2>
@@ -1318,7 +1611,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
         <div>
-          <h3 style="color: var(--gold-warm); font-size: 16px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .1em;">Modalités</h3>
+          <h3 style="color: var(--gold-ink); font-size: 16px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .1em;">Modalités</h3>
           <ul style="font-size: 14px; color: var(--text); line-height: 2; list-style: none; padding: 0;">
             <li>✓ Honoraires au forfait ou à la journée selon le périmètre</li>
             <li>✓ Chaque mission fait l'objet d'un devis préalable</li>
@@ -1327,7 +1620,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
           </ul>
         </div>
         <div>
-          <h3 style="color: var(--gold-warm); font-size: 16px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .1em;">Conditions</h3>
+          <h3 style="color: var(--gold-ink); font-size: 16px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .1em;">Conditions</h3>
           <ul style="font-size: 14px; color: var(--text); line-height: 2; list-style: none; padding: 0;">
             <li>✓ Réponse écrite sous 24 h ouvrées</li>
             <li>✓ Expertise hybride : FM, technique et conformité</li>
@@ -1347,11 +1640,11 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       <a href="offre-expertisefm.html">L'offre</a>
       <a href="contact.html">Contact</a>
       <a href="lexique.html">Lexique</a>
-      <a href="fiches-outils.html">Fiches outils (11)</a>
+      <a href="fiches-outils.html">Fiches outils (<span data-fiches-outils>11</span>)</a>
       <a href="dashboard-3d.html">Tableau de bord 3D</a>
       <a href="gouvernance-ia.html">Gouvernance IA</a>
     </div>
-    <div class="foot-legal">© 2026 ExpertiseFM · Laurent Moïse · <a href="mentions-legales.html" style="color:inherit;text-decoration:none">Mentions légales</a> · <a href="confidentialite.html" style="color:inherit;text-decoration:none">Confidentialité</a></div>
+    <div class="foot-legal">© 2026 ExpertiseFM · <a href="mentions-legales.html" style="color:inherit;text-decoration:none">Mentions légales</a> · <a href="confidentialite.html" style="color:inherit;text-decoration:none">Confidentialité</a><span class="foot-maj" data-maj-site hidden></span></div>
   </footer>
 </div>
 
@@ -1369,8 +1662,8 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 
   <section class="sec" data-motion="section">
     
-    <div style="background: var(--navy-card); border-left: 4px solid var(--gold); padding: 32px; margin-bottom: 48px; border-radius: 2px">
-      <h3 style="color: var(--gold-warm); font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-bottom: 12px;">
+    <div style="background: var(--surface-card); border-left: 4px solid var(--gold); padding: 32px; margin-bottom: 48px; border-radius: 2px">
+      <h3 style="color: var(--gold-ink); font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-bottom: 12px;">
         ⚠️ Situation critique en FM ?
       </h3>
       <p style="color: var(--text); font-size: 14px; line-height: 1.6;">
@@ -1383,18 +1676,18 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
     </div>
     <div class="spec-grid">
       <div class="spec-card">
-        <h3 style="color:var(--gold);">Audit &amp; Diagnostic</h3>
+        <h3 style="color: var(--gold-ink);">Audit &amp; Diagnostic</h3>
         <ul style="margin-top:16px;">
-          <li style="color:var(--white); font-weight:500;">Audit technique TCE et conformité réglementaire.</li>
+          <li style="color: var(--ink); font-weight:500;">Audit technique TCE et conformité réglementaire.</li>
           <li>Confrontation contrats vs exécution réelle.</li>
           <li>Analyse des coûts d'exploitation (OPEX).</li>
           <li>Plan d'action priorisé par niveau de risque.</li>
         </ul>
       </div>
       <div class="spec-card">
-        <h3 style="color:var(--gold);">Pilotage &amp; Performance</h3>
+        <h3 style="color: var(--gold-ink);">Pilotage &amp; Performance</h3>
         <ul style="margin-top:16px;">
-          <li style="color:var(--white); font-weight:500;">Coordination des prestataires multiservices.</li>
+          <li style="color: var(--ink); font-weight:500;">Coordination des prestataires multiservices.</li>
           <li>Mise en place de SLA et KPI de performance.</li>
           <li>Optimisation des processus d'intervention.</li>
           <li>Suivi budgétaire et réduction des coûts.</li>
@@ -1414,7 +1707,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       <a href="offre-expertisefm.html">L'offre</a>
       <a href="contact.html">Contact</a>
       <a href="lexique.html">Lexique</a>
-      <a href="fiches-outils.html">Fiches outils (11)</a>
+      <a href="fiches-outils.html">Fiches outils (<span data-fiches-outils>11</span>)</a>
       <a href="dashboard-3d.html">Tableau de bord 3D</a>
     </div>
     <div class="foot-legal">© 2026 ExpertiseFM · <a href="mentions-legales.html" style="color:inherit;text-decoration:none">Mentions légales</a> · <a href="confidentialite.html" style="color:inherit;text-decoration:none">Confidentialité</a></div>
@@ -1435,8 +1728,8 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
 
   <section class="sec" data-motion="section">
     
-    <div style="background: var(--navy-card); border-left: 4px solid var(--gold); padding: 32px; margin-bottom: 48px; border-radius: 2px">
-      <h3 style="color: var(--gold-warm); font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-bottom: 12px;">
+    <div style="background: var(--surface-card); border-left: 4px solid var(--gold); padding: 32px; margin-bottom: 48px; border-radius: 2px">
+      <h3 style="color: var(--gold-ink); font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-bottom: 12px;">
         ⚠️ Reprendre contrôle multisite ?
       </h3>
       <p style="color: var(--text); font-size: 14px; line-height: 1.6;">
@@ -1449,18 +1742,18 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
     </div>
     <div class="spec-grid">
       <div class="spec-card">
-        <h3 style="color:var(--gold);">Gestion d'Actifs Tertiaires</h3>
+        <h3 style="color: var(--gold-ink);">Gestion d'Actifs Tertiaires</h3>
         <ul style="margin-top:16px;">
-          <li style="color:var(--white); font-weight:500;">Reprise de gestion d'ASL et d'ensembles complexes.</li>
+          <li style="color: var(--ink); font-weight:500;">Reprise de gestion d'ASL et d'ensembles complexes.</li>
           <li>Coordination AMO COSSI et arbitrage technique.</li>
           <li>Mise en conformité SSI / HSE / Sécurité Incendie.</li>
           <li>Reporting technique détaillé pour investisseurs.</li>
         </ul>
       </div>
       <div class="spec-card">
-        <h3 style="color:var(--gold);">Valorisation du Patrimoine</h3>
+        <h3 style="color: var(--gold-ink);">Valorisation du Patrimoine</h3>
         <ul style="margin-top:16px;">
-          <li style="color:var(--white); font-weight:500;">Pilotage de travaux de maintenance lourde.</li>
+          <li style="color: var(--ink); font-weight:500;">Pilotage de travaux de maintenance lourde.</li>
           <li>Optimisation du cycle de vie des équipements.</li>
           <li>Coordination des interventions multi-sites.</li>
           <li>Sécurisation des passations de portefeuille.</li>
@@ -1480,7 +1773,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       <a href="offre-expertisefm.html">L'offre</a>
       <a href="contact.html">Contact</a>
       <a href="lexique.html">Lexique</a>
-      <a href="fiches-outils.html">Fiches outils (11)</a>
+      <a href="fiches-outils.html">Fiches outils (<span data-fiches-outils>11</span>)</a>
       <a href="dashboard-3d.html">Tableau de bord 3D</a>
     </div>
     <div class="foot-legal">© 2026 ExpertiseFM · <a href="mentions-legales.html" style="color:inherit;text-decoration:none">Mentions légales</a> · <a href="confidentialite.html" style="color:inherit;text-decoration:none">Confidentialité</a></div>
@@ -1595,8 +1888,8 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
         </ul>
       </div>
       <div class="res-card" style="grid-column: 1 / -1;">
-        <h3>Les 11 fiches outils — où l'argent fuit, et quelle preuve exiger</h3>
-        <p style="font-size:13.5px; color:var(--text-dim); margin-bottom:16px;">Chaque fiche traite un problème réel d'exploitation : ce qu'on regarde, ce qu'on exige comme preuve, et ce que l'écart coûte tant qu'il reste ouvert. Elles sont publiques : lisez-les comme une liste de questions à poser à vos prestataires et à votre gestionnaire, pas comme un mode d'emploi. <a href="fiches-outils.html">Voir la bibliothèque complète</a>, ou demandez le <b style="color:var(--gold-warm);">PDF</b> des 11 fiches.</p>
+        <h3>Les 13 fiches outils — où l'argent fuit, et quelle preuve exiger</h3>
+        <p style="font-size:13.5px; color:var(--text-dim); margin-bottom:16px;">Chaque fiche traite un problème réel d'exploitation : ce qu'on regarde, ce qu'on exige comme preuve, et ce que l'écart coûte tant qu'il reste ouvert. Elles sont publiques : lisez-les comme une liste de questions à poser à vos prestataires et à votre gestionnaire, pas comme un mode d'emploi. <a href="fiches-outils.html">Voir la bibliothèque complète</a>, ou demandez le <b style="color: var(--gold-ink);">PDF</b> des 13 fiches.</p>
         <ul>
           <li><span><a href="grille-preventif-curatif.html">Préventif ou curatif : la grille qui tranche</a><span class="res-src">Savoir, ligne par ligne, ce qui est planifié et ce qui n'est que réparé après la panne</span></span></li>
           <li><span><a href="grille-audit-consultation.html">Préparer un audit : la consultation des pièces</a><span class="res-src">Arriver à l'audit avec les documents déjà listés, pour que la journée serve au terrain</span></span></li>
@@ -1609,6 +1902,8 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
           <li><span><a href="liste-controle-gtb.html">GTB / GTC : la liste de contrôle avant de croire à l'économie</a><span class="res-src">Vérifier que le pilotage automatique fait bien ce qu'on lui a demandé</span></span></li>
           <li><span><a href="frise-reglementaire-fm.html">Frise réglementaire : la méthode, pas des dates inventées</a><span class="res-src">Construire votre échéancier réglementaire à partir des textes qui vous concernent</span></span></li>
           <li><span><a href="checklist-passation-site.html">Passation de site : ne rien perdre en partant</a><span class="res-src">Rendre le site reprenable par un successeur qui n'a pas connu l'historique</span></span></li>
+          <li><span><a href="erp-igh-visite-commission.html">ERP et IGH : la visite de la commission</a><span class="res-src">Savoir ce que la commission demande, dans quel ordre, et quelle pièce répond à chaque question</span></span></li>
+          <li><span><a href="checklist-visite-commission.html">Checklist de la visite de commission</a><span class="res-src">Préparer la visite en quatre moments : J-7, J-1, le jour, et les 48 heures après</span></span></li>
         </ul>
       </div>
     </div>
@@ -1634,22 +1929,22 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
         <div class="prob-card">
           <div class="prob-icon">🗓</div>
           <div class="prob-title">1. La frise du site</div>
-          <div class="prob-sol">Un échéancier par site, chaque ligne reliée à son texte et à sa preuve. C'est un livrable de diagnostic, construit sur vos documents : <a href="frise-reglementaire-fm.html" style="color:var(--gold-warm)">voir ce qu'il doit contenir</a>.</div>
+          <div class="prob-sol">Un échéancier par site, chaque ligne reliée à son texte et à sa preuve. C'est un livrable de diagnostic, construit sur vos documents : <a href="frise-reglementaire-fm.html" style="color: var(--gold-ink)">voir ce qu'il doit contenir</a>.</div>
         </div>
         <div class="prob-card">
           <div class="prob-icon">📎</div>
           <div class="prob-title">2. La preuve, ou rien</div>
-          <div class="prob-sol">Rapport, PV, facture : ce qui n'est pas prouvé est traité comme non fait — et entre dans le chiffrage. Voir <a href="grille-verification-contrat-terrain.html" style="color:var(--gold-warm)">la grille Contrat vs terrain</a>.</div>
+          <div class="prob-sol">Rapport, PV, facture : ce qui n'est pas prouvé est traité comme non fait — et entre dans le chiffrage. Voir <a href="grille-verification-contrat-terrain.html" style="color: var(--gold-ink)">la grille Contrat vs terrain</a>.</div>
         </div>
         <div class="prob-card">
           <div class="prob-icon">📊</div>
           <div class="prob-title">3. La GMAO contre le terrain</div>
-          <div class="prob-sol">Vingt minutes pour savoir si l'outil reflète le terrain : <a href="grille-lecture-gmao.html" style="color:var(--gold-warm)">Lire une GMAO en 20 minutes</a>.</div>
+          <div class="prob-sol">Vingt minutes pour savoir si l'outil reflète le terrain : <a href="grille-lecture-gmao.html" style="color: var(--gold-ink)">Lire une GMAO en 20 minutes</a>.</div>
         </div>
         <div class="prob-card">
           <div class="prob-icon">🤝</div>
           <div class="prob-title">4. La transmission</div>
-          <div class="prob-sol">L'échéancier doit survivre au départ de son auteur : sinon le successeur paie l'historique manquant. <a href="checklist-passation-site.html" style="color:var(--gold-warm)">La checklist de passation</a>.</div>
+          <div class="prob-sol">L'échéancier doit survivre au départ de son auteur : sinon le successeur paie l'historique manquant. <a href="checklist-passation-site.html" style="color: var(--gold-ink)">La checklist de passation</a>.</div>
         </div>
       </div>
     </div>
@@ -1668,7 +1963,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
       <a href="offre-expertisefm.html">L'offre</a>
       <a href="contact.html">Contact</a>
       <a href="lexique.html">Lexique</a>
-      <a href="fiches-outils.html">Fiches outils (11)</a>
+      <a href="fiches-outils.html">Fiches outils (<span data-fiches-outils>11</span>)</a>
       <a href="dashboard-3d.html">Tableau de bord 3D</a>
     </div>
     <div class="foot-legal">© 2026 ExpertiseFM · <a href="mentions-legales.html" style="color:inherit;text-decoration:none">Mentions légales</a> · <a href="confidentialite.html" style="color:inherit;text-decoration:none">Confidentialité</a></div>
@@ -1712,7 +2007,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
             <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px;">
               <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; background: rgba(253,191,1,0.1); padding: 10px; border-left: 2px solid var(--gold);">
                 <input type="radio" name="urgence" value="critique" style="width: 16px; height: 16px;">
-                <span style="color: var(--text);">🔴 CRITIQUE — Situation incontrôlée (SSI hors contrôle, commission de sécurité). <strong style="color:var(--gold-warm);"><strong style="color:var(--gold-warm);">Décrivez-la ci-dessous : elle est traitée en priorité.</strong></strong></span>
+                <span style="color: var(--text);">🔴 CRITIQUE — Situation incontrôlée (SSI hors contrôle, commission de sécurité). <strong style="color: var(--gold-ink);"><strong style="color: var(--gold-ink);">Décrivez-la ci-dessous : elle est traitée en priorité.</strong></strong></span>
               </label>
               <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
                 <input type="radio" name="urgence" value="haute" style="width: 16px; height: 16px;">
@@ -1731,7 +2026,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
             <h3 class="q-title">Qui êtes-vous ?</h3>
             <div class="field">
               <label for="q-nom">Prénom &amp; Nom</label>
-              <input type="text" id="q-nom" placeholder="Laurent Dupont">
+              <input type="text" id="q-nom" placeholder="Votre nom">
             </div>
             <div class="field">
               <label for="q-email">Email Professionnel</label>
@@ -1796,11 +2091,11 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
               Avant l'envoi, voici ce qui se passe ensuite :
             </p>
             <div style="font-size:13px; line-height:1.8; color:var(--text); background:var(--gold-pale); border:1px solid var(--line); padding:18px 20px; margin-bottom:20px; border-radius:2px;">
-              <strong style="color:var(--gold-warm);">Votre diagnostic préliminaire, étape par étape</strong><br>
+              <strong style="color: var(--gold-ink);">Votre diagnostic préliminaire, étape par étape</strong><br>
               <span style="color:var(--text-dim);">1.</span> J'analyse votre situation : périmètre, enjeu et degré d'urgence.<br>
               <span style="color:var(--text-dim);">2.</span> Je prépare une première lecture — risques dominants, points de contrôle, ordre d'action probable.<br>
-              <span style="color:var(--text-dim);">3.</span> Je vous rappelle <strong style="color:var(--white);">sous 24h ouvrées</strong> avec cette recommandation, sans engagement.<br>
-              <span style="color:var(--text-dim);">4.</span> Si un diagnostic sur site est pertinent : périmètre, durée et <strong style="color:var(--white);">devis détaillé</strong> — chaque mission est chiffrée sur devis préalable.
+              <span style="color:var(--text-dim);">3.</span> Je vous rappelle <strong style="color: var(--ink);">sous 24h ouvrées</strong> avec cette recommandation, sans engagement.<br>
+              <span style="color:var(--text-dim);">4.</span> Si un diagnostic sur site est pertinent : périmètre, durée et <strong style="color: var(--ink);">devis détaillé</strong> — chaque mission est chiffrée sur devis préalable.
             </div>
             <p style="font-size:12px; text-align:center; margin-bottom:24px; color:var(--text-dim);">
               Une donnée vous manque ? Envoyez quand même : le rappel sous 24h sert précisément à compléter.
@@ -1808,31 +2103,31 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
             <div class="field" style="display:flex; align-items:center; gap:12px; margin-bottom:32px;">
               <input type="checkbox" id="q-rgpd" style="width:auto;">
               <label for="q-rgpd" style="margin-bottom:0; text-transform:none; font-size:12px;">
-                J'accepte qu'ExpertiseFM utilise ces données pour préparer mon diagnostic. <a href="confidentialite.html" target="_blank" rel="noopener" style="color:var(--gold-warm)">Politique de confidentialité</a>
+                J'accepte qu'ExpertiseFM utilise ces données pour préparer mon diagnostic. <a href="confidentialite.html" target="_blank" rel="noopener" style="color: var(--gold-ink)">Politique de confidentialité</a>
               </label>
             </div>
             <button class="btn-submit" type="button" onclick="submitQuestionnaire()">Envoyer ma situation</button>
           </div>
 
           <div id="q-ok" style="display:none; text-align:center; padding:20px 0;">
-            <h3 style="color:var(--gold); font-family:'Cormorant Garamond', serif; font-size:24px;">Votre situation est entre de bonnes mains.</h3>
-            <p style="font-size:14px; color:var(--text); max-width:460px; margin:16px auto 0;">Laurent Moïse analyse votre périmètre, votre enjeu et votre degré d'urgence. Vous recevez un premier retour — recommandation ou questions de cadrage — <strong style="color:var(--white);">sous 24h ouvrées</strong>, avant de convenir ensemble d'un échange.</p>
+            <h3 style="color: var(--gold-ink); font-family:'Cormorant Garamond', serif; font-size:24px;">Votre situation est entre de bonnes mains.</h3>
+            <p style="font-size:14px; color:var(--text); max-width:460px; margin:16px auto 0;">ExpertiseFM analyse votre périmètre, votre enjeu et votre degré d'urgence. Vous recevez un premier retour — recommandation ou questions de cadrage — <strong style="color: var(--ink);">sous 24h ouvrées</strong>, avant de convenir ensemble d'un échange.</p>
             <p style="font-size:12px; color:var(--text-dim); margin-top:20px;">Urgence critique ? Mentionnez-le dans votre réponse : le rappel est priorisé.</p>
             <div style="margin-top:24px; background:var(--gold-pale); border:1px solid var(--line); padding:18px 20px; text-align:left;">
-              <p style="font-size:12px; color:var(--gold); text-transform:uppercase; letter-spacing:.1em; margin-bottom:6px;">Et ensuite</p>
-              <p style="font-size:13px; color:var(--text); line-height:1.7;">La réponse écrite sous 24h ouvrées contient, quand l'échange la justifie, <strong style="color:var(--white);">la marche à suivre pour ouvrir la ligne directe</strong> — le numéro n'est pas publié, il ne circule pas par démarchage.</p>
+              <p style="font-size:12px; color: var(--gold-ink); text-transform:uppercase; letter-spacing:.1em; margin-bottom:6px;">Et ensuite</p>
+              <p style="font-size:13px; color:var(--text); line-height:1.7;">La réponse écrite sous 24h ouvrées contient, quand l'échange la justifie, <strong style="color: var(--ink);">la marche à suivre pour ouvrir la ligne directe</strong> — le numéro n'est pas publié, il ne circule pas par démarchage.</p>
             </div>
           </div>
 
           <div id="q-fallback" style="display:none; text-align:center; padding:20px 0;">
-            <h3 style="color:var(--gold); font-family:'Cormorant Garamond', serif; font-size:24px;">L'envoi n'a pas abouti.</h3>
-            <p style="font-size:14px; color:var(--text);">Vérifiez votre connexion, puis cliquez de nouveau sur « Envoyer ma situation ». Si le blocage persiste, décrivez votre situation depuis <a href="contact.html" style="color:var(--gold-warm);">la page contact</a> : elle suit le même circuit, analyse et premier retour sous 24h ouvrées.</p>
+            <h3 style="color: var(--gold-ink); font-family:'Cormorant Garamond', serif; font-size:24px;">L'envoi n'a pas abouti.</h3>
+            <p style="font-size:14px; color:var(--text);">Vérifiez votre connexion, puis cliquez de nouveau sur « Envoyer ma situation ». Si le blocage persiste, décrivez votre situation depuis <a href="contact.html" style="color: var(--gold-ink);">la page contact</a> : elle suit le même circuit, analyse et premier retour sous 24h ouvrées.</p>
           </div>
         </div>
       </div>
 
       <div>
-        <div style="background:var(--navy-card); padding:32px; border:1px solid var(--line);">
+        <div style="background: var(--surface-card); padding:32px; border:1px solid var(--line);">
           <h3 class="h3" style="margin-bottom:20px;">Contact — Canal direct</h3>
           <p style="font-size:14px; color:var(--text-dim); margin-bottom:12px;">
             ✉ Le formulaire ci-contre transmet votre demande directement. Aucune adresse e-mail n'est publiée.
@@ -1841,7 +2136,7 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
             📍 Fontenay-sous-Bois, Île-de-France<br>Interventions France, Suisse, Belgique.
           </p>
           <div class="rule"></div>
-          <p style="font-size:12px; color:var(--gold); text-transform:uppercase; letter-spacing:.1em;">Urgence critique</p>
+          <p style="font-size:12px; color: var(--gold-ink); text-transform:uppercase; letter-spacing:.1em;">Urgence critique</p>
           <p style="font-size:13px; color:var(--text-dim); line-height:1.6;">
             Pour les situations critiques (SSI hors contrôle, commission de sécurité), décrivez-la en tête du formulaire ci-dessous : il permet un cadrage structuré, avec réponse sous 24h ouvrées.
           </p>
@@ -1849,16 +2144,15 @@ button, [role="button"], .btn, .btn-primary, .btn-ghost, .btn-submit, .nb, .nb-c
             <a class="btn-primary" href="contact.html" style="text-decoration:none;">Décrire ma situation</a>
           </div>
           <div class="rule"></div>
-          <p style="font-size:12px; color:var(--gold); text-transform:uppercase; letter-spacing:.1em;">Référence Institutionnelle</p>
+          <p style="font-size:12px; color: var(--gold-ink); text-transform:uppercase; letter-spacing:.1em;">Référence Institutionnelle</p>
           <p style="font-size:13px; color:var(--text-dim); line-height:1.6;">
             Référencé consultant pour une organisation internationale majeure (Operational Support). Expert en environnements sensibles et protocolaires.
           </p>
           <div class="rule"></div>
-          <p style="font-size:12px; color:var(--gold); text-transform:uppercase; letter-spacing:.1em;">Réseau &amp; partenaires</p>
+          <p style="font-size:12px; color: var(--gold-ink); text-transform:uppercase; letter-spacing:.1em;">Réseau &amp; partenaires</p>
           <p style="font-size:13px; color:var(--text-dim); line-height:1.8;">
-            <a href="https://www.linkedin.com/in/laulogistic-laurent-moise-consultant-fm" target="_blank" rel="noopener" style="color:var(--white); text-decoration:none;">LinkedIn — Laurent Moïse</a><br>
-            <a href="https://bespoke-consulting.fr/" target="_blank" rel="noopener" style="color:var(--white); text-decoration:none;">Bespoke Consulting</a> — conformité, gestion des risques, transformation ; 99 avenue Achille Peretti, Neuilly-sur-Seine<br>
-            <a href="https://www.depanneo.com/" target="_blank" rel="noopener" style="color:var(--white); text-decoration:none;">Depanneo</a> — dépannage plurimétiers 24/7, réseau d'artisans en France
+            <a href="https://bespoke-consulting.fr/" target="_blank" rel="noopener" style="color: var(--ink); text-decoration:none;">Bespoke Consulting</a> — conformité, gestion des risques, transformation ; 99 avenue Achille Peretti, Neuilly-sur-Seine<br>
+            <a href="https://www.depanneo.com/" target="_blank" rel="noopener" style="color: var(--ink); text-decoration:none;">Depanneo</a> — dépannage plurimétiers 24/7, réseau d'artisans en France
           </p>
         </div>
       </div>
@@ -2251,5 +2545,9 @@ function submitQuestionnaire() {
   window.addEventListener('scroll', verifier, { passive: true });
 })();
 </script>
+<script src="assets/propositions.js?v=2"></script>
+<script src="assets/entree.js?v=2"></script>
+<script src="assets/maj-site.js" defer></script>
+<script src="motion/complements.js" defer></script>
 </body>
 </html>
