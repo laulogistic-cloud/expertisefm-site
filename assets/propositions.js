@@ -31,7 +31,7 @@ window.PROPOSITIONS = {
       promesse: 'Ce que l\u2019immeuble ne dit pas, écrit noir sur blanc, photo par photo.',
       livrable: 'Inventaire par lot et par équipement, écarts classés (sécurité, réglementaire, contractuel, usage), cinq priorités.',
       delai: '1,5 jour sur site, document remis sous 5 jours',
-      prix: '675 € HT par immeuble',
+      prix: '750 € HT par immeuble',
       statut: 'prix de lancement'
     },
     auditflash: {
@@ -39,7 +39,7 @@ window.PROPOSITIONS = {
       promesse: 'Un constat rapide et daté, pour décider sans attendre un rapport de quarante pages.',
       livrable: 'Constat écrit et photographié, écarts, trois décisions à prendre, une page de synthèse.',
       delai: '48 à 72 heures',
-      prix: 'dès 675 € HT',
+      prix: 'dès 750 € HT',
       statut: 'prix d\u2019entrée'
     },
     forfait: {
